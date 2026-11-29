@@ -1,0 +1,89 @@
+.checkpoint {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(2rem, 6vw, 5rem);
+  border-top: 0.5rem solid var(--color-accent);
+}
+
+.checkpoint__eyebrow,
+.checkpoint__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.checkpoint__eyebrow {
+  color: var(--color-text);
+}
+
+.checkpoint__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 14vw, 11rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  margin-block: 0.5rem 1rem;
+}
+
+.checkpoint__lede {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  color: var(--color-text);
+}
+
+.checkpoint__section {
+  align-self: start;
+  max-width: 62rem;
+}
+
+.checkpoint__section h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.checkpoint__list {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.checkpoint__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 16rem) 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkpoint__row dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 0.2em;
+}
+
+.checkpoint__row dd {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.checkpoint__footer {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 40rem) {
+  .checkpoint__row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

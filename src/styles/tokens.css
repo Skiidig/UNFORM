@@ -1,0 +1,51 @@
+/*
+ * UNFORM design tokens.
+ *
+ * Base palette is locked by the owner: exactly three colors.
+ * Every other token is a semantic alias or an opacity-based variant of those
+ * three. Do not add new base color values.
+ *
+ * Typography families are candidates pending visual validation against the
+ * UNF V1.1 prototype. No font binaries are loaded in this checkpoint.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Locked base palette */
+  --unf-royal-blue: #191970;
+  --unf-nitro-orange: #FB5607;
+  --unf-whiteout: #E9ECEF;
+
+  /* Backgrounds */
+  --color-bg: var(--unf-whiteout);
+  --color-bg-inverse: var(--unf-royal-blue);
+  --color-bg-accent: var(--unf-nitro-orange);
+
+  /* Text */
+  --color-text: var(--unf-royal-blue);
+  --color-text-inverse: var(--unf-whiteout);
+  --color-text-muted: rgba(25, 25, 112, 0.72); /* 5.78:1 on Whiteout */
+  --color-text-disabled: rgba(25, 25, 112, 0.4); /* exempt from 1.4.3 */
+
+  /* Accent and decorative borders */
+  --color-accent: var(--unf-nitro-orange);
+  --color-border: rgba(25, 25, 112, 0.22); /* decorative only, 1.55:1 */
+  --color-border-strong: var(--unf-royal-blue); /* 12.52:1 on Whiteout */
+  --color-border-inverse: rgba(233, 236, 239, 0.32); /* decorative only */
+
+  /* Focus indicators. Never Nitro Orange on Whiteout. */
+  --color-focus: var(--unf-royal-blue); /* 12.52:1 on Whiteout */
+  --color-focus-inverse: var(--unf-whiteout); /* 12.52:1 on Royal Blue */
+  --color-focus-accent: var(--unf-nitro-orange); /* 4.55:1 on Royal Blue */
+
+  /* Selection */
+  --color-selection-bg: var(--unf-royal-blue);
+  --color-selection-text: var(--unf-whiteout);
+
+  /* Candidate type families, pending visual validation */
+  --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-editorial: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
