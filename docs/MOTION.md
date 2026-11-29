@@ -3,13 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-002R, specification only |
-| Motion status | Planned, not implemented |
-| Planned runtime | GSAP 3.15.1, ScrollTrigger, SplitText, Flip, Lenis 1.3.29 |
+| Checkpoint | UNF-003V, motion foundation integration verification |
+| Motion status | Foundation implemented and verified; production sequences not implemented |
+| Installed runtime | GSAP 3.15.1 with ScrollTrigger; Lenis 1.3.29. SplitText and Flip deferred. |
 | References | `references/UNFORM-v1.1-plus-hero.html` for the hero; `references/UNFORM-prototype-v1.1.html` for other sections |
 | Authority | Owner decisions override this document |
 
-No motion code exists in the repository. GSAP and Lenis are not installed. The hero opening and scroll values below are extracted from the approved V1.1+ prototype and recorded as evidence. Every other timing, distance, and easing remains a provisional engineering proposal pending UNF-003 prototyping and owner approval. The full reference record is in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md); the hero is specified in [`HERO-SPEC.md`](HERO-SPEC.md).
+The motion foundation now exists in `src/motion/`: central plugin registration, one shell-owned Lenis runtime, a shared motion-preference store, a scoped context hook, and a scroll helper with a native fallback. No production sequence from section 5 is implemented. The hero opening and scroll values below are extracted from the approved V1.1+ prototype and recorded as evidence. Every other timing, distance, and easing remains a provisional engineering proposal pending implementation and owner approval. The full reference record is in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md); the hero is specified in [`HERO-SPEC.md`](HERO-SPEC.md); verification evidence is in [`MOTION-VERIFICATION.md`](MOTION-VERIFICATION.md).
 
 ---
 
@@ -64,17 +64,17 @@ Ambient motion is limited to the marquee. No looping background animation, float
 
 ## 4. Global Engineering Rules
 
-**Proposal.**
+**Implemented foundation plus mandatory rules.**
 
 - GSAP owns imperative animation. React owns structure and state. Do not drive animation through React state on every frame.
 - One component owns the timeline for its own subtree. No global timeline that reaches into unrelated sections.
-- Scope every selector with a root ref or `gsap.context()`. Do not use bare document-wide selectors.
-- Use `gsap.matchMedia()` for responsive and reduced-motion variants. Revert the context when conditions stop matching.
+- Scope every selector with a root ref or `gsap.context()`. Use `useMotionContext`. Do not use bare document-wide selectors.
+- The shared motion preference comes from `useMotionPreference`. Decorative setup is gated by `useMotionContext`; do not add a second media-query listener. `gsap.matchMedia()` remains available inside a setup function for responsive variants that need their own revert.
 - Animate `transform`, `opacity`, and `clip-path` by default. Avoid `width`, `height`, `top`, `left`, `margin`, and `box-shadow` except for measured disclosure height.
 - Use `gsap.quickTo()` or `quickSetter()` for pointer-driven values. Do not create a tween per pointer event.
 - Do not use `will-change` as a permanent style. Add it during the animation and remove it after.
-- Do not call `ScrollTrigger.refresh()` inside scroll or resize handlers without debouncing. Refresh after fonts, critical images, and route layout settle.
-- No scroll hijacking. Lenis may smooth native scroll; it must not intercept and replace it.
+- Do not call `ScrollTrigger.refresh()` inside scroll or resize handlers without debouncing. Call the shell runtime's coalesced `refresh()` after fonts, critical images, and route layout settle.
+- No scroll hijacking. Lenis smooths native scroll; it must not intercept and replace it.
 - Content is visible by default. Reveal animations start from an already readable state or run immediately on mount. Never leave content hidden behind a trigger that may not fire.
 - Every animated behavior has a no-motion equivalent.
 
@@ -309,42 +309,37 @@ Transition principle: each chapter ends on a state the next chapter can physical
 
 ## 7. GSAP Plugin Responsibilities
 
-**Proposal. Not installed.**
+**Installed.**
 
-| Plugin | Responsibility | Constraints |
-| --- | --- | --- |
-| Core | Timelines, tweens, context, matchMedia | No per-frame React state |
-| ScrollTrigger | Scroll mapping, pinning, reveals, progress | One owner per trigger; scoped kills; refresh after layout |
-| SplitText | Line and word masks for editorial reveals | Revert on unmount and breakpoint changes; avoid splitting body copy |
-| Flip | Shared-element project and route transitions | Abort in-flight transitions; measure after layout |
-| MorphSVG | Only if a specific artwork transition cannot be done with transforms or clip-path | Requires written justification and owner approval |
+| Plugin | Status | Responsibility | Constraints |
+| --- | --- | --- | --- |
+| Core | Registered by import | Timelines, tweens, context, ticker | No per-frame React state |
+| ScrollTrigger | Registered in `src/motion/gsap.ts` | Scroll mapping, pinning, reveals, progress | One owner per trigger; scoped kills; refresh after layout |
+| SplitText | Not registered | Line and word masks for editorial reveals | Register only with its first real consumer; revert on unmount and breakpoint changes |
+| Flip | Not registered | Shared-element project and route transitions | Register only with its first real consumer; abort in-flight transitions |
+| MorphSVG | Not registered | Only if a specific artwork transition cannot be done with transforms or clip-path | Requires written justification and owner approval |
 
-GSAP 3.15.1 is published under the standard no-charge license. Confirm the license terms for the intended use before production. Do not assume plugin availability beyond the installed package.
+Registration is centralized and idempotent. `gsap.registerPlugin(ScrollTrigger)` runs once per module evaluation; repeated calls after an HMR update are safe, and no timeline, tween, or ScrollTrigger is created at import time. GSAP 3.15.1 is published under the standard no-charge license. Do not assume plugin availability beyond the installed package.
 
 ---
 
 ## 8. Lenis Integration
 
-**Proposal. Not installed.** Lenis 1.3.29 is MIT licensed.
+**Implemented in `src/motion/scrollRuntime.ts` and `useScrollRuntime.ts`.** Lenis 1.3.29 is MIT licensed.
 
-- Create one Lenis instance at the app shell, never per section.
-- Use `autoRaf: false` and drive Lenis from the GSAP ticker so ScrollTrigger and smoothing share one clock.
-- Connect `lenis.on('scroll', ScrollTrigger.update)`.
-- Keep native scroll as the source of truth. Do not set `overflow: hidden` on `body` or `html`.
-- Anchor navigation calls `lenis.scrollTo()` when Lenis is active and falls back to `element.scrollIntoView()`.
-- Destroy Lenis on unmount and remove ticker callbacks and listeners.
-- If the Lenis module fails to load or is disabled, the page must scroll natively with no missing content.
-- Respect `prefers-reduced-motion`: disable smoothing and use native scroll.
-- Do not add a second smoothing layer inside GSAP scrubs. Choose one source of smoothing.
+- One instance, created by `startScrollRuntime()` and owned by the app shell through `useScrollRuntime()`. Sections never receive the instance.
+- `autoRaf: false`; Lenis is driven from the GSAP ticker with `lenis.raf(time * 1000)`, so ScrollTrigger and smoothing share one clock.
+- `lenis.on('scroll', ScrollTrigger.update)`; the listener is removed with the same function reference before `destroy()`.
+- `gsap.ticker.lagSmoothing(0)` while the runtime is active. Disposal restores GSAP's documented defaults of `500` and `33`. GSAP exposes no getter for a prior policy, so this is a documented reset, not a claim of restoring arbitrary settings.
+- Native scroll remains the source of truth. No `overflow: hidden` is set on `body` or `html`; the Lenis stylesheet is the only global scroll styling.
+- Refresh is coalesced to one animation frame. `document.fonts.ready` schedules a further refresh. Disposal cancels a pending frame and ignores late font callbacks.
+- `scrollToTarget()` uses Lenis only under full motion with a live runtime, and otherwise calls `window.scrollTo({ behavior: 'instant' })`. Invalid targets return `false`; invalid offsets fall back to `0`; destinations are clamped to the document bounds. Both paths use one convention: an absolute document scroll position minus the optional sticky-header offset.
+- Initialization is transactional. If Lenis construction or ticker registration throws, every resource created so far is removed, GSAP lag smoothing is restored, the error is logged, native scrolling continues, and the shell stays mounted.
+- The runtime exists only under full motion. A preference change to reduced motion disposes it; changing back creates exactly one new instance without moving the document.
+- A second `startScrollRuntime()` call logs a duplicate-start error and returns a no-op teardown; it never steals or kills the active runtime.
+- A disposed API is inert: `scrollTo` returns early and `refresh` does nothing.
 
-Integration sketch, for UNF-003 only:
-
-```ts
-// Proposal. Do not add in UNF-002R.
-lenis.on('scroll', ScrollTrigger.update)
-gsap.ticker.add((time) => lenis.raf(time * 1000))
-gsap.ticker.lagSmoothing(0)
-```
+Reduced motion uses native document scrolling with no application-owned Lenis instance. If the Lenis module fails to load or is disabled, the page must scroll natively with no missing content.
 
 ---
 
@@ -353,7 +348,9 @@ gsap.ticker.lagSmoothing(0)
 **Owner requirement.** Reduced motion is not an afterthought.
 
 - CSS resets animation and transition durations under `prefers-reduced-motion: reduce`.
-- JavaScript uses `gsap.matchMedia()` and checks the media query before creating scrubbed or pinned sequences.
+- The shared preference store (`motionPreferences.ts`) owns the only media-query listener. `useMotionPreference` re-renders on a runtime change without a reload. Initial reads happen during render, so a reduced-motion load never creates Lenis.
+- `useMotionContext` does not call decorative setup at all under reduced motion; no timeline, ScrollTrigger, pin, or inline transform is created. Reverting the previous context restores the static DOM and CSS.
+- The shell disposes Lenis and its ticker callback on a change to reduced motion, leaving native document scrolling, and restores one runtime when the preference returns.
 - The hero opening renders its final state. The reference sets `heroOpening = 1`, cancels the opening frame and Web Animations, and draws the resolved field. The hero scroll transform is disabled.
 - The marquee becomes a static two-line statement. The reference only stops the animation, leaving one clipped line; production must show both phrases.
 - The gallery becomes a vertical list.
@@ -409,6 +406,26 @@ React StrictMode mounts, unmounts, and remounts effects in development. Therefor
 - Debounce resize handling and `ScrollTrigger.refresh()`.
 - Re-split text only when the line-breaking breakpoint changes.
 - Remove `will-change` after animation completion.
+
+### Implemented ownership and cleanup
+
+- `useMotionContext` creates one `gsap.context()` scoped to the component root and reverts it on unmount, on `setup` identity change, and on a motion-preference change.
+- If `setup` throws, everything created synchronously before the throw is reverted, inline styles are restored, the error is logged, and other contexts and the runtime are untouched.
+- Animations created after `setup` returns are not owned. Use `context.add()` or track and revert them explicitly.
+- `useScrollRuntime` owns the Lenis instance for the shell's lifetime. Its cleanup removes the ticker callback, the scroll listener, and the instance, cancels a pending refresh frame, and restores GSAP lag smoothing.
+- StrictMode's setup-cleanup-setup cycle was measured: one live instance, one owned ticker callback, one trigger per probe, and one preference subscription.
+- Component-level HMR (Fast Refresh) preserves the single runtime. Editing a non-component motion module triggers a full document reload in Vite, so no orphaned runtime survives. Do not add custom `import.meta.hot.accept` handlers to `src/motion`.
+- A second runtime start is refused and logged; the active runtime is never stolen.
+
+### Development motion harness
+
+- Entry: `/motion-dev.html`, source in `dev/motion/`. It is not imported by `src/` and is not a production build input.
+- It renders `ShellHost`, which calls the real `useScrollRuntime`, not the production `App`.
+- Probes use the real `useMotionContext`, `scrollToTarget`, and preference store. Harness-owned instrumentation wraps Lenis prototype methods and GSAP ticker methods to count live instances, subscriptions, callbacks, and refreshes, and can inject one runtime initialization failure.
+- `?reduced=1` starts the harness with the reduced-motion media query simulated. The simulation intercepts only `(prefers-reduced-motion: reduce)`; every other media query delegates to the browser.
+- The simulation is harness-only. It is not a product preference toggle and proves nothing about OS-level rendering on its own; real browser-level emulation evidence is recorded in `MOTION-VERIFICATION.md`.
+- The harness reports 19 PASS, 0 FAIL, and 2 NOT RUN: keyboard focus visibility and keyboard interaction are manual checks and were performed with real key input outside the harness.
+- Do not add a test framework, snapshot system, or additional entry point to the harness.
 
 ---
 

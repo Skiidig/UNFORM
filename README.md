@@ -12,20 +12,22 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
-**Checkpoint UNF-002R, Approved Prototype Reconciliation & Hero Specification.** Documentation complete pending owner approval.
+**Checkpoint UNF-003, Motion Foundation.** Implemented and verified locally, pending owner approval of the checkpoint commit. UNF-004 has not started.
 
 The repository currently contains:
 
 - A minimal React, Vite, and TypeScript scaffold.
-- A neutral development checkpoint screen.
+- A neutral development checkpoint screen (visually unchanged from UNF-002).
 - The three-color token foundation.
 - The design, motion, and architecture specifications.
 - The approved V1.1 and V1.1+ prototype references.
 - A source-derived prototype record and a dedicated signature hero specification.
+- Seven production motion modules under `src/motion/` (GSAP registration, scroll runtime, motion preferences, scroll abstraction, and two lifecycle hooks).
+- A development-only motion harness at `/motion-dev.html`.
 
-The production website is **not** implemented. There is no hero, marquee, gallery, manifesto, artwork, accordion, immersive experience, inquiry flow, or production route tree. GSAP and Lenis are not installed.
+The production website is **not** implemented. There is no hero, marquee, gallery, manifesto, artwork, accordion, immersive experience, inquiry flow, or production route tree. The motion foundation is connected to the checkpoint screen only.
 
-The V1.1+ prototype is the authoritative hero reference. The original V1.1 remains authoritative for the other homepage sections. Production visual fidelity and typography have not been validated. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) and [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md).
+The V1.1+ prototype is the authoritative hero reference. The original V1.1 remains authoritative for the other homepage sections. Production visual fidelity and typography have not been validated. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md), [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md), and [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md).
 
 ---
 
@@ -55,6 +57,8 @@ Vite 8 requires Node.js `^20.19.0 || >=22.12.0`. Use npm. Do not introduce a sec
 | TypeScript | 5.9.3 |
 | ESLint | 10.16.0 |
 | typescript-eslint | 8.74.0 |
+| GSAP | 3.15.1 (ScrollTrigger registered; SplitText and Flip deferred) |
+| Lenis | 1.3.29 |
 
 TypeScript is pinned to 5.9.3 because the current `typescript-eslint` release supports TypeScript below 6.1. See `docs/ARCHITECTURE.md`.
 
@@ -84,7 +88,13 @@ This installs only the dependencies declared in `package.json` and uses the exis
 
 The development server defaults to `http://localhost:5173`.
 
-The current screen is a checkpoint verification page, not a homepage prototype. It still shows the UNF-002 label because UNF-002R is documentation-only and `src/` was intentionally not modified.
+- `http://localhost:5173/` — the UNF-002 checkpoint screen with the motion runtime active.
+- `http://localhost:5173/motion-dev.html` — the development-only motion harness.
+- `http://localhost:5173/motion-dev.html?reduced=1` — the harness opening in simulated reduced-motion mode.
+
+The harness is diagnostic tooling. It is excluded from the production build and must not be treated as a product page.
+
+The current screen is a checkpoint verification page, not a homepage prototype. It still shows the UNF-002 label because the visual layer is unchanged; UNF-003 added motion infrastructure beneath it.
 
 ---
 
@@ -98,6 +108,7 @@ The current screen is a checkpoint verification page, not a homepage prototype. 
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Verified environment, stack, dependency boundaries, routes, content models, testing, risks |
 | [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) | Reference hierarchy, checksums, section and interaction inventory, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks |
 | [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md) | Approved revised hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria |
+| [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md) | UNF-003V verification record: scenarios, resource counts, defects, production isolation, bundle sizes, NOT RUN checks |
 
 Read `AGENTS.md` before making changes.
 
@@ -119,7 +130,7 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | UNF-001 | Creative Direction | Conceptually complete |
 | UNF-002 | Project Initialization & Design Specification | Complete |
 | UNF-002R | Approved Prototype Reconciliation & Hero Specification | Complete pending owner approval |
-| UNF-003 | Motion Foundation | Not started |
+| UNF-003 | Motion Foundation | Complete pending owner approval |
 | UNF-004 | Visual Foundation | Not started |
 | UNF-005 | Signature Hero | Not started |
 | UNF-006 | IN MOTION Experience | Not started |
@@ -153,7 +164,9 @@ npm run lint
 npm run build
 ```
 
-Browser validation was performed during UNF-002 against the local development server: the checkpoint screen rendered, the document title resolved, and the console contained no application errors. UNF-002R added documentation only; the scaffold, dependencies, and runtime code are unchanged. The references were rendered at 1440×900, 1024×768, 390×844, and 320×640 for observation. These are not performance or production-readiness claims.
+UNF-003V re-ran those commands and executed the motion harness twice on one document plus once after a reload: 19 PASS, 0 FAIL, 2 NOT RUN (manual keyboard checks, performed separately with real key input). The production build remained 357.69 kB JS (119.82 kB gzip), 3.77 kB CSS (1.32 kB gzip), across 30 modules. Full evidence is in [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md).
+
+Browser validation during UNF-002 rendered the checkpoint screen at 1440×900, 1024×768, 390×844, and 320×640. UNF-003V re-checked the checkpoint screen at 1440, 768, 390, and 320 CSS pixels in same-origin iframes with no horizontal overflow, and compared full-motion and reduced-motion rendering of the production build pixel for pixel. These are not performance, real-device, or screen-reader claims.
 
 No automated test framework is installed. No Lighthouse or Core Web Vitals measurement has been produced.
 

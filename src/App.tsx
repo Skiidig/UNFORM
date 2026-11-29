@@ -1,4 +1,5 @@
 import './App.css'
+import { useScrollRuntime } from './motion/useScrollRuntime'
 
 type CheckpointFact = {
   readonly label: string
@@ -38,6 +39,8 @@ const facts: readonly CheckpointFact[] = [
 ]
 
 function App() {
+  useScrollRuntime()
+
   return (
     <main className="checkpoint">
       <header>

@@ -12,14 +12,15 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site is not implemented. The current repository is a minimal scaffold, the specification documents, and the two approved prototype references.
+The production site is not implemented. The current repository is a minimal scaffold, the UNF-003 motion foundation, the specification documents, and the two approved prototype references. No production section, hero, navigation, or route exists.
 
 ## 2. Current Checkpoint
 
 - Completed: UNF-001, Creative Direction (conceptual).
 - Completed: UNF-002, Project Initialization & Design Specification.
 - Completed pending owner approval: UNF-002R, Approved Prototype Reconciliation & Hero Specification.
-- Next: UNF-003, Motion Foundation. Do not start it without explicit owner approval.
+- Completed pending owner approval: UNF-003, Motion Foundation (sub-checkpoints UNF-003A through UNF-003E, integration gate UNF-003V).
+- Next: UNF-004, Visual Foundation. Do not start it without explicit owner approval.
 
 Checkpoint sequence:
 
@@ -148,7 +149,7 @@ Run the validation procedure in `docs/DESIGN.md` section 6.4 before claiming typ
 
 ## 6. Technology Boundaries
 
-Approved stack: React, Vite, TypeScript, custom CSS, DOM and SVG. GSAP, ScrollTrigger, SplitText, Flip, and Lenis are approved for UNF-003, not for UNF-002 or UNF-002R. MorphSVG requires a specific justification and owner approval.
+Approved stack: React, Vite, TypeScript, custom CSS, DOM and SVG. GSAP 3.15.1 and Lenis 1.3.29 are installed. ScrollTrigger is registered centrally in `src/motion/gsap.ts`. SplitText and Flip are approved future plugins but remain unregistered until their first real consumer. MorphSVG requires a specific justification and owner approval and must stay unregistered.
 
 Forbidden without explicit approval:
 
@@ -160,7 +161,7 @@ Forbidden without explicit approval:
 - Additional runtime dependencies.
 - Multiple package managers or competing lockfiles.
 
-Use npm. Preserve `package-lock.json`. Do not install GSAP or Lenis until UNF-003 is authorized.
+Use npm. Preserve `package-lock.json`. Do not add another dependency, animation framework, or duplicate lockfile without owner approval.
 
 TypeScript is 5.9.3 because `typescript-eslint` 8.74.0 supports TypeScript below 6.1. Do not upgrade to TypeScript 7 without verifying lint compatibility.
 
@@ -270,20 +271,21 @@ Do not begin the next checkpoint in the report.
 
 ## 14. Guidance for Future Motion Work
 
-When UNF-003 is authorized:
+UNF-003 is implemented. These rules remain mandatory for all motion work:
 
-- Install GSAP and Lenis with npm, preserving the existing lockfile.
+- Install animation dependencies with npm, preserving the existing lockfile.
 - Use GSAP for imperative timelines. Do not drive animation through React state on every frame.
 - One Lenis instance at the app shell. Native scrolling must remain functional if it is disabled or fails.
-- Scope every timeline and ScrollTrigger with a root ref or `gsap.context()`. Never select globally.
+- Scope every timeline and ScrollTrigger with a root ref or `gsap.context()`. Use `useMotionContext` rather than inventing a second scoping pattern. Never select globally.
 - One component owns its own triggers. Do not kill other sections' triggers.
 - Clean up timelines, triggers, SplitText wrappers, Flip state, listeners, tickers, and timers on unmount.
 - Treat StrictMode double-mounting as a test case. Initialization must be idempotent.
 - Kill outgoing route triggers before initializing the incoming route.
-- Use `gsap.matchMedia()` for reduced motion and responsive variants.
+- Use the shared `useMotionPreference` store instead of adding a second media-query listener.
 - Animate transform, opacity, and clip-path. Avoid layout properties. Use FLIP for layout changes.
 - No scroll hijacking, no artificial loading delay, no repeated entrance animations.
 - Reduced-motion users get the same content, navigation, and actions without the full animated experience.
+- The development harness (`/motion-dev.html`, `dev/motion/`) is diagnostic tooling. Do not import it from `src/` and do not turn it into a general test framework.
 - The marquee needs a pause control.
 - The horizontal gallery needs keyboard controls and a vertical fallback.
 - The IN MOTION experience needs an exit, a skip, and static chapters.
@@ -299,7 +301,14 @@ When UNF-003 is authorized:
 - `docs/MOTION.md`: motion philosophy, sequence specifications, lifecycle, performance.
 - `docs/ARCHITECTURE.md`: environment, stack, dependencies, routes, content models, testing, risks.
 - `docs/PROTOTYPE-REFERENCE.md`: reference hierarchy, checksums, source-derived section and interaction specifications, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks.
+- `docs/MOTION-VERIFICATION.md`: UNF-003V verification record, measured resource counts, production isolation evidence, bundle sizes, NOT RUN checks.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
+- `src/motion/gsap.ts`: the only GSAP plugin registration point.
+- `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.
+- `src/motion/scrollRuntime.ts`, `src/motion/useScrollRuntime.ts`: the single Lenis runtime, ticker integration, and refresh scheduling.
+- `src/motion/scrollToTarget.ts`: scrolling abstraction with native fallback.
+- `src/motion/useMotionContext.ts`: scoped, revertible component animation context.
+- `dev/motion/`, `motion-dev.html`: development-only harness. Never imported by `src/` and never part of the production build.
 - `references/UNFORM-prototype-v1.1.html`: approved reference for the non-hero homepage sections. Do not edit.
 - `references/UNFORM-v1.1-plus-hero.html`: approved reference for the revised hero. Do not edit.
 - `src/styles/tokens.css`: the only source of base color values.

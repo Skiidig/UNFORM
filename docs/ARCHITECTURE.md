@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-002R, documentation reconciliation |
-| Runtime state | React + Vite + TypeScript scaffold, no production routes or motion |
+| Checkpoint | UNF-003V, motion foundation integration verification |
+| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation; no production routes or sections |
 | Authority | Owner decisions override this document |
 
-This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-003 through UNF-009. It does not authorize implementation beyond the current scaffold. UNF-002R added documentation and reference records only; no runtime code, dependency, or configuration changed.
+This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004 through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. No production section, hero, navigation, or route exists.
 
 ---
 
@@ -37,6 +37,8 @@ Verified read-only on 2026-11-29 before any files were written. Re-verified read
 | Branch | `main`, tracking `origin/main` |
 | History before UNF-002 | One commit, `b8a2dd6 Initial commit` |
 | Baseline for UNF-002R | `37e9648a035f72135fa1317ad11be561dd1d35d5`, `chore: initialize UNFORM scaffold and design specification` |
+| Baseline for UNF-003V | `6730d9a60fd2c8efa73a13065d1d957c859534cc`, `docs: reconcile approved UNFORM prototypes and hero specification` |
+| Working tree before UNF-003V | Six modified files and fifteen untracked motion files, matching the authorized UNF-003 scope |
 | Working tree before UNF-002R | Clean except for two untracked reference files |
 | Existing files | `.gitattributes`, `README.md`, `AGENTS.md`, `docs/`, `src/`, scaffold configuration, `references/` |
 | Node.js | 26.13.1 |
@@ -76,8 +78,8 @@ The prototypes are standalone HTML with inline CSS, SVG, and JavaScript. They lo
 | React lint | `eslint-plugin-react-hooks` | 7.1.1 | Installed |
 | Fast refresh lint | `eslint-plugin-react-refresh` | 0.5.8 | Installed |
 | CSS | Custom CSS with custom properties | n/a | No framework |
-| Motion | GSAP 3.15.1, ScrollTrigger, SplitText, Flip | Not installed | Planned for UNF-003 |
-| Smooth scroll | Lenis 1.3.29 | Not installed | Planned for UNF-003 |
+| Motion | GSAP 3.15.1, ScrollTrigger | Installed | ScrollTrigger registered in `src/motion/gsap.ts`; SplitText and Flip deferred |
+| Smooth scroll | Lenis 1.3.29 | Installed | `autoRaf: false`, driven by the GSAP ticker |
 | Routing | Native History API or a small router | Not installed | Library requires approval |
 
 ### 3.1 TypeScript version decision
@@ -99,10 +101,10 @@ Do not downgrade ESLint to restore jsx-a11y. Do not add a second linter without 
 | Status | Package | Reason |
 | --- | --- | --- |
 | Installed runtime | `react`, `react-dom` | UI |
+| Installed runtime | `gsap` 3.15.1 | Timelines, context, ticker, ScrollTrigger |
+| Installed runtime | `lenis` 1.3.29 | Optional smooth scrolling, one shell instance |
 | Installed development | `vite`, `@vitejs/plugin-react`, `typescript` | Build and types |
 | Installed development | `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals` | Linting |
-| Planned UNF-003 | `gsap` 3.15.x | Timelines, ScrollTrigger, SplitText, Flip; standard no-charge license |
-| Planned UNF-003 | `lenis` 1.3.x | Optional smooth scroll; MIT license |
 | Optional, approval required | `@gsap/react` | Convenience hook only if it removes real duplication |
 | Optional, approval required | Router library | Only if native History API routing becomes a maintenance burden |
 | Optional, approval required | Test runner and browser automation | UNF-009 or earlier if justified |
@@ -123,9 +125,12 @@ Do not create empty directories in advance. Add each folder when it has real con
 UNFORM/
   AGENTS.md
   README.md
+  dev/
+    motion/           # development-only harness; never imported by src/
   docs/
     DESIGN.md
     MOTION.md
+    MOTION-VERIFICATION.md
     ARCHITECTURE.md
     PROTOTYPE-REFERENCE.md
     HERO-SPEC.md
@@ -141,12 +146,14 @@ UNFORM/
     sections/         # homepage and experience sections
     components/       # shared primitives with at least two real uses
     content/          # typed static content modules
-    lib/              # routing, motion helpers, accessibility helpers
+    lib/              # routing and accessibility helpers
+    motion/           # UNF-003 motion foundation
     styles/           # tokens.css, global.css, section CSS
     assets/           # imported, hashed assets
     App.tsx
     main.tsx
   index.html
+  motion-dev.html     # development-only harness entry
   eslint.config.js
   package.json
   package-lock.json
@@ -156,7 +163,7 @@ UNFORM/
   vite.config.ts
 ```
 
-Current scaffold files are intentionally minimal: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, and `src/App.css` for the checkpoint screen. The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory.
+Current scaffold files are intentionally minimal: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, `src/App.css`, and the seven modules in `src/motion/`. The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and `motion-dev.html` are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only.
 
 ### 5.1 Component responsibility boundaries
 
@@ -381,12 +388,30 @@ Assets live in `src/assets` when imported and hashed, or `public/` when a stable
 
 ## 10. Animation Ownership Model
 
-- `app/` owns the single Lenis instance and the ScrollTrigger integration.
-- Each section owns one scoped `gsap.context()` and its own triggers.
-- The hero section owns its opening timeline and its scroll transformation. The field is 19 inline SVG rectangles with four accent frames; the opening and scroll math are in `HERO-SPEC.md`.
+**Implemented in UNF-003.** The foundation lives in `src/motion/` and exposes a small surface rather than the library instances.
+
+| Module | Owns | Public surface |
+| --- | --- | --- |
+| `gsap.ts` | The only plugin registration point; exports `gsap` and `ScrollTrigger` | `gsap`, `ScrollTrigger` |
+| `motionPreferences.ts` | The single shared `prefers-reduced-motion` MediaQueryList and its change listener | `getMotionPreference`, `subscribeMotionPreference`, `getServerMotionPreference` |
+| `useMotionPreference.ts` | React binding via `useSyncExternalStore` | `useMotionPreference()` |
+| `scrollRuntime.ts` | The single Lenis instance, ticker callback, refresh scheduling, disposal | `startScrollRuntime`, `getScrollRuntime`, `ScrollRuntime` type |
+| `useScrollRuntime.ts` | Shell lifecycle for the runtime; one call in the app shell | `useScrollRuntime()` |
+| `useMotionContext.ts` | One scoped, revertible `gsap.context()` per component | `useMotionContext(rootRef, setup, { enabled })` |
+| `scrollToTarget.ts` | Anchor/programmatic scrolling with a native fallback | `scrollToTarget(target, { offset })` |
+
+Rules in force:
+
+- `app/` owns the single Lenis instance and the ScrollTrigger integration through `useScrollRuntime`. A section must not create Lenis, call `gsap.ticker`, or change lag smoothing.
+- Each section owns one scoped `gsap.context()` through `useMotionContext` and its own triggers. Selector strings inside `setup` resolve against the component root.
+- Decorative setup is skipped entirely under reduced motion; the CSS default is the visible state.
+- A setup failure reverts only that context, restores its inline styles, logs the error, and leaves other sections and the runtime untouched.
+- Animations created asynchronously after `setup` returns are not owned by the context. Use `context.add()` or track and revert them explicitly.
+- Refresh after layout changes through the runtime API (`getScrollRuntime()?.refresh()`), which coalesces to one animation frame. Route transitions must kill outgoing triggers before initializing the incoming route.
+- The hero section owns its opening timeline and scroll transformation. The field is 19 inline SVG rectangles with four accent frames; the opening and scroll math are in `HERO-SPEC.md`.
 - Route-level components own route transitions and cleanup.
 - The IN MOTION route owns its chapter timelines and media preloading.
-- Shared motion helpers live in `src/lib/motion` only after a second real use.
+- Shared motion helpers stay in `src/motion` only after a second real use.
 - No global event bus, no animation registry singleton, no cross-section selectors.
 - No animation state in a global store.
 
@@ -461,7 +486,7 @@ Manual accessibility testing is required because the compatible jsx-a11y lint pl
 | Hero media | ≤ 250KB at 2x | Proposed |
 | Long tasks during scroll | No sustained task over 50ms | Proposed |
 
-Current build output is a scaffold measurement, not a production performance claim: about 220KB JS (69KB gzip) and 3.3KB CSS (1.2KB gzip). No Lighthouse or Core Web Vitals result has been produced.
+Current build output is a measurement of the scaffold plus motion foundation, not a production performance claim: 357.69 kB JS (119.82 kB gzip) and 3.77 kB CSS (1.32 kB gzip) across 30 modules. The UNF-002 scaffold measured 220.50 kB JS (69.11 kB gzip) and 3.31 kB CSS (1.17 kB gzip). The difference is GSAP, ScrollTrigger, and Lenis plus the motion foundation itself, all in the initial bundle because the shell owns the runtime. No Lighthouse or Core Web Vitals result has been produced.
 
 ---
 
@@ -497,6 +522,9 @@ Current checkpoint:
 - Browser console check
 - Manual contrast calculation
 - Manual keyboard and zoom review of the checkpoint screen
+- Development motion harness at `/motion-dev.html`: StrictMode, five runtime mount/unmount cycles, five preference cycles, forward and reverse scroll scrubbing, context isolation, section failure rollback, runtime failure rollback, native fallback, and responsive iframes
+
+The harness is development-only diagnostic tooling, not a test framework. It asserts against the real production modules through harness-owned instrumentation. Harness results, resource counts, and limitations are recorded in [`MOTION-VERIFICATION.md`](MOTION-VERIFICATION.md). Manual real-keyboard checks remain outside the harness.
 
 Future, with approval:
 
@@ -506,7 +534,7 @@ Future, with approval:
 - Visual regression at agreed viewports.
 - Performance traces on a mid-range device.
 
-No test framework is installed as of UNF-002R. Do not claim test coverage.
+No test framework is installed as of UNF-003V. Do not claim test coverage.
 
 ---
 
@@ -543,7 +571,10 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Auto-playing experience | 6.5s sequence without pause | Add pause, skip, exit, and static chapters |
 | TypeScript 5.9 instead of 7 | Older compiler than current | Required by type-aware lint; revisit when supported |
 | No jsx-a11y lint plugin | Accessibility regressions may slip | Manual review, Playwright/axe later |
-| GSAP plus Lenis complexity | Duplicate triggers, jank, cleanup leaks | Scoped contexts, one Lenis instance, strict lifecycle rules |
+| GSAP plus Lenis complexity | Duplicate triggers, jank, cleanup leaks | Implemented: one shell runtime, scoped contexts, strict lifecycle rules; harness verifies five cycles and StrictMode |
+| Lenis lag smoothing is global | Disposal resets GSAP to its documented 500/33 defaults, not an arbitrary prior value | Documented policy; sections must not change ticker settings |
+| HMR of a motion module | Module state could reset while a live runtime survives | Verified: component edits use Fast Refresh and keep one runtime; edits to non-component motion modules trigger a full document reload. Do not add custom module `accept` handlers for `src/motion` |
+| Reduced-motion media emulation | OS-level preference flips cannot be scripted from the design tools | CDP media emulation used on the production build; OS setting left untouched. Real-device OS switching remains untested |
 | Pinned horizontal gallery | Keyboard, reflow, and mobile problems | Native scroll first; pin only with approval and fallbacks |
 | Heavy IN MOTION sequences | Poor mobile performance | Route-level split, media budgets, reduced path, device testing |
 | SPA deep links | 404 on static hosts | Host rewrite and direct-entry tests |
@@ -560,7 +591,7 @@ The prototype findings are recorded with evidence and priority in `PROTOTYPE-REF
 1. Final font families and weights after comparison with the supplied references.
 2. Grid measurements and breakpoints after visual validation.
 3. Router approach: native History API or a library.
-4. GSAP and Lenis installation in UNF-003.
+4. ~~GSAP and Lenis installation in UNF-003.~~ Resolved in UNF-003 (GSAP 3.15.1, Lenis 1.3.29).
 5. MorphSVG use, only with a specific justified transition.
 6. Pinned horizontal gallery versus native horizontal scroll.
 7. Inquiry fields and confirmation behavior.
