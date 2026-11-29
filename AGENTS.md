@@ -12,25 +12,27 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site is not implemented. The current repository is a minimal scaffold plus specification documents.
+The production site is not implemented. The current repository is a minimal scaffold, the specification documents, and the two approved prototype references.
 
 ## 2. Current Checkpoint
 
 - Completed: UNF-001, Creative Direction (conceptual).
-- Current: UNF-002, Project Initialization & Design Specification.
+- Completed: UNF-002, Project Initialization & Design Specification.
+- Completed pending owner approval: UNF-002R, Approved Prototype Reconciliation & Hero Specification.
 - Next: UNF-003, Motion Foundation. Do not start it without explicit owner approval.
 
 Checkpoint sequence:
 
 1. UNF-001, Creative Direction.
 2. UNF-002, Project Initialization & Design Specification.
-3. UNF-003, Motion Foundation.
-4. UNF-004, Visual Foundation.
-5. UNF-005, Signature Hero.
-6. UNF-006, IN MOTION Experience.
-7. UNF-007, Functional Experience.
-8. UNF-008, Art Direction Polish.
-9. UNF-009, QA & Release.
+3. UNF-002R, Approved Prototype Reconciliation & Hero Specification (supplemental).
+4. UNF-003, Motion Foundation.
+5. UNF-004, Visual Foundation.
+6. UNF-005, Signature Hero.
+7. UNF-006, IN MOTION Experience.
+8. UNF-007, Functional Experience.
+9. UNF-008, Art Direction Polish.
+10. UNF-009, QA & Release.
 
 ## 3. Authority and Precedence
 
@@ -38,9 +40,17 @@ Project-specific owner decisions take precedence over every generic skill recomm
 
 1. Explicit owner instruction.
 2. `AGENTS.md` and the checkpoint brief.
-3. `docs/DESIGN.md`, `docs/MOTION.md`, `docs/ARCHITECTURE.md`.
+3. `docs/HERO-SPEC.md`, `docs/PROTOTYPE-REFERENCE.md`, `docs/DESIGN.md`, `docs/MOTION.md`, `docs/ARCHITECTURE.md`.
 4. Existing code and configuration.
 5. Generic skill advice.
+
+Reference hierarchy for visual and interactive decisions:
+
+1. Explicit owner-approved requirements.
+2. `references/UNFORM-v1.1-plus-hero.html` for the revised hero.
+3. `references/UNFORM-prototype-v1.1.html` for every other homepage section.
+4. The production architecture in `docs/ARCHITECTURE.md`.
+5. Unapproved proposals.
 
 Do not use a skill to override a locked decision. Do not claim a skill was used if it is unavailable. Read a skill's instructions before applying it.
 
@@ -76,7 +86,9 @@ Avoid:
 - Condensed display typography.
 - Unapproved visual redesigns.
 
-The UNF V1.1 prototype is the primary visual reference. It was not present during UNF-002. Do not claim visual fidelity until the reference is supplied and compared. Google Stitch was rejected; do not use it.
+The approved V1.1+ prototype is the authoritative hero reference. The original V1.1 remains authoritative for the marquee, manifesto, IN MOTION campaign, selected work, capabilities, and closing. Both files live in `references/` and must not be edited. Their checksums and extracted specifications are recorded in `docs/PROTOTYPE-REFERENCE.md`; the hero is specified in `docs/HERO-SPEC.md`.
+
+Do not claim production visual fidelity until UNF-005 is implemented and compared against the reference. Google Stitch was rejected; do not use it.
 
 ## 5. Design Constraints
 
@@ -103,7 +115,7 @@ Never use orange focus indicators on Whiteout. Never set Whiteout text on Nitro 
 
 ### Typography
 
-The owner prefers the original V1.1 Arial/Helvetica-style language: heavy, broad, tight negative tracking, monumental scale.
+The owner prefers the original V1.1 Arial/Helvetica-style language: heavy, broad, tight negative tracking, monumental scale. The prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display headings. That weight is not a real Arial weight and may be synthesized; the prototype is not proof of a production typeface.
 
 Candidate system, not visually approved:
 
@@ -136,7 +148,7 @@ Run the validation procedure in `docs/DESIGN.md` section 6.4 before claiming typ
 
 ## 6. Technology Boundaries
 
-Approved stack: React, Vite, TypeScript, custom CSS, DOM and SVG. GSAP, ScrollTrigger, SplitText, Flip, and Lenis are approved for UNF-003, not for UNF-002. MorphSVG requires a specific justification and owner approval.
+Approved stack: React, Vite, TypeScript, custom CSS, DOM and SVG. GSAP, ScrollTrigger, SplitText, Flip, and Lenis are approved for UNF-003, not for UNF-002 or UNF-002R. MorphSVG requires a specific justification and owner approval.
 
 Forbidden without explicit approval:
 
@@ -205,7 +217,7 @@ Leave changes unstaged unless the owner asks otherwise. Review `git status` and 
 
 ## 11. Validation Requirements
 
-Run the checks appropriate to the checkpoint. For UNF-002 and later scaffold work:
+Run the checks appropriate to the checkpoint. For scaffold work from UNF-002 onward:
 
 ```text
 npm run typecheck
@@ -224,6 +236,8 @@ Also verify:
 - Git changes stay within the authorized scope.
 - No unrelated files were overwritten.
 - No secrets or dependency directories are tracked.
+
+For documentation-only checkpoints, also verify reference checksums, internal links, and that no file in `src/`, configuration, or dependencies changed. Run typecheck, lint, and build to confirm the scaffold still passes.
 
 If browser tooling is unavailable, report browser validation as not performed. If a command fails, diagnose the real failure. Do not claim success.
 
@@ -246,12 +260,12 @@ Do not begin the next checkpoint in the report.
 ## 13. Forbidden Actions
 
 - Implementing the production homepage, hero, gallery, marquee, manifesto, artwork, accordion, experience, or inquiry flow before the authorized checkpoint.
-- Creating placeholder case study pages or a full production route tree during UNF-002.
+- Creating placeholder case study pages or a full production route tree during UNF-002 or UNF-002R.
 - Using Google Stitch or recreating the design through it.
 - Fabricating clients, awards, testimonials, metrics, URLs, features, test coverage, or performance results.
 - Adding unauthorized colors, fonts, packages, analytics, or backend services.
 - Committing, pushing, merging, tagging, releasing, or deploying without approval.
-- Hiding an unresolved dependency, especially the missing V1.1 reference.
+- Hiding an unresolved dependency or provisional decision, including the pending typography validation and the missing mobile navigation design.
 - Presenting a proposal as an owner-approved decision.
 
 ## 14. Guidance for Future Motion Work
@@ -273,6 +287,9 @@ When UNF-003 is authorized:
 - The marquee needs a pause control.
 - The horizontal gallery needs keyboard controls and a vertical fallback.
 - The IN MOTION experience needs an exit, a skip, and static chapters.
+- The hero field is 19 sharp-corner rectangles with four Nitro Orange accents. Keep the geometry from `docs/HERO-SPEC.md`; do not round the corners or add idle rotation.
+- The hero scroll transformation is reversible and unpinned. Do not add a mid-hero horizontal mask, bounce, elastic easing, particles, or 3D effects.
+- The static hero must render without animation and without JavaScript-injected artwork.
 - Measure performance on a mid-range device. Do not claim frame rates without evidence.
 
 ## 15. File Map
@@ -281,6 +298,10 @@ When UNF-003 is authorized:
 - `docs/DESIGN.md`: visual system, color, typography, sections, art direction, accessibility.
 - `docs/MOTION.md`: motion philosophy, sequence specifications, lifecycle, performance.
 - `docs/ARCHITECTURE.md`: environment, stack, dependencies, routes, content models, testing, risks.
+- `docs/PROTOTYPE-REFERENCE.md`: reference hierarchy, checksums, source-derived section and interaction specifications, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks.
+- `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
+- `references/UNFORM-prototype-v1.1.html`: approved reference for the non-hero homepage sections. Do not edit.
+- `references/UNFORM-v1.1-plus-hero.html`: approved reference for the revised hero. Do not edit.
 - `src/styles/tokens.css`: the only source of base color values.
 - `src/App.tsx`: development checkpoint screen, not the production homepage.
 
