@@ -6,9 +6,21 @@
     <meta name="theme-color" content="#191970" />
     <meta
       name="description"
-      content="UNFORM is a fictional independent digital and creative studio. This build is the UNF-002 development checkpoint."
+      content="UNFORM is a fictional independent digital and creative studio. This build is the UNF-004B development checkpoint: production visual foundation and design system."
     />
-    <title>UNFORM · UNF-002 Checkpoint</title>
+    <title>UNFORM · UNF-004B Checkpoint</title>
+    <!--
+      Preload only the primary display face (the wordmark family). All other
+      faces load on demand through unicode-range gating. Fonts are same-origin;
+      crossorigin is still required for font preloads.
+    -->
+    <link
+      rel="preload"
+      href="/fonts/archivo-black-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
     <div id="root"></div>

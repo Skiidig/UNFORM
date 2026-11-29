@@ -9,6 +9,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /*
+   * Sticky-header offset strategy. A future sticky navigation sets
+   * --nav-height (58px, the reference-derived header height) and every
+   * anchor or programmatic scroll that uses native hash navigation stops
+   * under the header instead of beneath it.
+   */
+  scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -19,6 +26,8 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
+  /* Default surface color for primitives that invert on hover. */
+  --surface-bg: var(--color-bg);
 }
 
 h1,

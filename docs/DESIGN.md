@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM, fictional independent digital and creative studio |
-| Checkpoint | UNF-002R, Approved Prototype Reconciliation & Hero Specification |
-| Document status | Working specification for UNF-003 onward; prototype references reconciled |
+| Checkpoint | UNF-004B, Production Visual Foundation & Design System |
+| Document status | Working specification for UNF-004V onward; typography approved and implemented |
 | Authority | Owner decisions override this document; this document overrides generic skill advice |
 | Last updated | 2026-11-29 |
 
@@ -123,6 +123,8 @@ Relative luminance measured during UNF-002: Royal Blue `0.0207`, Nitro Orange `0
 
 ### 5.1 Semantic roles
 
+All tokens live in `src/styles/tokens.css`. Surface contexts in `src/styles/layout.css` remap them per background so text, focus, muted, disabled, and selection stay accessible on all three fields.
+
 | Role | Token | Value | Constraint |
 | --- | --- | --- | --- |
 | Default background | `--color-bg` | Whiteout | Body default |
@@ -132,16 +134,22 @@ Relative luminance measured during UNF-002: Royal Blue `0.0207`, Nitro Orange `0
 | Primary text on dark | `--color-text-inverse` | Whiteout | 12.52:1 |
 | Primary text on orange | `--color-text` | Royal Blue | 4.55:1, allowed |
 | Muted text | `--color-text-muted` | Royal Blue at 72% | 5.78:1 on Whiteout |
+| Muted text on dark | `--color-text-muted-inverse` | Whiteout at 72% | 7.05:1 on Royal Blue |
+| Muted text on orange | resolves to `--color-text` | Royal Blue | 72% Royal Blue composited over orange measures ~3.4:1, below 4.5:1 for normal text, so orange surfaces carry no muted text |
 | Disabled text | `--color-text-disabled` | Royal Blue at 40% | 2.37:1, disabled controls only |
+| Disabled text on dark | `--color-text-disabled-inverse` | Whiteout at 40% | Disabled controls only |
 | Accent graphic | `--color-accent` | Nitro Orange | Never the only indicator of meaning |
 | Decorative border | `--color-border` | Royal Blue at 22% | 1.55:1, decoration only |
 | Essential border | `--color-border-strong` | Royal Blue | 12.52:1 |
-| Inverse decorative border | `--color-border-inverse` | Whiteout at 32% | Decoration only |
+| Inverse decorative border | `--color-border-inverse` | Whiteout at 32% | Decoration only; reference nav rule |
+| Inverse decorative border, strong | `--color-border-inverse-strong` | Whiteout at 60% | Decoration only; reference hero footer rule |
 | Focus on light | `--color-focus` | Royal Blue | 12.52:1 |
 | Focus on dark | `--color-focus-inverse` | Whiteout | 12.52:1 |
 | Focus accent on dark | `--color-focus-accent` | Nitro Orange | 4.55:1 on Royal Blue |
+| Focus on orange | resolves to Royal Blue inside `.u-surface--orange` | 4.55:1 | Never Whiteout (2.75:1) or orange-on-orange |
 | Selection background | `--color-selection-bg` | Royal Blue | Paired with Whiteout text |
 | Selection text | `--color-selection-text` | Whiteout | 12.52:1 |
+| Surface color for hover inversion | `--surface-bg` | the current surface background | Used by outlined buttons to flip text on hover |
 
 ### 5.2 Measured contrast
 
@@ -163,7 +171,7 @@ Ratios use the WCAG 2.x relative luminance formula.
 - **Nitro Orange on Royal Blue is allowed** at 4.55:1. Treat the margin as narrow: use it for display, labels at 16px or larger, rules, and graphic accents. Do not set long-form body copy in orange on blue.
 - **Royal Blue on Nitro Orange is the required text pairing** for orange sections. 4.55:1 passes normal text, but small thin type still needs care.
 - **Focus indicators never use orange on Whiteout.** Use Royal Blue on Whiteout, Whiteout on Royal Blue, or Royal Blue on Nitro Orange. All three clear 3:1.
-- **Disabled states** use 40% Royal Blue plus a non-color cue (`aria-disabled`, no pointer affordance). Disabled text is exempt from 1.4.3 but must remain identifiable.
+- **Disabled states** use 40% Royal Blue plus a non-color cue (`aria-disabled`, no pointer affordance). Disabled text is exempt from 1.4.3 but must remain identifiable. `disabled` removes a control from the tab order; `aria-disabled` keeps it focusable so assistive technology can report the state, so the owning handler must ignore activation when the attribute is set. CSS alone does not block pointer or keyboard activation.
 - **Selection** uses Royal Blue background with Whiteout text.
 - **Hover** must not rely on color alone. Pair color with underline thickness, rule position, fill, or transform.
 - **Borders that carry meaning** (input boundaries, active tab markers, dividers that separate interactive regions) use solid Royal Blue or Whiteout, not the 22% decorative token.
@@ -186,94 +194,96 @@ Orange may appear inside hover and active treatments as a secondary accent, neve
 
 ### 6.1 Status
 
-**Unvalidated.** The candidate system below follows the owner's revision toward the original V1.1 Arial/Helvetica-style language. The supplied prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display headings. Arial has no 1000 weight, so the rendered face is Arial Bold with possible synthesis. The prototypes therefore establish a visual target, not a production family.
+**Approved and implemented.** The owner reviewed the UNF-004A specimen and approved the recommended typography direction. UNF-004B implemented it: `src/styles/fonts.css` declares the production faces, `src/styles/tokens.css` carries the approved scale, and `src/styles/primitives.css` implements the roles. The specimens live at `/typography-dev.html` (UNF-004A, comparison evidence) and `/foundation-dev.html` (UNF-004B, production foundation).
 
-Treat every family, weight, size, and tracking value as provisional until the comparison in 6.4 is complete. The reference files are available; the typography work is not.
+Two measurement clarifications supersede earlier records:
 
-### 6.2 Candidate system
+- The previously documented **91.8%** figure describes the measured **h1 block-box** relationship in the reference, not the rendered glyph run. The measured reference **glyph run** is approximately **95.68% of the container** in the tested environment. The 91.8% value remains the correct description of the box measurement and of the calibration target recorded in the specimen data.
+- The rendered reference font metrics strongly match **Arial Black** in the tested Chromium/Windows environment. This identification is **metric-derived** (canvas measurement and weight-resolution evidence); it was not confirmed through direct CDP platform-font inspection. Platform-specific measurements are not universal browser behavior.
 
-| Role | Family | Weight | License | Source |
-| --- | --- | --- | --- | --- |
-| Wordmark, monumental display | Archivo Black | 400 (intrinsic black) | OFL-1.1 | Google Fonts / Fontsource 5.3.0 |
-| Editorial headings | Archivo | 800, 900 | OFL-1.1 | Google Fonts / Fontsource 5.3.0 |
-| Selective kinetic italic | Archivo Italic | 900 italic | OFL-1.1 | Google Fonts / Fontsource 5.3.0 |
-| Body copy | Space Grotesk | 400, 500 | OFL-1.1 | Google Fonts / Fontsource 5.3.0 |
-| Navigation, indices, labels | IBM Plex Mono | 400, 500 | OFL-1.1 | Google Fonts / Fontsource 5.3.0 |
+### 6.2 Approved production system
 
-Archivo Black declares a single heavy weight. Use `font-weight: 400` and never apply synthetic bold. Archivo Black has no italic; kinetic italic uses Archivo 900 Italic, not an oblique transform of Archivo Black.
+| Role | Family | Weight | Status |
+| --- | --- | --- | --- |
+| Wordmark, monumental display | Archivo Black | 400 (intrinsic black) | Approved, shipped |
+| Editorial headings | Archivo | 900 monumental, 800 secondary | Approved, shipped |
+| Selective kinetic italic | Archivo Italic | 900 italic (true italic asset) | Approved, shipped; no consumer until UNF-005/006 |
+| Body copy | Arial, Helvetica, sans-serif | 400 (system stack) | Approved, shipped |
+| Navigation, indices, labels | IBM Plex Mono | 400 | Approved, shipped |
+| Body strong candidate | Space Grotesk | 400–500 | **Not shipped.** Development candidate only |
+| Mono 500 | IBM Plex Mono | 500 | **Not shipped.** No approved component requires it |
 
-Do not use Barlow Condensed or any narrow display face. Do not substitute a condensed face to fit a line.
+Rules in force:
 
-### 6.3 Provisional roles
+- Archivo Black is used at its declared weight 400. Never apply synthetic bold.
+- Never use a synthetic oblique; the kinetic accent is the true italic face.
+- Do not use Barlow Condensed or any narrow display face.
+- Do not introduce Space Grotesk into production.
+- Font binaries live in `public/fonts/` with SIL OFL 1.1 texts; see `public/fonts/README.md`.
 
-Sizes below are production strategies, not locked values. Final values require the validation procedure in 6.4.
+### 6.3 Implemented scale (approved reference baselines)
 
-| Role | Family and weight | Provisional size strategy | Tracking | Line height |
-| --- | --- | --- | --- | --- |
-| Wordmark | Archivo Black 400 | Reference lockup: `21cqw`, capped at 440px; 91.8% of the visible site width. Candidate scale must match that proportion. | -0.095em reference; candidate range pending | 0.76 reference; candidate range pending |
-| Section display | Archivo 900 | `clamp(2.75rem, 10vw, 10rem)` | -0.02em to -0.03em | 0.9 to 1.0 |
-| Editorial heading | Archivo 800 | `clamp(1.75rem, 5vw, 4rem)` | -0.01em to -0.02em | 1.0 to 1.1 |
-| Body | Space Grotesk 400 | 1rem to 1.25rem | 0 | 1.55 to 1.7 |
-| Body strong | Space Grotesk 500 | Inherit body | 0 | Inherit |
-| Navigation | IBM Plex Mono 500 | 0.8125rem to 0.875rem | 0.06em to 0.1em | 1.2 |
-| Index and label | IBM Plex Mono 400 | 0.75rem to 0.8125rem | 0.08em to 0.12em | 1.2 |
-| Kinetic italic | Archivo 900 Italic | Display scale only | -0.01em to -0.02em | 0.95 |
+The tokens live in `src/styles/tokens.css`. The cqw terms resolve against the `.u-page` container.
 
-Declared reference values and browser-computed values are recorded in `PROTOTYPE-REFERENCE.md` section 8. At 1440px the V1.1+ wordmark computes to 302.4px with `-28.728px` tracking and a `229.824px` line box; at 390px it computes to 81.9px. These are evidence for proportion matching, not approved production sizes.
+| Role | Token group | Size | Weight | Tracking | Line height |
+| --- | --- | --- | --- | --- | --- |
+| Wordmark | `--type-wordmark-*` | `clamp(50px, 21cqw, 440px)` | 400 (Archivo Black) | −0.095em | 0.76 |
+| Closing display | `--type-display-xl-*` | `clamp(54px, 16cqw, 115px)` | 900 | −0.09em | 0.79 |
+| Selected work / capabilities | `--type-display-lg-*` | `clamp(37px, 10cqw, 74px)` | 900 | −0.08em | 0.85 |
+| Manifesto | `--type-display-md-*` | `clamp(32px, 9.3cqw, 80px)` | 900 | −0.075em | 0.94 |
+| Service heading | `--type-service-*` | `clamp(20px, 5.5cqw, 40px)` | 800 | −0.045em | default |
+| Kinetic accent | `--type-kinetic-*` | `clamp(50px, 15cqw, 115px)` | 900 italic | −0.09em | 0.77 |
+| Hero body | `--type-body-hero-*` | `clamp(12px, 1.2cqw, 17px)` | 400 (Arial) | 0 | 1.5, max-width 310px |
+| Editorial support copy | `--type-body-copy-*` | 13px | 400 (Arial) | 0 | 1.65 |
+| Micro label | `--type-micro-*` | 10px | 400 (Plex Mono) | 0.04em | 1.5 |
 
-Body measure: 55 to 72 characters. Display type may exceed the measure but must not create horizontal scrolling at 320px.
+The declared reference values (weight 1000 in the prototypes) map to Archivo 900 in production; the brief-approved scales above carry weight 900 explicitly. The hero wordmark baseline is approved for UNF-005; the production hero does not exist yet.
 
-### 6.4 Validation procedure
+**Word-spacing correction.** Archivo's space glyph measures 0.18em against Arial's 0.278em, so at display tracking the word gap rendered at roughly half the reference width (about 8px versus 16px at an 80px manifesto), and multi-word headings read as merged. Display roles carry `word-spacing: 0.1em`, which restores the reference's rendered word rhythm (measured 16.02px versus the Arial reference's ~16.2px at the tested manifesto size) without touching the approved size, weight, tracking, or line-height. The same correction will apply to the UNF-005 tagline role.
 
-Run this before any typography is described as approved.
+**Lockup-width direction.** The wordmark is governed by lockup width, not cap-height calibration. Archivo Black at the approved baseline measures a glyph run of **95.68% of the container at 1440, 1024, 768, 390, and 320 CSS pixels** in the tested environment — matching the reference glyph-run measurement exactly. Archivo Black renders caps approximately **4.35% shorter** than the measured reference face at the same size; this difference is documented and accepted, and no `scaleX`, glyph compression, or extreme tracking is used to compensate. The lockup carries the reference's −1% inline bleed and must not be clipped (UNF-005 acceptance).
 
-1. **Acquire the reference.** Use the supplied prototypes at 1440, 1024, 390, and 320 CSS pixels. Record the viewport, zoom, and font rendering environment.
-2. **Build a specimen, not a page.** Create an isolated route or static specimen with the candidate stack and an Arial/Helvetica control. Do not change production layout during validation.
-3. **Match cap height.** Render the wordmark at the same cap height as the reference, then compare width-to-height ratio, stem width, counter area, and sidebearings.
-4. **Compare glyph proportions.** Check `U`, `N`, `F`, `O`, `R`, `M`, and the numerals at 1:1. Record differences in counters, terminals, aperture, and stroke contrast.
-5. **Test tracking.** Compare -0.01em, -0.02em, -0.03em, -0.04em, and the reference -0.095em at display size. Select per role, not globally.
-6. **Check baseline alignment.** Mix display, body, and mono on one baseline. Confirm optical size relationships and line-height behavior.
-7. **Test oversized behavior.** Render from 120px to 440px. Check clipping, overflow, optical margin, and edge alignment.
-8. **Test responsive line breaking.** Check 320, 375, 414, 768, 1024, 1280, 1440, and 1920 CSS pixels. Record orphans, widows, and awkward breaks. Do not force line breaks with `<br>` unless the copy is a fixed display lockup.
-9. **Test italic behavior.** Confirm Archivo 900 Italic slant, overhang, and spacing. Reject synthetic oblique.
-10. **Measure loading behavior.** Record font transfer size, first contentful paint, and layout shift with the production loading strategy in 6.5.
-11. **Check legibility and accessibility.** Verify 200% zoom, text spacing overrides, contrast, and small mono labels. Confirm the type remains readable with system fallbacks.
-12. **Owner sign-off.** Record the result in this document. Until then, status stays **Unvalidated**.
+Known accessibility constraint: the hero body baseline floors at 12px, below the 16px body-text guidance. It is a reference-derived owner-approved baseline; keep long-form reading copy at larger sizes and revisit with the owner if the hero copy proves hard to read on small devices.
 
-Acceptance gates: glyph match, metric match, layout stability, loading stability, accessibility. A pass requires evidence from the reference, not preference.
+### 6.4 Validation record
 
-### 6.5 Loading, licensing, and sourcing
+The section 6.4 procedure from the UNF-002R specification was executed in UNF-004A through the isolated specimen (`/typography-dev.html`) against both approved references, at 1440, 1024, 768, 390, and 320 CSS pixels, with live canvas and DOM measurement of the rendered reference. The owner approved the recommended direction afterward. UNF-004V then re-measured the implemented production foundation at the same five widths and checked font loading in browser network logs; the results are in [`VISUAL-VERIFICATION.md`](VISUAL-VERIFICATION.md). Loading behavior on a production network profile, real browser-zoom reflow of the hero, and real-device rendering remain evidence gates for UNF-005.
 
-**Proposal.**
+### 6.5 Loading, licensing, and sourcing — implemented
 
-- Self-host WOFF2 files. Do not depend on a third-party font CDN at runtime.
-- Prefer Fontsource packages or direct downloads from the official Google Fonts repository. Verify the license file and package integrity.
-- Subset to Latin and the punctuation actually used. Keep the total font payload at or below 120KB for the initial route.
-- Preload only the critical display face. Do not preload four families.
-- Use `font-display: swap` with a metric-compatible fallback and `size-adjust`, `ascent-override`, `descent-override`, and `line-gap-override` to reduce layout shift. Measure CLS rather than assuming it.
-- Keep OFL license texts with the shipped assets and record the source URL, version, and download date.
-- Do not download font binaries from unverified mirrors. Do not fabricate availability or claim visual validation without evidence.
-
-The checkpoint scaffold currently loads no web fonts. It uses the declared fallback stacks so the environment can be verified without a font dependency.
+- Self-hosted WOFF2 in `public/fonts/`, served same-origin. No runtime font CDN, no npm font packages.
+- Source: official Google Fonts WOFF2 distributions (`fonts.gstatic.com`), fetched 2026-11-29 in UNF-004A and verified in the specimen. No mirrors, no unverified binaries.
+- Licensing: SIL OFL 1.1. `Archivo-OFL.txt`, `ArchivoBlack-OFL.txt`, and `IBMPlexMono-OFL.txt` ship beside the files; `public/fonts/README.md` records the source, date, and file roles.
+- Every face is `unicode-range`-gated: a file is fetched only when rendered text needs it. Latin-ext subsets and the italic faces are declared but never requested by the current routes.
+- Only `archivo-black-latin.woff2` (the primary display face) is preloaded from `index.html`.
+- `font-display: block` for the display faces (a monumental-lockup FOUT would reflow severely); `swap` for the 10px mono labels where the fallback shift is negligible; body copy is system Arial and never waits.
+- Measured initial-route payload: three files, 66.6 KB (archivo-black-latin 18,604 B + plex-mono-400-latin 14,648 B + archivo-var-latin 34,928 B). The symbol subset (1,376 B) joins only when ↗ or ∞ renders. Total stored production assets (9 files, ~223 KB) are distinct from the initial-route network payload.
+- Punctuation and symbols: ↗ (U+2197) and ∞ (U+221E) ship in a 1.4 KB Plex Mono subset. ↑ (U+2191) is not covered and renders through the platform mono fallback until a shipped component needs it.
+- Metric-compatible `size-adjust` fallbacks are a deferred refinement; with `font-display: block` the display fallback renders only on failure, and CLS is to be measured in UNF-005 rather than assumed.
+- `font-display: block` deliberately trades an invisible-text window (up to ~3s, short on the tested local origin) for no FOUT reflow of the monumental lockup. The editorial Archivo face is not preloaded; if UNF-005 shows a visible blank on a slow connection, preloading it or revisiting the policy is an UNF-005 decision.
+- UNF-004V verified the loading behavior in browser network logs: the initial route requests exactly the three latin files above; the italic faces and every latin-ext subset stay unloaded until rendered text needs them; the symbol subset joins only for ↗/∞. The foundation specimen renders the kinetic italic and therefore requests the italic latin file, which the production entry does not.
+- UNF-004V correction: the mono button primitive declared `font-weight: 700` while only IBM Plex Mono 400 ships, so the browser synthesised a bold face (measured 40% more ink at identical advance widths). `primitives.css` now uses the approved 400 and carries emphasis through the filled surface, 10px size, and tracking. No other role requests a weight the shipped faces cannot provide.
+- Full verification evidence, including the 95.68% glyph-run measurement, the 68,180-byte initial payload, and the checks that could not be run, is recorded in [`VISUAL-VERIFICATION.md`](VISUAL-VERIFICATION.md).
 
 ---
 
 ## 7. Grid, Spacing, and Composition
 
-**Proposal, pending visual validation.**
+**Implemented as a foundation in UNF-004B; column counts remain a proposal.**
 
-- Desktop: 12 columns. Tablet: 8 columns. Mobile: 4 columns.
-- Gutters: 24px desktop, 20px tablet, 16px mobile.
-- Outer margins: `clamp(1rem, 4vw, 4rem)`.
-- Baseline unit: 8px. Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192px.
-- Full-bleed color fields with an inner grid. Do not wrap the whole site in a centered card.
-- Asymmetry comes from column spans such as 7/5, 8/4, and 9/3, not from arbitrary offsets.
-- Text aligns to the grid. Artwork may bleed off-grid deliberately, but must not cause horizontal scroll.
-- Sharp edges. No radius, no shadow, no gradient, no glass.
-- Rules are 1px solid. Heavy rules are reserved for section breaks and active states.
-- Negative space is structural. It should separate ideas, not merely fill viewports.
+Implemented in `src/styles/layout.css` and `src/styles/tokens.css`:
 
-Final column counts, gutters, and margins require comparison with the reference. The prototypes use `5%` outer padding, a `10px` gallery gap, `4:3` covers, and content-driven container queries at 700px and 420px. They do not implement a 12-column grid. The 12-column proposal remains unvalidated.
+- Site gutter: `--gutter: 5%`, the reference outer padding. `.u-section` applies it with 36px block padding (35px where the reference specifies it for `.work`/`.services`).
+- Editorial divider and index row: `.u-sectiontop` (strong rule, facing micro labels).
+- Responsive typography container: `.u-page` (`container-type: inline-size`). cqw tokens resolve against it; with a classic scrollbar the page width already excludes the scrollbar, so cqw tracks the visible width.
+- Breakpoints: content-driven container queries at 700px and 420px, matching the approved references.
+- Sticky-header offset: `--nav-height: 58px` plus `scroll-padding-top` on `html`.
+- Clipping boundary: `.u-clip` (overflow hidden with isolation) for sections whose artwork bleeds past an edge. Never used to conceal layout defects, and never applied as a global `overflow-x: hidden`.
+- Document scrolling only; the prototype's `100dvh` inner scroll container is not reproduced.
+
+Proposal, pending section-level validation: 12 columns desktop / 8 tablet / 4 mobile, the 8px baseline spacing scale, and asymmetric column spans such as 7/5, 8/4, 9/3. The references do not implement a 12-column grid, and no production section exists yet; introduce columns when the first real section needs them. The references use 5% outer padding, a 10px gallery gap, 4:3 covers, and content-driven container queries at 700px and 420px.
+
+Composition rules unchanged: full-bleed color fields with an inner grid, no centered card wrapper, text on the grid with deliberate artwork bleed, sharp edges, 1px rules, and structural negative space.
 
 ---
 
@@ -283,7 +293,7 @@ Final column counts, gutters, and margins require comparison with the reference.
 
 - Mobile-first CSS. Breakpoints are content-driven. The prototypes use container queries at 700px and 420px; production breakpoints remain provisional at 480, 768, 1024, 1280, and 1600 CSS pixels.
 - Fluid type uses `clamp()` with a minimum that never drops below 16px for body copy.
-- Avoid viewport-width-only sizing. Pair `vw` with a minimum and maximum. The hero uses container-relative `cqw`; production should preserve the 91.8% wordmark lockup rather than copy a viewport unit blindly.
+- Avoid viewport-width-only sizing. Pair `vw` with a minimum and maximum. The hero uses container-relative `cqw`; production preserves the reference lockup proportion through the `.u-page` container rather than copying a viewport unit blindly.
 - Use `dvh` for full-viewport sections with a `vh` fallback. Do not reproduce the prototype's `100dvh` inner scroll container; production uses document scroll.
 - Horizontal galleries become vertical editorial lists or a native scroll region with visible controls on small screens.
 - Pinned sequences are disabled or shortened on mobile. No scroll hijacking at any width.
@@ -571,9 +581,10 @@ Target **WCAG 2.2 AA** where applicable.
 | V1.1 and V1.1+ reference files | Resolved | Present in `references/`; checksums in `PROTOTYPE-REFERENCE.md` |
 | Revised hero composition | Approved reference | V1.1+; production implementation pending UNF-005 |
 | Non-hero section fidelity | Approved reference | Original V1.1; production comparison pending |
-| Final font families and weights | Pending | Side-by-side specimen against the references |
-| Display sizes, tracking, line heights | Pending | Validation procedure 6.4; hero values extracted |
-| Grid columns, gutters, margins | Proposal | Layout comparison with the references |
+| Final font families and weights | **Resolved in UNF-004A/004B** | Owner-approved specimen; implemented in `fonts.css` |
+| Display sizes, tracking, line heights | **Resolved in UNF-004B** | Approved baselines implemented as tokens in `tokens.css` |
+| Word-spacing correction on display roles | Implemented, owner review available | 0.1em; compensates Archivo's narrower space glyph against the reference rendering |
+| Grid columns, gutters, margins | Gutter and section container implemented; column counts still proposal | Layout comparison when the first sections ship |
 | Navigation labels and order | Recorded from V1.1+ | Route and section mapping pending |
 | Mobile navigation design | Pending | Reference hides section links at 420px or less |
 | Marquee speed, direction, pause UI | Pending | Prototype is 18s with no pause; production pause required |

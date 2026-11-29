@@ -12,7 +12,7 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site is not implemented. The current repository is a minimal scaffold, the UNF-003 motion foundation, the specification documents, and the two approved prototype references. No production section, hero, navigation, or route exists.
+The production site is not implemented. The current repository is a minimal scaffold, the UNF-003 motion foundation, the UNF-004B production visual foundation, the specification documents, and the two approved prototype references. No production section, hero, navigation, or route exists.
 
 ## 2. Current Checkpoint
 
@@ -20,7 +20,10 @@ The production site is not implemented. The current repository is a minimal scaf
 - Completed: UNF-002, Project Initialization & Design Specification.
 - Completed pending owner approval: UNF-002R, Approved Prototype Reconciliation & Hero Specification.
 - Completed pending owner approval: UNF-003, Motion Foundation (sub-checkpoints UNF-003A through UNF-003E, integration gate UNF-003V).
-- Next: UNF-004, Visual Foundation. Do not start it without explicit owner approval.
+- Completed: UNF-004A, Typography Direction and Specimen Validation (owner approved the recommended typography direction).
+- Completed pending owner approval: UNF-004B, Production Visual Foundation & Design System.
+- Completed pending owner approval: UNF-004V, Final Visual Foundation Verification (evidence in `docs/VISUAL-VERIFICATION.md`).
+- Next: the owner's local closure commit for UNF-004. Do not start UNF-005 without explicit owner approval.
 
 Checkpoint sequence:
 
@@ -28,7 +31,7 @@ Checkpoint sequence:
 2. UNF-002, Project Initialization & Design Specification.
 3. UNF-002R, Approved Prototype Reconciliation & Hero Specification (supplemental).
 4. UNF-003, Motion Foundation.
-5. UNF-004, Visual Foundation.
+5. UNF-004, Visual Foundation (UNF-004A typography, UNF-004B production visual foundation, UNF-004V verification gate).
 6. UNF-005, Signature Hero.
 7. UNF-006, IN MOTION Experience.
 8. UNF-007, Functional Experience.
@@ -116,27 +119,27 @@ Never use orange focus indicators on Whiteout. Never set Whiteout text on Nitro 
 
 ### Typography
 
-The owner prefers the original V1.1 Arial/Helvetica-style language: heavy, broad, tight negative tracking, monumental scale. The prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display headings. That weight is not a real Arial weight and may be synthesized; the prototype is not proof of a production typeface.
+The owner prefers the original V1.1 Arial/Helvetica-style language: heavy, broad, tight negative tracking, monumental scale. The prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display headings. That weight is not a real Arial weight; in the tested Chromium/Windows environment the rendered metrics strongly match Arial Black, a metric-derived identification not confirmed through direct platform-font inspection.
 
-Candidate system, not visually approved:
+Approved production system (UNF-004A specimen validation, owner-approved; implemented in UNF-004B):
 
-- Archivo Black 400 for the wordmark and monumental display.
-- Archivo 800 to 900 for editorial headings.
-- Archivo 900 Italic for selective kinetic typography.
-- Space Grotesk 400 to 500 for body copy.
-- IBM Plex Mono 400 to 500 for navigation, indices, and technical labels.
+- Archivo Black 400 (intrinsic black face) for the wordmark and monumental display.
+- Archivo 900 for monumental editorial headings; Archivo 800 for secondary editorial headings.
+- Archivo 900 Italic for selective kinetic typography. True italic asset; never synthetic oblique.
+- Arial/Helvetica for body copy. Space Grotesk is a development candidate only and is not shipped.
+- IBM Plex Mono 400 for navigation, indices, and technical labels. Weight 500 is not shipped unless an actual approved component requires it.
 
 Rules:
 
 - Use Archivo Black at its declared weight. Never apply synthetic bold.
 - Do not use Barlow Condensed or any narrow display face.
-- Do not treat the candidate system as approved.
-- Do not lock display sizes, tracking, or grid measurements that have not been validated against V1.1.
-- Do not download font binaries from untrusted sources.
+- Display roles carry a 0.1em word-spacing correction that compensates Archivo's narrower space glyph (0.18em) against the reference's Arial rendering (0.278em); the approved size, weight, tracking, and line-height baselines are untouched.
+- The approved lockup-width direction governs the wordmark: judge the lockup by its glyph-run proportion (about 95.68% of the container, measured in the tested environment and matched by Archivo Black at the approved baseline), not by cap-height calibration. Archivo Black renders caps approximately 4.35% shorter than the measured reference face at the same size; that difference is documented and accepted.
+- Do not download font binaries from untrusted sources. Production WOFF2 files live in `public/fonts/` with SIL OFL 1.1 texts beside them.
 - Keep OFL license records with shipped fonts.
 - Typography changes must not alter approved layout, artwork, palette, content, or motion direction.
 
-Run the validation procedure in `docs/DESIGN.md` section 6.4 before claiming typography is resolved.
+The specimen validation was completed in UNF-004A; `docs/DESIGN.md` section 6 records the approved result and the UNF-004B specimen (`/foundation-dev.html`) demonstrates the implemented system.
 
 ### Layout and interaction
 
@@ -302,6 +305,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `docs/ARCHITECTURE.md`: environment, stack, dependencies, routes, content models, testing, risks.
 - `docs/PROTOTYPE-REFERENCE.md`: reference hierarchy, checksums, source-derived section and interaction specifications, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks.
 - `docs/MOTION-VERIFICATION.md`: UNF-003V verification record, measured resource counts, production isolation evidence, bundle sizes, NOT RUN checks.
+- `docs/VISUAL-VERIFICATION.md`: UNF-004V verification record for the production visual foundation: font declarations and network payload, word-spacing and lockup measurements, responsive and accessibility results, production isolation, remaining limitations.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
 - `src/motion/gsap.ts`: the only GSAP plugin registration point.
 - `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.
@@ -309,9 +313,16 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/motion/scrollToTarget.ts`: scrolling abstraction with native fallback.
 - `src/motion/useMotionContext.ts`: scoped, revertible component animation context.
 - `dev/motion/`, `motion-dev.html`: development-only harness. Never imported by `src/` and never part of the production build.
+- `dev/typography/`, `typography-dev.html`: development-only UNF-004A typography specimen. Never imported by `src/`.
+- `dev/foundation/`, `foundation-dev.html`: development-only UNF-004B visual foundation specimen. Imports the real production stylesheets; never part of the production build.
+- `public/fonts/`: approved production WOFF2 assets and SIL OFL 1.1 license texts, served same-origin. Unselected font candidates stay out of this directory.
 - `references/UNFORM-prototype-v1.1.html`: approved reference for the non-hero homepage sections. Do not edit.
 - `references/UNFORM-v1.1-plus-hero.html`: approved reference for the revised hero. Do not edit.
-- `src/styles/tokens.css`: the only source of base color values.
+- `src/styles/tokens.css`: the only source of base color values, and the record of the approved type scale and layout tokens.
+- `src/styles/fonts.css`: the only production `@font-face` declarations (Archivo Black, Archivo normal and italic, IBM Plex Mono 400).
+- `src/styles/global.css`: reset, base typography, focus, selection, sticky-header offset, reduced-motion reset.
+- `src/styles/layout.css`: page container, section container, surface contexts, clipping boundary.
+- `src/styles/primitives.css`: micro label, wordmark, editorial display roles, body copy, links, buttons, CTA circle, rules, accent underline.
 - `src/App.tsx`: development checkpoint screen, not the production homepage.
 
 If a future change conflicts with this file, stop and ask the owner.

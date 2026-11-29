@@ -221,16 +221,18 @@ white-space: nowrap
 margin: clamp(95px, 17vh, 190px) -1% 30px
 ```
 
-At the tested widths the wordmark occupies 91.8% of the visible `.site` width:
+Two different proportions were measured against the reference, and both are recorded because they are different quantities:
 
-| Viewport | Font size | Wordmark width | Site width | Ratio |
-| --- | --- | --- | --- | --- |
-| 1440 | 302.4px | 1312.7px | 1430px | 91.8% |
-| 1024 | 215.0px | 930.9px | 1014px | 91.8% |
-| 390 | 81.9px | 348.8px | 380px | 91.8% |
-| 320 | 67.2px | 284.6px | 310px | 91.8% |
+| Viewport | Font size | h1 block box | Site width | Block-box ratio | Glyph-run ratio (measured) |
+| --- | --- | --- | --- | --- | --- |
+| 1440 | 302.4px | 1312.7px | 1430px | 91.8% | ~95.68% |
+| 1024 | 215.0px | 930.9px | 1014px | 91.8% | ~95.68% |
+| 390 | 81.9px | 348.8px | 380px | 91.8% | ~95.68% |
+| 320 | 67.2px | 284.6px | 310px | 91.8% | ~95.68% |
 
-The `-1%` side margins let the lockup bleed slightly outside the 5% text padding. The orange period is part of the lockup and is included in the width.
+The **91.8%** figure describes the measured **h1 block box** (the element's border box, which is also the basis of the specimen's width-calibration target). The **rendered glyph run** — the actual text advance — is approximately **95.68% of the container** in the tested Chromium/Windows environment. Earlier documents that cited 91.8% as the rendered wordmark proportion were describing the block box. Both measurements are environment-specific, not universal browser behavior.
+
+The `-1%` side margins let the lockup bleed slightly outside the 5% text padding. The orange period is part of the lockup and is included in the width. The approved production direction is the **lockup-width direction**: the glyph-run proportion is the visual target, and Archivo Black at the approved baseline reproduces the 95.68% glyph-run ratio at 1440, 1024, 768, 390, and 320 CSS pixels in the tested environment (measured in UNF-004B through the production token set).
 
 ### 6.2 Supporting hierarchy
 
@@ -247,9 +249,9 @@ The tagline breaks into two lines: `FORM IS` and `TEMPORARY.` The body copy hold
 
 ### 6.3 Typography status
 
-The prototype's "1000" weight is not a real Arial weight. Windows renders Arial Bold, with possible synthesis. The approved hero is approval of composition, hierarchy, and motion, not of a production typeface.
+**Approved and implemented.** The prototype's "1000" weight is not a real Arial weight; in the tested Chromium/Windows environment the rendered metrics strongly match Arial Black, a metric-derived identification not confirmed through direct CDP platform-font inspection.
 
-The candidate system remains Archivo Black 400 for the wordmark, Archivo 800–900 for editorial headings, Archivo 900 Italic for kinetic italic, Space Grotesk 400–500 for body, and IBM Plex Mono 400–500 for navigation and metadata. None of these is visually approved. UNF-004 owns the comparison and must run `DESIGN.md` section 6.4.
+The owner approved the typography direction in UNF-004A and UNF-004B implemented it: Archivo Black 400 for the wordmark and monumental display, Archivo 900/800 for editorial headings, Archivo 900 Italic (true italic) for the kinetic accent, Arial/Helvetica for body copy, and IBM Plex Mono 400 for navigation and metadata. The wordmark is judged by the lockup-width direction: Archivo Black at the approved baseline reproduces the reference glyph-run proportion (about 95.68% of the container) at the tested widths, and its caps render approximately 4.35% shorter than the measured reference face at the same size — a documented, accepted difference with no `scaleX`, glyph compression, or extreme tracking compensation. Display roles carry a 0.1em word-spacing correction restoring the reference's rendered word gap (Archivo's space glyph is 0.18em versus Arial's 0.278em). See `DESIGN.md` section 6 for the full record.
 
 Do not use Barlow Condensed, a narrow display face, synthetic bold, or a horizontally scaled wordmark to imitate the prototype.
 
@@ -570,7 +572,7 @@ SVG transforms use user units. If the production code uses GSAP `x`/`y`/`rotatio
 
 The hero passes only when all of these hold:
 
-1. The wordmark occupies about 91.8% of the visible site width at 1440, 1024, 390, and 320 CSS pixels, and no glyph or the period is clipped.
+1. The wordmark's rendered glyph run occupies about 95.68% of the visible site width at 1440, 1024, 390, and 320 CSS pixels (the h1 block box measures about 91.8% at the same widths; both are environment-specific measurements), and no glyph or the period is clipped.
 2. The h1 exposes `UNFORM.` once to assistive technology; the decorative field is hidden.
 3. The field has exactly 19 sharp-corner rectangles with the widths, heights, and angles in the frame table.
 4. Exactly four frames use the 5.5px Nitro Orange stroke; the other fifteen use the 1.7px Whiteout stroke at 86% opacity.
@@ -599,5 +601,5 @@ The hero passes only when all of these hold:
 2. Should the 320px tagline/field overlap be resolved by narrowing the copy, moving the field, or accepting the overlap because the text is in front?
 3. Does the hero opening replay after returning from `/work/:slug` or `/experience/in-motion`? The current documents say no repeated entrance animations.
 4. Should the production wordmark use explicit glyph spans or SplitText? Explicit spans preserve the approved mask and accessibility; SplitText adds wrappers and cleanup cost.
-5. Which typographic candidate matches the prototype's Arial Bold cap height and stem width without synthetic bold? UNF-004 owns the answer.
+5. ~~Which typographic candidate matches the prototype's Arial Bold cap height and stem width without synthetic bold?~~ Resolved in UNF-004A/004B: Archivo Black at the approved baseline matches the reference glyph-run proportion; the ~4.35% cap-height difference is documented and accepted.
 6. Does the mobile header need a full navigation treatment before UNF-007? The approved reference hides the section links at 420px or less.

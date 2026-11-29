@@ -5,8 +5,17 @@
  * Every other token is a semantic alias or an opacity-based variant of those
  * three. Do not add new base color values.
  *
- * Typography families are candidates pending visual validation against the
- * UNF V1.1 prototype. No font binaries are loaded in this checkpoint.
+ * Typography families are the approved production system (UNF-004A specimen
+ * validation, owner-approved; implemented in UNF-004B):
+ *   - "Archivo Black" 400 for the wordmark and monumental display.
+ *   - "Archivo" 900/800 for editorial headings, 900 italic kinetic accent.
+ *   - Arial/Helvetica for body copy. Space Grotesk is a development candidate
+ *     only and is not shipped.
+ *   - "IBM Plex Mono" 400 for navigation, indices, and micro labels.
+ *
+ * The type-scale tokens carry the approved reference baselines verbatim. The
+ * cqw terms resolve against the nearest inline-size container (.u-page);
+ * without an ancestor container cqw falls back to viewport units.
  */
 
 :root {
@@ -27,12 +36,16 @@
   --color-text-inverse: var(--unf-whiteout);
   --color-text-muted: rgba(25, 25, 112, 0.72); /* 5.78:1 on Whiteout */
   --color-text-disabled: rgba(25, 25, 112, 0.4); /* exempt from 1.4.3 */
+  /* Inverse-surface variants (Whiteout text on Royal Blue) */
+  --color-text-muted-inverse: rgba(233, 236, 239, 0.72); /* 7.05:1 on Royal Blue */
+  --color-text-disabled-inverse: rgba(233, 236, 239, 0.4); /* exempt from 1.4.3 */
 
   /* Accent and decorative borders */
   --color-accent: var(--unf-nitro-orange);
   --color-border: rgba(25, 25, 112, 0.22); /* decorative only, 1.55:1 */
   --color-border-strong: var(--unf-royal-blue); /* 12.52:1 on Whiteout */
-  --color-border-inverse: rgba(233, 236, 239, 0.32); /* decorative only */
+  --color-border-inverse: rgba(233, 236, 239, 0.32); /* decorative only; reference 0x55 rule */
+  --color-border-inverse-strong: rgba(233, 236, 239, 0.6); /* reference 0x60 hero rule */
 
   /* Focus indicators. Never Nitro Orange on Whiteout. */
   --color-focus: var(--unf-royal-blue); /* 12.52:1 on Whiteout */
@@ -43,9 +56,67 @@
   --color-selection-bg: var(--unf-royal-blue);
   --color-selection-text: var(--unf-whiteout);
 
-  /* Candidate type families, pending visual validation */
+  /* Approved type families (production) */
   --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --font-editorial: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /*
+   * Approved type scale. Reference-derived baselines from the checkpoint brief
+   * and the V1.1/V1.1+ sources; cqw resolves against the .u-page container.
+   * Declared weights map to real faces (Archivo Black is intrinsically black
+   * at 400; Archivo is a variable 100–900 face). No synthetic bold anywhere.
+   */
+  /* Wordmark lockup — approved hero baseline; production hero is UNF-005. */
+  --type-wordmark-size: clamp(50px, 21cqw, 440px);
+  --type-wordmark-tracking: -0.095em;
+  --type-wordmark-leading: 0.76;
+
+  /* Editorial headings */
+  --type-display-xl-size: clamp(54px, 16cqw, 115px); /* closing */
+  --type-display-xl-tracking: -0.09em;
+  --type-display-xl-leading: 0.79;
+  --type-display-lg-size: clamp(37px, 10cqw, 74px); /* selected work, capabilities */
+  --type-display-lg-tracking: -0.08em;
+  --type-display-lg-leading: 0.85;
+  --type-display-md-size: clamp(32px, 9.3cqw, 80px); /* manifesto */
+  --type-display-md-tracking: -0.075em;
+  --type-display-md-leading: 0.94;
+  --type-service-size: clamp(20px, 5.5cqw, 40px); /* capability triggers, weight 800 */
+  --type-service-tracking: -0.045em;
+
+  /* Kinetic accent (Archivo 900 italic), reference campaign baseline */
+  --type-kinetic-size: clamp(50px, 15cqw, 115px);
+  --type-kinetic-tracking: -0.09em;
+  --type-kinetic-leading: 0.77;
+
+  /* Body copy. Hero baseline is reference-derived; note the 12px floor is a
+   * documented accessibility constraint of the approved hero composition. */
+  --type-body-hero-size: clamp(12px, 1.2cqw, 17px);
+  --type-body-hero-leading: 1.5;
+  --measure-body-hero: 310px;
+  --type-body-copy-size: 13px; /* editorial support copy, reference baseline */
+  --type-body-copy-leading: 1.65;
+  --measure-detail: 420px;
+
+  /* Navigation and metadata. 10px is the initial visual baseline; adjust
+   * upward where readability or the component context requires it. */
+  --type-micro-size: 10px;
+  --type-micro-leading: 1.5;
+  --type-micro-tracking: 0.04em;
+
+  /*
+   * Layout foundation. The 5% gutter and the section paddings are
+   * reference-derived; the prototype used 5% outer padding on every section.
+   * Breakpoints are content-driven container queries at 700px and 420px,
+   * matching the approved references.
+   */
+  --gutter: 5%;
+  --section-pad-block: 36px; /* .paper / .closing reference */
+  --section-pad-block-tight: 35px; /* .work / .services reference */
+  --nav-height: 58px; /* sticky-header offset strategy, see global.css */
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-slow: 300ms;
 }

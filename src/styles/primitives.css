@@ -1,0 +1,338 @@
+/*
+ * UNFORM visual primitives (UNF-004B).
+ *
+ * The primitives required by the known UNFORM design, each derived from a
+ * specific pattern in the approved references. Semantic HTML stays in the
+ * markup: these are classes for real buttons, anchors, and headings.
+ *
+ * Interaction states (default / hover / active / focus-visible / disabled)
+ * follow docs/DESIGN.md section 5.4. Hover motion is restrained at
+ * 150–300ms via the --motion-* tokens. Focus uses the global :focus-visible
+ * rule (2px solid, 3px offset) whose color follows the surface context, so
+ * orange focus indicators never appear on Whiteout.
+ */
+
+/* ------------------------------------------------------------ micro label */
+
+/*
+ * Navigation, indices, and technical metadata. Reference `.micro`: 10px/1.5
+ * monospace with 0.04em tracking. 10px is the approved initial visual
+ * baseline; bump the size in component context when readability requires it.
+ */
+.u-micro {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--type-micro-size);
+  line-height: var(--type-micro-leading);
+  letter-spacing: var(--type-micro-tracking);
+}
+
+/* --------------------------------------------------------------- wordmark */
+
+/*
+ * Wordmark treatment. Archivo Black at its single intrinsic weight 400 —
+ * no synthetic bold, no condensed or scaled letterforms. The approved hero
+ * baseline uses the lockup-width direction (the lockup proportion is the
+ * target, not cap-height calibration); Archivo Black renders caps
+ * approximately 4.35% shorter than the reference face at the same size, a
+ * documented and accepted difference. The production hero is UNF-005.
+ *
+ * The -1% inline margins are the reference lockup bleed: the glyph run is
+ * wider than its box (the reference h1 box measured 91.8% of the container
+ * while the glyph run measured about 95.68%), so the lockup is allowed to
+ * run slightly past the 5% text padding without causing horizontal scroll.
+ */
+.u-wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-wordmark-size);
+  letter-spacing: var(--type-wordmark-tracking);
+  line-height: var(--type-wordmark-leading);
+  white-space: nowrap;
+  margin-inline: -1%;
+}
+
+/* The Nitro Orange period is part of the lockup. */
+.u-wordmark__accent {
+  color: var(--color-accent);
+}
+
+/* Small logo lockup, reference `.logo` values. */
+.u-wordmark--logo {
+  font-size: 22px;
+  letter-spacing: -1.8px;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------- editorial heads */
+
+/*
+ * Editorial heading roles. Weights are real faces of the approved system:
+ * Archivo 900 monumental, 800 secondary, 900 italic kinetic. Margins are
+ * composition concerns and stay with the section styles. Any class works on
+ * any heading level; pick levels for document structure, not size.
+ *
+ * word-spacing correction: Archivo's space glyph is 0.18em against Arial's
+ * 0.278em, so at the approved display tracking the word gap renders at
+ * roughly half the reference width (about 8px versus 16px at an 80px
+ * manifesto) and multi-word headings read as merged. The 0.1em correction
+ * restores the reference's rendered word rhythm without touching the
+ * approved size, weight, letter-spacing, or line-height. Measured against
+ * the reference rendering; revisit if the display family ever changes.
+ */
+
+/* Studio manifesto display — V1.1 `.manifest h2`. */
+.u-display-md {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: var(--type-display-md-size);
+  letter-spacing: var(--type-display-md-tracking);
+  line-height: var(--type-display-md-leading);
+  word-spacing: 0.1em;
+}
+
+/* Selected work and capabilities display — V1.1 `.work h2` / `.services h2`. */
+.u-display-lg {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: var(--type-display-lg-size);
+  letter-spacing: var(--type-display-lg-tracking);
+  line-height: var(--type-display-lg-leading);
+  word-spacing: 0.1em;
+}
+
+/* Closing display — V1.1 `.closing h2`. */
+.u-display-xl {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: var(--type-display-xl-size);
+  letter-spacing: var(--type-display-xl-tracking);
+  line-height: var(--type-display-xl-leading);
+  word-spacing: 0.1em;
+}
+
+/* Capability trigger size — V1.1 `.service button`, weight 800. */
+.u-display-service {
+  font-family: var(--font-editorial);
+  font-weight: 800;
+  font-size: var(--type-service-size);
+  letter-spacing: var(--type-service-tracking);
+  word-spacing: 0.1em;
+}
+
+/*
+ * Kinetic accent — reference campaign baseline, Archivo 900 true italic.
+ * Selective use only; never a synthetic oblique.
+ */
+.u-kinetic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 900;
+  font-size: var(--type-kinetic-size);
+  letter-spacing: var(--type-kinetic-tracking);
+  line-height: var(--type-kinetic-leading);
+  word-spacing: 0.1em;
+}
+
+/* ------------------------------------------------------------- body copy */
+
+/* Editorial support copy, reference `.manifestbottom p` baseline. */
+.u-body-copy {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--type-body-copy-size);
+  line-height: var(--type-body-copy-leading);
+}
+
+/* Hero supporting copy, V1.1+ `.hero-copy p` baseline. */
+.u-body-hero {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--type-body-hero-size);
+  line-height: var(--type-body-hero-leading);
+  max-width: var(--measure-body-hero);
+}
+
+/* ----------------------------------------------------------------- links */
+
+/*
+ * Text link. Uses currentColor so it is correct on all three surface
+ * contexts. Hover doubles the underline and adds offset (DESIGN.md 5.4); the
+ * active state thickens further and dims slightly — a deliberate restraint
+ * instead of the fill-invert reserved for filled controls. Hover never
+ * relies on color alone: the thickness and offset change with it.
+ */
+.u-link {
+  color: currentColor;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition:
+    text-decoration-thickness var(--motion-fast) ease,
+    text-underline-offset var(--motion-fast) ease,
+    opacity var(--motion-fast) ease;
+}
+
+.u-link:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.u-link:active {
+  text-decoration-thickness: 3px;
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+/*
+ * Mono action button base. The reference buttons set bold small mono copy on
+ * solid fields, but the approved production face is IBM Plex Mono 400 only:
+ * declaring 700 would make the browser synthesise a bold face (UNF-004V
+ * measured 40% more ink at identical advance widths). Synthetic bold is
+ * prohibited, so the button carries the reference's emphasis through its
+ * filled surface, 10px size, and 0.04em tracking instead of a faux weight.
+ * If a real bold mono weight is approved later, raise the weight here.
+ *
+ * Hover dims the fill slightly (paired with the press state; the fill itself
+ * is already the strong affordance). Active presses down 1px. Disabled keeps
+ * 40% strength, drops the pointer affordance, and must carry aria-disabled or
+ * the disabled attribute.
+ *
+ * aria-disabled does not remove an element from the tab order and does not
+ * block activation, so the owning handler must ignore activation when the
+ * attribute is set; the CSS state alone is not a behaviour contract.
+ */
+.u-btn {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: var(--type-micro-tracking);
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    opacity var(--motion-fast) ease,
+    transform var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.u-btn:hover {
+  opacity: 0.85;
+}
+
+.u-btn:active {
+  transform: translateY(1px);
+}
+
+.u-btn:disabled,
+.u-btn[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+/* Filled Nitro Orange with Royal Blue text — reference `.nav .contact`. */
+.u-btn--accent {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  padding: 10px;
+}
+
+/* Filled Royal Blue with Whiteout text — reference `.closing button`. */
+.u-btn--inverse {
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  padding: 15px;
+  font-size: 12px;
+}
+
+/*
+ * Outlined transparent button — reference `.artcaption button`. Hover fills
+ * with currentColor and flips the text to the surface color, which every
+ * surface context provides through --surface-bg. Never orange-on-Whiteout:
+ * on the default surface the outline and text are Royal Blue.
+ */
+.u-btn--outline {
+  background: none;
+  color: currentColor;
+  border: 1px solid currentColor;
+  padding: 9px;
+}
+
+.u-btn--outline:hover {
+  background-color: currentColor;
+  color: var(--surface-bg);
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ CTA circle */
+
+/*
+ * Circular campaign action — reference `.arrow`. The only rounded element in
+ * the system; it is a control, not a decorative card. The glyph is an inline
+ * SVG (deterministic geometry, no platform arrow-fallback roulette) sized to
+ * the reference glyph scale. Hover is the approved rotate-and-grow over
+ * 250ms and is an enhancement: the button is fully usable without hover.
+ */
+.u-cta-circle {
+  width: clamp(65px, 7.5cqw, 96px);
+  height: clamp(65px, 7.5cqw, 96px);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--color-accent);
+  color: var(--unf-royal-blue);
+  cursor: pointer;
+  transition: transform var(--motion-base) ease;
+}
+
+.u-cta-circle:hover {
+  transform: rotate(35deg) scale(1.08);
+}
+
+.u-cta-circle:active {
+  transform: rotate(35deg) scale(1.02);
+}
+
+.u-cta-circle svg {
+  width: clamp(38px, 4.4cqw, 57px);
+  height: auto;
+  display: block;
+}
+
+/* ------------------------------------------------------------------ rules */
+
+/* Editorial divider. Strong variant is full-strength currentColor. */
+.u-rule {
+  border: 0;
+  border-top: 1px solid currentColor;
+  margin: 0;
+}
+
+/* Decorative variant: resolves to the muted alpha of the surface context
+ * (22% Royal Blue on Whiteout, 32–60% Whiteout on Royal Blue). Decoration
+ * only; never use it to separate interactive regions. */
+.u-rule--soft {
+  border-top-color: var(--color-border);
+}
+
+/* ------------------------------------------------- accent underline (em) */
+
+/*
+ * Editorial emphasis from the manifesto: normal-style text with a Nitro
+ * Orange underline. The underline is decorative punctuation on a monumental
+ * heading; the text itself keeps the strong pairing.
+ */
+.u-underline-accent {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.09em;
+}

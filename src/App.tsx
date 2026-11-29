@@ -20,8 +20,12 @@ const facts: readonly CheckpointFact[] = [
     value: 'React 19.3.1 · Vite 8.4.0 · TypeScript 5.9.3',
   },
   {
-    label: 'Linting',
-    value: 'ESLint 10.16.0 · typescript-eslint 8.74.0',
+    label: 'Typography',
+    value: 'Archivo Black 400 · Archivo 900/800 (+900 italic) · IBM Plex Mono 400 · Arial body',
+  },
+  {
+    label: 'Fonts',
+    value: 'Self-hosted WOFF2 in public/fonts/ · SIL OFL 1.1 · no runtime CDN',
   },
   {
     label: 'Palette',
@@ -34,7 +38,7 @@ const facts: readonly CheckpointFact[] = [
   {
     label: 'Scope',
     value:
-      'Scaffold only. Production homepage, motion system, and route tree are not implemented.',
+      'Visual foundation only. Production sections, hero, navigation, and routes are not implemented.',
   },
 ]
 
@@ -45,8 +49,8 @@ function App() {
     <main className="checkpoint">
       <header>
         <p className="checkpoint__eyebrow">UNFORM / Development checkpoint</p>
-        <h1 className="checkpoint__title">UNF-002</h1>
-        <p className="checkpoint__lede">Project initialization and design specification.</p>
+        <h1 className="checkpoint__title">UNF-004B</h1>
+        <p className="checkpoint__lede">Production visual foundation and design system.</p>
       </header>
 
       <section className="checkpoint__section" aria-labelledby="status-heading">

@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-003V, motion foundation integration verification |
-| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation; no production routes or sections |
+| Checkpoint | UNF-004B, production visual foundation & design system |
+| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation and the UNF-004B visual foundation; no production routes or sections |
 | Authority | Owner decisions override this document |
 
-This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004 through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. No production section, hero, navigation, or route exists.
+This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004V through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. UNF-004B added the production font declarations in `src/styles/fonts.css`, the token, layout, and primitive stylesheets, self-hosted fonts in `public/fonts/`, and the development-only foundation specimen. No production section, hero, navigation, or route exists.
 
 ---
 
@@ -80,6 +80,7 @@ The prototypes are standalone HTML with inline CSS, SVG, and JavaScript. They lo
 | CSS | Custom CSS with custom properties | n/a | No framework |
 | Motion | GSAP 3.15.1, ScrollTrigger | Installed | ScrollTrigger registered in `src/motion/gsap.ts`; SplitText and Flip deferred |
 | Smooth scroll | Lenis 1.3.29 | Installed | `autoRaf: false`, driven by the GSAP ticker |
+| Fonts | Archivo Black, Archivo (variable), IBM Plex Mono 400 | Self-hosted WOFF2 in `public/fonts/` | OFL-1.1; declared in `src/styles/fonts.css`; no runtime CDN, no npm font packages |
 | Routing | Native History API or a small router | Not installed | Library requires approval |
 
 ### 3.1 TypeScript version decision
@@ -127,6 +128,8 @@ UNFORM/
   README.md
   dev/
     motion/           # development-only harness; never imported by src/
+    typography/       # development-only UNF-004A specimen; never imported by src/
+    foundation/       # development-only UNF-004B specimen; imports production CSS, never part of the build
   docs/
     DESIGN.md
     MOTION.md
@@ -134,12 +137,12 @@ UNFORM/
     ARCHITECTURE.md
     PROTOTYPE-REFERENCE.md
     HERO-SPEC.md
+  public/
+    fonts/            # approved production WOFF2 and OFL license texts (added in UNF-004B)
+    media/            # optimized images and video
   references/
     UNFORM-prototype-v1.1.html
     UNFORM-v1.1-plus-hero.html
-  public/
-    fonts/            # WOFF2 and licenses, added in a later checkpoint
-    media/            # optimized images and video
   src/
     app/              # shell, router, providers, global motion setup
     routes/           # route-level components
@@ -148,12 +151,14 @@ UNFORM/
     content/          # typed static content modules
     lib/              # routing and accessibility helpers
     motion/           # UNF-003 motion foundation
-    styles/           # tokens.css, global.css, section CSS
+    styles/           # tokens.css, fonts.css, global.css, layout.css, primitives.css, section CSS
     assets/           # imported, hashed assets
     App.tsx
     main.tsx
   index.html
   motion-dev.html     # development-only harness entry
+  typography-dev.html # development-only typography specimen entry
+  foundation-dev.html # development-only foundation specimen entry
   eslint.config.js
   package.json
   package-lock.json
@@ -163,7 +168,7 @@ UNFORM/
   vite.config.ts
 ```
 
-Current scaffold files are intentionally minimal: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, `src/App.css`, and the seven modules in `src/motion/`. The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and `motion-dev.html` are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only.
+Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/fonts.css`, `src/styles/global.css`, `src/styles/layout.css`, `src/styles/primitives.css`, `src/App.css`, and the seven modules in `src/motion/`. The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and the three `*-dev.html` entries are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only. `public/fonts/` is copied verbatim into `dist/fonts/`, which is how the build isolates the nine approved binaries and three license texts from the unselected candidates that remain in `dev/typography/fonts/`.
 
 ### 5.1 Component responsibility boundaries
 
@@ -358,9 +363,12 @@ Rules:
 
 ## 8. Styling Architecture
 
-- `src/styles/tokens.css` holds the three base colors, semantic aliases, opacity variants, and candidate font stacks.
-- `src/styles/global.css` holds the reset, base typography, focus, selection, and reduced-motion reset.
-- Section styles are plain CSS files with a strict BEM-style naming convention (`section__element--state`).
+- `src/styles/tokens.css` holds the three base colors, semantic aliases, opacity variants, the approved type scale, and the layout tokens. It is the only source of base color values.
+- `src/styles/fonts.css` is the only `@font-face` location. Faces are unicode-range-gated; display faces use `font-display: block`, the mono face uses `swap`.
+- `src/styles/global.css` holds the reset, base typography, focus, selection, the sticky-header offset strategy, and the reduced-motion reset.
+- `src/styles/layout.css` holds the page container, section container, the three surface contexts that remap semantic tokens per background, and the clipping boundary.
+- `src/styles/primitives.css` holds the interaction and text primitives (micro label, wordmark, editorial display roles, body copy, links, buttons, CTA circle, rules, accent underline).
+- Section styles are plain CSS files with a strict BEM-style naming convention (`section__element--state`), added when sections exist.
 - CSS custom properties carry design decisions. Components consume semantic tokens, not raw hex values.
 - No Tailwind, no CSS-in-JS, no UI library, no CSS framework.
 - CSS Modules remain an option if selector collisions appear, but the current convention is sufficient for a single-author site.
@@ -374,7 +382,7 @@ Rules:
 
 | Asset | Strategy |
 | --- | --- |
-| Fonts | Self-hosted WOFF2, Latin subset, preload the display face only, metric fallbacks |
+| Fonts | **Implemented in UNF-004B.** Self-hosted WOFF2 in `public/fonts/`, unicode-range-gated, only the display face preloaded, `block`/`swap` split documented in `fonts.css` |
 | Hero image | AVIF/WebP with dimensions, preload, `fetchpriority="high"` |
 | Below-fold images | Lazy load, responsive `srcset`, explicit dimensions |
 | SVG artwork | Inline when animation needs node access; otherwise optimized external SVG. The hero field is inline SVG because the frames are animated |
@@ -486,7 +494,7 @@ Manual accessibility testing is required because the compatible jsx-a11y lint pl
 | Hero media | ≤ 250KB at 2x | Proposed |
 | Long tasks during scroll | No sustained task over 50ms | Proposed |
 
-Current build output is a measurement of the scaffold plus motion foundation, not a production performance claim: 357.69 kB JS (119.82 kB gzip) and 3.77 kB CSS (1.32 kB gzip) across 30 modules. The UNF-002 scaffold measured 220.50 kB JS (69.11 kB gzip) and 3.31 kB CSS (1.17 kB gzip). The difference is GSAP, ScrollTrigger, and Lenis plus the motion foundation itself, all in the initial bundle because the shell owns the runtime. No Lighthouse or Core Web Vitals result has been produced.
+Current build output is a measurement of the scaffold plus motion foundation plus visual foundation, not a production performance claim: 357.83 kB JS (119.90 kB gzip) and 12.48 kB CSS (3.03 kB gzip) across 33 modules. The UNF-002 scaffold measured 220.50 kB JS (69.11 kB gzip) and 3.31 kB CSS (1.17 kB gzip). The UNF-003 difference is GSAP, ScrollTrigger, and Lenis plus the motion foundation itself, all in the initial bundle because the shell owns the runtime. The UNF-004B difference is +0.14 kB JS (checkpoint copy) and a CSS total of 12.48 kB, +9.17 kB (+1.86 kB gzip) over the UNF-002 scaffold, for the font declarations, token scale, layout primitives, and interaction primitives. The initial route additionally downloads three font files (68,180 bytes, ~66.6 KiB): archivo-black-latin (preloaded), archivo-var-latin, and plex-mono-400-latin; the symbol subset, latin-ext subsets, and italic faces fetch only when rendered text needs them. No Lighthouse performance or Core Web Vitals result has been produced.
 
 ---
 
@@ -557,7 +565,7 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
 | Reference availability | Resolved | Both files are present and checksummed; do not edit them |
-| Typography unvalidated | Wordmark and editorial voice may be wrong | Run the DESIGN.md validation procedure in UNF-004 |
+| ~~Typography unvalidated~~ | Resolved | UNF-004A specimen validation, owner approval, and the UNF-004B implementation; residual cap-height and word-spacing differences are documented in `DESIGN.md` section 6 |
 | Hero geometry drift | The field stops matching the approved composition | Use the 19-frame table and formulas in HERO-SPEC.md; compare at 1440, 1024, 390, 320 |
 | Hero wordmark overflow at high zoom | Content clipping at 200% zoom or 400% reflow | Test the `nowrap` lockup; document a fallback |
 | Hero field/tagline overlap at 320px | Crowded corner | Adjust in UNF-005 and keep text above the field |
@@ -579,7 +587,7 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Heavy IN MOTION sequences | Poor mobile performance | Route-level split, media budgets, reduced path, device testing |
 | SPA deep links | 404 on static hosts | Host rewrite and direct-entry tests |
 | No backend inquiry flow | Cannot send real inquiries | Intentional; conceptual demo only |
-| Font licensing | Legal exposure | OFL sources, license records, no untrusted binaries |
+| Font licensing | Legal exposure | Resolved for fonts: OFL-1.1 texts ship in `public/fonts/`, source and date recorded in `public/fonts/README.md`; no untrusted binaries |
 | Contrast limits | Orange combinations fail | Royal Blue text on orange; no orange text on Whiteout |
 
 The prototype findings are recorded with evidence and priority in `PROTOTYPE-REFERENCE.md` section 10. They are limitations of the references, not defects in the React scaffold.
@@ -588,7 +596,7 @@ The prototype findings are recorded with evidence and priority in `PROTOTYPE-REF
 
 ## 18. Decisions Requiring Owner Approval
 
-1. Final font families and weights after comparison with the supplied references.
+1. ~~Final font families and weights after comparison with the supplied references.~~ Resolved in UNF-004A (owner-approved) and implemented in UNF-004B.
 2. Grid measurements and breakpoints after visual validation.
 3. Router approach: native History API or a library.
 4. ~~GSAP and Lenis installation in UNF-003.~~ Resolved in UNF-003 (GSAP 3.15.1, Lenis 1.3.29).

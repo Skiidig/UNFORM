@@ -1,0 +1,142 @@
+/*
+ * UNFORM production font declarations (UNF-004B).
+ *
+ * Approved typography system:
+ *   - Archivo Black 400 (intrinsic black face) — wordmark, monumental display.
+ *     Never apply synthetic bold and never declare another weight for it.
+ *   - Archivo variable 100–900 — editorial headings. Production uses 900
+ *     (monumental) and 800 (secondary); the variable file covers both.
+ *   - Archivo variable italic — the kinetic accent. A true italic face; never
+ *     synthesize an oblique. No current route renders italic text, so the
+ *     italic files are not requested until a consumer ships (UNF-005/006).
+ *   - Arial, Helvetica, sans-serif — body copy. A system stack, not a webfont.
+ *   - IBM Plex Mono 400 — navigation, indices, micro labels. Weight 500 is a
+ *     development candidate only and is not shipped.
+ *
+ * Assets live in /public/fonts/ and are served same-origin. Official Google
+ * Fonts WOFF2 distributions with SIL OFL 1.1 texts beside them; see
+ * public/fonts/README.md. Every face is gated by unicode-range, so a file is
+ * fetched only when rendered text actually needs it. The initial-route payload
+ * is therefore archivo-black-latin + archivo-var-latin + plex-mono-400-latin
+ * (plus the symbol subset only when ↗ or ∞ renders), approximately 69 KB.
+ *
+ * font-display: display faces use `block` so a monumental lockup never renders
+ * in the fallback and then reflows (a FOUT at 300px is severe); the fallback
+ * appears only if the font fails to load. Micro labels use `swap` so
+ * navigation and metadata paint immediately; a 10px mono swap is visually
+ * negligible. Body copy is system Arial and never waits on a webfont.
+ *
+ * Fallback stacks are declared on the --font-* tokens in tokens.css.
+ */
+
+/* ---------------------------------------------------------------- Archivo */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('/fonts/archivo-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('/fonts/archivo-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * The kinetic italic accent. Selective use only. Because no element currently
+ * sets font-style: italic with this family, the browser downloads nothing.
+ */
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('/fonts/archivo-italic-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('/fonts/archivo-italic-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------------------------------------------------------- Archivo Black */
+
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/archivo-black-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/archivo-black-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ----------------------------------------------------------- IBM Plex Mono */
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * ↗ (U+2197) and ∞ (U+221E) are not inside the Google latin subsets above.
+ * They render from this tiny subset; U+2191 (↑, back to top) is not covered
+ * and falls back to the platform mono face until a shipped component needs it.
+ */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plex-mono-400-symbols.woff2') format('woff2');
+  unicode-range: U+2197, U+221E;
+}

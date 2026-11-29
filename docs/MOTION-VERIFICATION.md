@@ -188,6 +188,8 @@ Correction, harness only:
 
 Regression: run C reported triggers=0 for all five reduced phases and triggers=1 for all five full phases, 19 PASS, 0 FAIL.
 
+> UNF-004V re-run (2026-11-29): the full harness suite was executed once more on a fresh document after the visual foundation work — 19 PASS, 0 FAIL, 2 manual NOT RUN rows (keyboard interaction and scrolling, keyboard focus visibility). `motion-dev.html?reduced=1` started in reduced mode with the runtime `native only`, zero Lenis instances, and working native scrolling. No motion module was modified. The rows themselves are unchanged; the only visual change was the mono button weight correction recorded in `VISUAL-VERIFICATION.md`.
+
 **Stale NOT RUN text (P3).** The two manual keyboard entries stated that the browser input tool rejected key and pointer input. Real key input works in this environment. The detail text now states that the checks are not automated by the harness and were performed separately with real keyboard input. Their status remains NOT RUN so they are never counted as PASS.
 
 No production module, dependency, configuration, or approved reference was changed in UNF-003V.
@@ -255,6 +257,8 @@ Source-derived rather than browser-verified: Safari/Firefox behavior, real OS pr
 ## 13. Readiness
 
 **UNF-004 (Visual Foundation):** ready. The motion foundation is isolated, documented, and does not impose a visual system. The existing checkpoint screen is unchanged, and the palette and typography decisions remain provisional as specified.
+
+> Superseded note (UNF-004B): the typography and visual foundation described above as provisional were subsequently validated (UNF-004A, owner-approved) and implemented. This record is retained as written because it documents the state at UNF-003V; the current decisions live in `DESIGN.md` section 6.
 
 **UNF-005 (Signature Hero):** ready to start after owner approval. The hero can rely on one shell-owned runtime, a scoped context hook, a shared reduced-motion store, and a scroll helper. Before implementation, keep the following in force:
 

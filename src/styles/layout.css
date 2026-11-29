@@ -1,0 +1,98 @@
+/*
+ * UNFORM layout foundation (UNF-004B).
+ *
+ * A small set of editorial layout primitives derived from the approved
+ * references. The prototype used a full-width .site scroller with 5% outer
+ * padding, content-driven container queries, and full-bleed color fields.
+ * Production keeps document scrolling (never the prototype's 100dvh inner
+ * container) and reproduces the proportions with the primitives below.
+ *
+ * Nothing here is a component wrapper; every class is plain CSS consumed
+ * directly in markup.
+ */
+
+/*
+ * The responsive typography container. Every cqw-based type token resolves
+ * against the nearest .u-page. With a classic scrollbar the page width already
+ * excludes the scrollbar, so cqw tracks the visible width like the reference
+ * did. Fixed-position overlays (future modals) must live outside this
+ * element: inline-size containment makes it a containing block.
+ */
+.u-page {
+  container-type: inline-size;
+}
+
+/*
+ * Section container. Inline padding is the reference-derived 5% gutter; block
+ * padding defaults to the most common reference value (36px, .paper/.closing)
+ * and may be overridden by a section to 35px (.work/.services) or tighter
+ * values where the reference specifies them.
+ */
+.u-section {
+  padding: var(--section-pad-block) var(--gutter);
+}
+
+/*
+ * Editorial divider and section index row: a strong rule with facing micro
+ * labels, straight from the reference `.sectiontop`. The rule uses
+ * currentColor so it stays correct on all three surface contexts.
+ */
+.u-sectiontop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid currentColor;
+  padding-top: 10px;
+}
+
+/*
+ * Surface contexts. They remap the semantic tokens so text, focus, muted,
+ * disabled, and selection colors stay accessible on each background. Contrast
+ * notes:
+ *   - Royal Blue surface: Whiteout text 12.52:1; focus and muted switch to
+ *     Whiteout variants.
+ *   - Nitro Orange surface: Royal Blue text 4.55:1 (narrow margin — keep
+ *     orange-surface copy generous in size and weight). Focus stays Royal
+ *     Blue. There is no muted text on orange: 72% Royal Blue composited over
+ *     orange measures about 3.4:1, below the 4.5:1 normal-text threshold, so
+ *     muted resolves to full Royal Blue.
+ *   - Default surface (Whiteout) needs no remapping.
+ */
+.u-surface--blue {
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  --surface-bg: var(--color-bg-inverse);
+  --color-text-muted: var(--color-text-muted-inverse);
+  --color-text-disabled: var(--color-text-disabled-inverse);
+  --color-border: var(--color-border-inverse);
+  --color-border-strong: var(--color-text-inverse);
+  --color-focus: var(--color-focus-inverse);
+  --color-selection-bg: var(--unf-whiteout);
+  --color-selection-text: var(--unf-royal-blue);
+}
+
+.u-surface--orange {
+  background-color: var(--color-bg-accent);
+  color: var(--color-text);
+  --surface-bg: var(--color-bg-accent);
+  /* No muted text on orange; see the contrast note above. */
+  --color-text-muted: var(--color-text);
+  --color-border: var(--unf-royal-blue);
+  /* Focus on Nitro Orange is Royal Blue (4.55:1). Orange on orange would be
+   * invisible; Whiteout on orange fails at 2.75:1. */
+  --color-focus: var(--unf-royal-blue);
+  --color-focus-accent: var(--unf-royal-blue);
+}
+
+/*
+ * Intentional clipping boundary for sections whose artwork bleeds past an
+ * edge (the hero field crops at the right edge; the campaign stage clips its
+ * bars). `isolation` keeps negative-z artwork inside the section's stacking
+ * context, as the reference hero does. Never use this to hide layout defects,
+ * and never hide horizontal overflow with it.
+ */
+.u-clip {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}

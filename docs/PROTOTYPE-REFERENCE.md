@@ -61,7 +61,7 @@ Opacity variants appear as `#e9ecef55`, `#e9ecef60`, `#e9ecef88`, and `#191970` 
 - Navigation buttons: `10px monospace`.
 - Logo: `22px`, `font-weight: 1000`, letter spacing `-1.8px`, line height `0.8`.
 - Wordmark: `font-weight: 1000`, letter spacing `-0.095em`, line height `0.76`, `white-space: nowrap`.
-- No web font is loaded. Windows renders Arial. Arial has no 1000 weight, so the declared 1000 resolves to the boldest available face, with browser synthesis possible. The prototypes are not evidence for a production font family.
+- No web font is loaded. In the tested Chromium/Windows environment the declared weight 1000 resolves to a face whose metrics strongly match Arial Black (metric-derived identification through canvas measurement and weight-resolution evidence, not confirmed by direct CDP platform-font inspection; platform-specific results are not universal). The prototypes are not evidence for a production font family, but they establish the visual target the approved production system reproduces.
 
 ### 3.3 Layout and scroll
 
@@ -257,7 +257,7 @@ Browser validation used Chromium in the OpenCode desktop browser on 2026-11-29. 
 | 390 × 844 | 794 | 81.9px | 348.8px | 374.3 × 294.2 | 167.7px | 223.6px |
 | 320 × 640 | 590 | 67.2px | 284.6px | 305.3 × 240.0 | 135.0px | 151.5px |
 
-The wordmark occupies 91.8% of the visible `.site` width at every tested size. The lockup is width-driven, not pixel-driven.
+The wordmark's **h1 block box** occupies 91.8% of the visible `.site` width at every tested size, while its **rendered glyph run** measures approximately 95.68% of the container in the tested environment (both are environment-specific). The lockup is width-driven, not pixel-driven.
 
 ### 7.2 Breakpoint rules
 
@@ -281,31 +281,33 @@ The original V1.1 also hides non-contact navigation links at `max-width: 420px`,
 
 ## 8. Typography validation status
 
-**Not validated. Candidate system remains provisional.**
+**Resolved in UNF-004A/UNF-004B. Owner-approved.**
 
-The prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display and section headings. The browser reports the declared family and weight, but the rendered face is Arial Bold with possible synthesis. The prototypes therefore support the owner's preference for heavy, broad, tightly tracked letterforms. They do not prove that Archivo Black, Archivo, Space Grotesk, or IBM Plex Mono match the reference.
+The prototypes declare Arial/Helvetica at weight 1000 for the wordmark and 900/800 for display and section headings. In the tested Chromium/Windows environment the rendered face's metrics strongly match Arial Black; this identification is metric-derived (canvas advance and cap-height measurement plus weight-resolution evidence), not confirmed through direct CDP platform-font inspection, and platform-specific measurements are not universal browser behavior. The prototypes support the owner's preference for heavy, broad, tightly tracked letterforms.
 
-The production candidate remains:
+The production system is now approved and implemented:
 
-| Role | Candidate | Declared weight | Status |
+| Role | Family | Declared weight | Status |
 | --- | --- | --- | --- |
-| Wordmark and monumental display | Archivo Black | 400, intrinsic black | Provisional |
-| Editorial headings | Archivo | 800–900 | Provisional |
-| Kinetic italic | Archivo Italic | 900 italic | Provisional |
-| Body | Space Grotesk | 400–500 | Provisional |
-| Navigation, indices, labels | IBM Plex Mono | 400–500 | Provisional |
+| Wordmark and monumental display | Archivo Black | 400, intrinsic black | **Approved, shipped** |
+| Editorial headings | Archivo | 900 monumental, 800 secondary | **Approved, shipped** |
+| Kinetic italic | Archivo Italic | 900 italic, true italic | **Approved, shipped** |
+| Body | Arial, Helvetica, sans-serif | 400, system stack | **Approved, shipped** |
+| Navigation, indices, labels | IBM Plex Mono | 400 | **Approved, shipped** |
+| Body candidate | Space Grotesk | 400–500 | **Not shipped**; development candidate only |
+| Mono candidate | IBM Plex Mono | 500 | **Not shipped**; no approved component requires it |
 
-Typeface approval belongs to UNF-004. Run the validation procedure in `DESIGN.md` section 6.4. Do not describe the production typography as approved before that comparison exists.
+Validation evidence and measured results: the UNF-004A specimen (`/typography-dev.html`, comparison against both references) and the UNF-004B foundation specimen (`/foundation-dev.html`, production token set). The approved lockup-width direction is confirmed by proportion: Archivo Black at the approved baseline measures a glyph run of 95.68% of the container at 1440, 1024, 768, 390, and 320 CSS pixels in the tested environment, matching the reference glyph-run measurement; the reference h1 block box measures 91.8% at the same widths. Archivo Black's caps render approximately 4.35% shorter than the measured reference face at the same size — documented and accepted, with no scaleX, glyph compression, or extreme tracking compensation. See `DESIGN.md` section 6 for the implemented parameters, loading strategy, and licensing record.
 
 Reference type values worth matching by proportion, not by copying pixels:
 
-- Wordmark width is about 91.8% of the visible site width at every tested viewport.
+- Wordmark glyph run is about 95.68% of the visible site width at every tested viewport (block box 91.8%).
 - Wordmark tracking is `-0.095em`; line height is `0.76`.
 - Tagline tracking is `-0.05em`; line height is `0.95` in V1.1 and `0.91` in V1.1+.
 - Micro labels use a monospace face at 10px with `0.04em` tracking.
 - Section headings use negative tracking between `-0.075em` and `-0.09em`.
 
-Declared values, computed values, and visually measured proportions are different evidence. This document records declared and computed values. Visual glyph matching has not been performed.
+Declared values, computed values, and visually measured proportions are different evidence. This document records declared and computed values; the specimen recorded the visual comparison against the production faces.
 
 ---
 
@@ -317,7 +319,7 @@ Declared values, computed values, and visually measured proportions are differen
 | `site.onscroll` writing SVG attributes and inline styles | Scoped ScrollTrigger with `scrub` and `quickSetter` | No per-frame React state; no synchronous layout reads in the scroll handler |
 | Vanilla WAAPI opening | One GSAP timeline in `useLayoutEffect` with a scoped context | Idempotent under StrictMode; revert on unmount |
 | Runtime-generated SVG frames | React-rendered inline SVG from a typed frame array | Artwork visible without JavaScript; no duplicate IDs |
-| `cqw` sizing on `.site` | A named container or a documented viewport-relative scale | Preserve the 91.8% wordmark lockup and the breakpoint ratios |
+| `cqw` sizing on `.site` | A named container or a documented viewport-relative scale | Preserve the reference lockup proportion (glyph run ~95.68%, block box 91.8%) and the breakpoint ratios |
 | IntersectionObserver reveals | ScrollTrigger `once` plus SplitText or explicit spans | Revert wrappers; no hidden content if the trigger fails |
 | Native horizontal snap gallery | Native scroll with visible controls, keyboard support, vertical fallback | No pinned horizontal track on narrow or reduced-motion paths |
 | Project modal | `/work/:slug` route with optional Flip transition | Real links, direct URLs, focus restoration, abort in-flight Flip |
@@ -348,7 +350,7 @@ Priority: **P1** blocks acceptance or accessibility, **P2** needs a production d
 | P1 | Marquee has no pause control | 18s infinite CSS animation | Visible pause/play control and a static two-line reduced-motion state |
 | P1 | Scroll handler reads layout and writes attributes on every event | `getBoundingClientRect` plus `setAttribute` in `onscroll` | Move to rAF/ScrollTrigger; batch reads and writes; measure long tasks |
 | P1 | Artwork is generated at runtime | Both hero SVGs are empty until JavaScript runs | Render frames in markup so the static composition survives script failure |
-| P1 | Typography is unvalidated | Arial Bold with declared 1000 | Run the UNF-004 specimen comparison before any fidelity claim |
+| P1 | ~~Typography is unvalidated~~ Resolved in UNF-004A/004B | Arial Black metrics in the tested environment; approved system implemented | Closed: specimen validation, owner approval, production `fonts.css` |
 | P1 | Focus ring can fail 3:1 on orange | `currentColor` whiteout outline on the closing section's orange field | Use Royal Blue focus on orange fields; never whiteout on orange |
 | P1 | Experience auto-plays for 6.5s without a pause control | Modal sequence | Add pause, skip, exit, and static chapters in production |
 | P2 | Accordion lacks `aria-controls` and a region | Plain `div` detail | Implement the disclosure pattern with labelled region |
@@ -386,7 +388,7 @@ Prototype limitations are not defects in the React scaffold. The scaffold is a c
 | Solid Royal Blue navigation | Approved reference treatment | Both prototypes |
 | Adaptive section-based navigation colors | Not approved, future proposal | Not in either reference |
 | Fullscreen mobile navigation | Not approved, future proposal | Not in either reference |
-| Production font families | Provisional | No visual comparison yet |
+| Production font families | **Approved and shipped** | UNF-004A specimen validation and owner approval; implemented in UNF-004B |
 | Grid measurements and breakpoints | Provisional | Extracted evidence, not production locks |
 | Mobile navigation design | Pending | Gap in the reference |
 | Three production experience chapters | Approved narrative | `MOTION.md`; not implemented |
@@ -401,7 +403,7 @@ Prototype limitations are not defects in the React scaffold. The scaffold is a c
 
 1. The approved direction names a top-edge crop, but the resolved static source leaves a 61–224px gap below the hero top at the tested widths. UNF-005 needs an owner decision if a stronger static crop is required.
 2. The mobile header hides `WORK`, `STUDIO`, and `IN MOTION`. What replaces them, and does the owner approve a fullscreen menu for UNF-007?
-3. The prototype's Arial Bold look is the visual target. UNF-004 must decide whether Archivo Black at 400 matches its cap height, stem width, and counters without synthetic bold.
+3. ~~The prototype's Arial Bold look is the visual target. UNF-004 must decide whether Archivo Black at 400 matches its cap height, stem width, and counters without synthetic bold.~~ Resolved in UNF-004A/004B: Archivo Black 400 is approved on the lockup-width direction; the ~4.35% cap-height difference from the measured reference face is documented and accepted.
 4. Do the prototype navigation labels (`WORK`, `STUDIO`, `IN MOTION`, `LET'S TALK ↗`) remain the production labels, or do they map to the route set and section names?
 5. Should the hero opening replay after returning from a project or the experience? The reference has no router; the production documents currently say no repeated entrance animations.
 6. Should the four-state experience motif survive inside the three-chapter narrative, and in what form? UNF-006 owns this.
