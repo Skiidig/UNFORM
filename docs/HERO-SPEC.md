@@ -4,10 +4,10 @@
 | --- | --- |
 | Project | UNFORM |
 | Checkpoint | UNF-002R, approved reference reconciliation |
-| Hero status | Approved visual and interaction reference; production hero not implemented |
+| Hero status | Verified. Static composition (UNF-005A), choreography (UNF-005B), and final verification (UNF-005V) complete pending owner approval |
 | Authority | Owner decisions override this document |
 | Reference | `references/UNFORM-v1.1-plus-hero.html` |
-| Related | [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md), [`DESIGN.md`](DESIGN.md), [`MOTION.md`](MOTION.md) |
+| Related | [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md), [`DESIGN.md`](DESIGN.md), [`MOTION.md`](MOTION.md), [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md) |
 
 This document specifies the approved revised hero for UNF-005. It extracts values from the V1.1+ source. It does not authorize implementation during UNF-002R.
 
@@ -234,6 +234,10 @@ The **91.8%** figure describes the measured **h1 block box** (the element's bord
 
 The `-1%` side margins let the lockup bleed slightly outside the 5% text padding. The orange period is part of the lockup and is included in the width. The approved production direction is the **lockup-width direction**: the glyph-run proportion is the visual target, and Archivo Black at the approved baseline reproduces the 95.68% glyph-run ratio at 1440, 1024, 768, 390, and 320 CSS pixels in the tested environment (measured in UNF-004B through the production token set).
 
+**Implementation note (UNF-005A).** In the reference source the `.wordmask` block is sized to the h1 box (about 91.8%) with `overflow: hidden`, so it clips the trailing period: at 1440 the period span spans 1364.4–1436.4 and the mask ends at 1371.4. Production sizes the mask to the lockup instead, which preserves the vertical clip boundary the opening needs, restores the 95.68% run, and keeps the period visible as required by acceptance criterion 1. See `DESIGN.md` section 9A.
+
+**Implementation note (UNF-005B, owner-approved).** The owner asked for more breathing room between the period and the right edge. The hero therefore renders at `clamp(50px, 20.6cqw, 440px)`, a 1.9% reduction that produces about 2% clearance (29.1px at 1440, 6.2px at 320) while the glyph run settles at 93.86% of the page. The `--type-wordmark-size` token keeps the 21cqw reference baseline for the foundation specimens. Family, weight, tracking, leading, and the −1% bleed are untouched, and the mask clipping correction above still applies.
+
 ### 6.2 Supporting hierarchy
 
 | Role | V1.1+ declaration | Measured at 1440 |
@@ -375,6 +379,8 @@ Do not add bounce, elastic, overshoot, blur, particles, or a loading screen. Do 
 The final composition is the default state. If JavaScript or motion fails, the field, wordmark, copy, CTA, and footer are visible and usable. The opening is an enhancement, not a gate.
 
 The prototype injects frames with JavaScript, so the artwork is absent when scripting is disabled. Production must render the frames in markup.
+
+**Verified recovery (UNF-005V).** The entrance start is deferred until the display faces are ready or the 700ms bound expires. If that deferred start throws, production kills the paused timeline, restores the static field, clears the opening inline styles, and logs a controlled error, so the wordmark and copy are not left hidden. A partial setup failure restores the attribute state and lets the scoped GSAP context revert its resources. Evidence is in [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md).
 
 ---
 
@@ -549,6 +555,7 @@ SVG transforms use user units. If the production code uses GSAP `x`/`y`/`rotatio
 - Remove the media query listener.
 - Cancel any `requestAnimationFrame` handle.
 - Clear inline transforms and `will-change`.
+- Register teardown before the entrance is built. A partial setup failure must restore direct attribute writes before being reported; a deferred start failure must restore the static composition and release the paused timeline.
 - Do not create ScrollTriggers at module scope.
 - Verify that a double mount does not create a second timeline or a second trigger.
 

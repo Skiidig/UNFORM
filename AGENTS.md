@@ -12,7 +12,7 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site is not implemented. The current repository is a minimal scaffold, the UNF-003 motion foundation, the UNF-004B production visual foundation, the specification documents, and the two approved prototype references. No production section, hero, navigation, or route exists.
+The production site is not implemented beyond its first section. The current repository is a minimal scaffold plus the UNF-003 motion foundation, the UNF-004B production visual foundation, the UNF-005A static hero (navigation shell and signature hero), the specification documents, and the two approved prototype references. No other production section, route, or experience exists.
 
 ## 2. Current Checkpoint
 
@@ -23,7 +23,10 @@ The production site is not implemented. The current repository is a minimal scaf
 - Completed: UNF-004A, Typography Direction and Specimen Validation (owner approved the recommended typography direction).
 - Completed pending owner approval: UNF-004B, Production Visual Foundation & Design System.
 - Completed pending owner approval: UNF-004V, Final Visual Foundation Verification (evidence in `docs/VISUAL-VERIFICATION.md`).
-- Next: the owner's local closure commit for UNF-004. Do not start UNF-005 without explicit owner approval.
+- Completed pending owner approval: UNF-005A, Production Signature Hero — Static Composition & Responsive Artwork.
+- Completed pending owner approval: UNF-005B, Signature Hero Choreography & Final Wordmark Refinement.
+- Completed pending owner approval: UNF-005V, Final Signature Hero Integration & Visual Verification (evidence in `docs/HERO-VERIFICATION.md`).
+- Next: owner approval of the hero verification and the UNF-005 local closure commit. Do not begin UNF-006 without explicit owner approval.
 
 Checkpoint sequence:
 
@@ -294,6 +297,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - The IN MOTION experience needs an exit, a skip, and static chapters.
 - The hero field is 19 sharp-corner rectangles with four Nitro Orange accents. Keep the geometry from `docs/HERO-SPEC.md`; do not round the corners or add idle rotation.
 - The hero scroll transformation is reversible and unpinned. Do not add a mid-hero horizontal mask, bounce, elastic easing, particles, or 3D effects.
+- The hero entrance start is guarded. A failure after the font wait restores the static composition, clears direct styles, and releases the paused timeline; do not remove that recovery path.
 - The static hero must render without animation and without JavaScript-injected artwork.
 - Measure performance on a mid-range device. Do not claim frame rates without evidence.
 
@@ -306,6 +310,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `docs/PROTOTYPE-REFERENCE.md`: reference hierarchy, checksums, source-derived section and interaction specifications, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks.
 - `docs/MOTION-VERIFICATION.md`: UNF-003V verification record, measured resource counts, production isolation evidence, bundle sizes, NOT RUN checks.
 - `docs/VISUAL-VERIFICATION.md`: UNF-004V verification record for the production visual foundation: font declarations and network payload, word-spacing and lockup measurements, responsive and accessibility results, production isolation, remaining limitations.
+- `docs/HERO-VERIFICATION.md`: UNF-005V verification record for the signature hero: source-review findings, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, remaining limitations.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
 - `src/motion/gsap.ts`: the only GSAP plugin registration point.
 - `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.
@@ -323,6 +328,11 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/styles/global.css`: reset, base typography, focus, selection, sticky-header offset, reduced-motion reset.
 - `src/styles/layout.css`: page container, section container, surface contexts, clipping boundary.
 - `src/styles/primitives.css`: micro label, wordmark, editorial display roles, body copy, links, buttons, CTA circle, rules, accent underline.
-- `src/App.tsx`: development checkpoint screen, not the production homepage.
+- `src/components/navigation/SiteHeader.tsx`, `site-header.css`: the UNF-005A navigation shell. Pending destinations are inert placeholders (no href, no handler) until UNF-007.
+- `src/components/hero/Hero.tsx`, `hero.css`: the hero composition, the owner-approved wordmark clearance, and the container-query breakpoints.
+- `src/components/hero/OpticalField.tsx`: the 19-frame rectilinear optical field as declarative SVG, with the scroll and opening transform groups.
+- `src/components/hero/heroMotion.ts`: approved timing constants and the pure transform/easing math shared by the opening and the scroll mapping.
+- `src/components/hero/useHeroMotion.ts`: the hero's scoped choreography (opening timeline, ScrollTrigger, replay policy, reduced-motion and teardown handling).
+- `src/App.tsx`: application shell (skip link, header, single main, checkpoint strip), not the full homepage.
 
 If a future change conflicts with this file, stop and ask the owner.

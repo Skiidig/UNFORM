@@ -1,0 +1,86 @@
+/*
+ * UNF-005A navigation shell.
+ *
+ * Reference values from the approved V1.1+ source: sticky Royal Blue bar,
+ * 15px / 5% padding, 1px Whiteout rule at the reference 0x55 alpha, 22px
+ * wordmark lockup, 13px label gap, and a filled Nitro Orange action. The
+ * surface and its text/focus tokens come from .u-surface--blue.
+ *
+ * Pending destinations are inert placeholders (see SiteHeader.tsx). They keep
+ * the approved appearance but never present a pointer affordance or a hover
+ * state, because there is nothing to activate yet.
+ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px var(--gutter);
+  border-bottom: 1px solid var(--color-border-inverse);
+}
+
+.site-header__logo {
+  /* The lockup primitive carries a -1% inline bleed for the hero; the header
+   * logo aligns to the gutter instead. */
+  margin: 0;
+  text-decoration: none;
+}
+
+.site-header__links {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  list-style: none;
+}
+
+.site-header__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* .u-btn sets a pointer cursor for real controls; a pending action must not. */
+.site-header__contact {
+  /*
+   * The action is an anchor, so it needs an inline-block box for its 10px
+   * padding to count toward the header height the way the reference button
+   * does.
+   */
+  display: inline-block;
+  cursor: default;
+  /*
+   * The tethered .u-btn disabled state dims to 40%. This placeholder is not a
+   * disabled product control: it is the approved header action whose
+   * destination does not exist yet, so it keeps the reference fill and only
+   * withholds the interaction affordances.
+   */
+  opacity: 1;
+}
+
+.site-header__contact[aria-disabled='true'] {
+  opacity: 1;
+}
+
+.site-header__contact[aria-disabled='true']:hover,
+.site-header__contact[aria-disabled='true']:active {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Reference behavior at 420px: the section labels are hidden and only the
+ * action remains. The approved reference has no replacement menu, so this is a
+ * documented gap that UNF-007 must close with an accessible mobile control.
+ */
+@container (max-width: 420px) {
+  .site-header__links {
+    gap: 4px;
+  }
+
+  .site-header__item--pending {
+    display: none;
+  }
+}

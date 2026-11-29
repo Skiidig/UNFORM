@@ -12,12 +12,15 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
-**Checkpoint UNF-004B, Production Visual Foundation & Design System.** Implemented and verified locally. UNF-004A (Typography Direction and Specimen Validation) is complete and the owner approved the recommended typography direction. UNF-004V (Final Visual Foundation Verification) is complete pending owner approval; its evidence is recorded in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md).
+**Checkpoint UNF-005V, Final Signature Hero Integration & Visual Verification.** Verified locally and pending owner approval; evidence is recorded in [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md). The root route renders the production hero with the approved 1.31-second opening sequence and the reversible FORM / DEFORM / REFORM scroll transformation, plus the owner-approved wordmark clearance refinement that keeps the Nitro Orange period about 2% from the right edge.
+
+Earlier checkpoints are complete: UNF-004A (typography direction, owner-approved), UNF-004B (production visual foundation), UNF-004V (final visual foundation verification, evidence in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md)), and UNF-005A/005B (static hero composition and choreography).
 
 The repository currently contains:
 
-- A minimal React, Vite, and TypeScript scaffold.
-- The UNF-004B production visual foundation: approved `@font-face` declarations, design tokens, layout primitives, and interaction primitives, consumed by the development checkpoint screen.
+- A React, Vite, and TypeScript scaffold.
+- The production visual foundation: approved `@font-face` declarations, design tokens, layout primitives, and interaction primitives.
+- The UNF-005 hero: `src/components/hero/` (composition, optical field, choreography, timing math) and `src/components/navigation/` (navigation shell).
 - Nine self-hosted WOFF2 files with SIL OFL 1.1 license texts in `public/fonts/`.
 - The three-color token foundation.
 - The design, motion, and architecture specifications.
@@ -25,9 +28,9 @@ The repository currently contains:
 - Seven production motion modules under `src/motion/` (GSAP registration, scroll runtime, motion preferences, scroll abstraction, and two lifecycle hooks).
 - Development-only diagnostics: the motion harness at `/motion-dev.html`, the UNF-004A typography specimen at `/typography-dev.html`, and the UNF-004B visual foundation specimen at `/foundation-dev.html`.
 
-The production website is **not** implemented. There is no hero, marquee, gallery, manifesto, artwork, accordion, immersive experience, inquiry flow, or production route tree. The checkpoint screen is the only page the app renders.
+The rest of the homepage is **not** implemented. There is no marquee, manifesto, IN MOTION campaign, selected work gallery, capability accordion, inquiry flow, immersive experience, or production route tree. Navigation destinations are inert placeholders: the header labels and the hero CTA carry no href and no action until UNF-007 ships real routes and the UNF-006 experience exists. Because nothing follows the hero yet, the document is shorter than the scroll transformation's full range; the `p = 1` state is reachable only through a test fixture.
 
-The V1.1+ prototype is the authoritative hero reference. The original V1.1 remains authoritative for the other homepage sections. Production visual fidelity to the references has not been demonstrated beyond the foundation itself; UNF-005 owns the hero comparison. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md), [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md), and [`docs/DESIGN.md`](docs/DESIGN.md).
+The V1.1+ prototype is the authoritative hero reference and was compared against the production hero at 1920, 1440, 1024, 768, 390, and 320 CSS pixels. The original V1.1 remains authoritative for the other homepage sections. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md), [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md), [`docs/DESIGN.md`](docs/DESIGN.md), and [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md).
 
 ---
 
@@ -92,7 +95,7 @@ This installs only the dependencies declared in `package.json` and uses the exis
 
 The development server defaults to `http://localhost:5173`.
 
-- `http://localhost:5173/` — the UNF-004B checkpoint screen on the approved visual foundation, with the motion runtime active.
+- `http://localhost:5173/` — the production signature hero (UNF-005B) with the opening sequence, the scroll transformation, and the motion runtime active.
 - `http://localhost:5173/motion-dev.html` — the development-only motion harness.
 - `http://localhost:5173/motion-dev.html?reduced=1` — the harness opening in simulated reduced-motion mode.
 - `http://localhost:5173/typography-dev.html` — the UNF-004A typography specimen (development only).
@@ -100,7 +103,7 @@ The development server defaults to `http://localhost:5173`.
 
 The diagnostics are development tooling. They are excluded from the production build and must not be treated as product pages.
 
-The current screen is a checkpoint verification page, not a homepage prototype. It shows the UNF-004B label because the visual layer is the checkpoint's scope; no production section exists.
+The current screen is the hero checkpoint: one hero section with its choreography, a navigation shell with pending destinations, and a labelled checkpoint strip that stands in for the missing sections. It is not the homepage.
 
 ---
 
@@ -114,6 +117,8 @@ The current screen is a checkpoint verification page, not a homepage prototype. 
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Verified environment, stack, dependency boundaries, routes, content models, testing, risks |
 | [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) | Reference hierarchy, checksums, section and interaction inventory, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks |
 | [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md) | Approved revised hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria |
+| [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md) | UNF-004V verification record: font payload, lockup measurements, responsive and accessibility results, production isolation |
+| [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md) | UNF-005V verification record: source review, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, limitations |
 | [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md) | UNF-003V verification record: scenarios, resource counts, defects, production isolation, bundle sizes, NOT RUN checks |
 
 Read `AGENTS.md` before making changes.
@@ -138,7 +143,7 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | UNF-002R | Approved Prototype Reconciliation & Hero Specification | Complete pending owner approval |
 | UNF-003 | Motion Foundation | Complete pending owner approval |
 | UNF-004 | Visual Foundation | UNF-004A complete (typography approved); UNF-004B implemented; UNF-004V verification complete pending owner approval |
-| UNF-005 | Signature Hero | Not started |
+| UNF-005 | Signature Hero | UNF-005A/005B implemented; UNF-005V verification complete pending owner approval |
 | UNF-006 | IN MOTION Experience | Not started |
 | UNF-007 | Functional Experience | Not started |
 | UNF-008 | Art Direction Polish | Not started |
@@ -170,13 +175,23 @@ npm run lint
 npm run build
 ```
 
-UNF-003V re-ran those commands and executed the motion harness twice on one document plus once after a reload: 19 PASS, 0 FAIL, 2 NOT RUN (manual keyboard checks, performed separately with real key input). UNF-004B re-ran the harness after the visual foundation changes: 19 PASS, 0 FAIL again; UNF-004V re-ran it on a fresh document with the same result: 19 PASS, 0 FAIL, 2 manual NOT RUN rows. The UNF-004B production build is 357.83 kB JS (119.90 kB gzip) and 12.48 kB CSS (3.03 kB gzip) across 33 modules; the CSS growth is the font declarations and layout/interaction primitives. The initial route downloads three font files totaling 68,180 bytes (66.6 KiB: Archivo Black latin, Archivo latin, IBM Plex Mono 400 latin) — within the 120 KB font budget.
+UNF-003V re-ran those commands and executed the motion harness twice on one document plus once after a reload: 19 PASS, 0 FAIL, 2 NOT RUN (manual keyboard checks, performed separately with real key input). UNF-004B re-ran the harness after the visual foundation changes: 19 PASS, 0 FAIL again; UNF-004V and UNF-005A re-ran it with the same result. UNF-005B and UNF-005V re-ran it with the hero choreography in place: **19 PASS, 0 FAIL, 2 NOT RUN**, matching the recorded baseline.
 
-Browser validation during UNF-002 rendered the checkpoint screen at 1440×900, 1024×768, 390×844, and 320×640. UNF-004B re-checked the checkpoint screen and the foundation specimen at 1440, 1024, 768, 390, and 320 CSS pixels in same-origin iframes with no horizontal overflow, verified the Archivo Black lockup at the approved baseline (glyph run 95.68% of the container at every width), and exercised keyboard focus with real key input. Lighthouse on the foundation specimen reports accessibility 1.0 and best practices 1.0. These are not performance, real-device, or screen-reader claims.
+UNF-005V build: 364.55 kB JS (122.29 kB gzip) and 14.85 kB CSS (3.60 kB gzip) across 41 modules. The 0.38 kB JS growth over the UNF-005B baseline (364.17 kB / 122.18 kB gzip) is the deferred-start failure guard and the explicit style reset. The initial route still downloads four font files totaling 69,556 bytes (67.9 KiB), unchanged.
 
-UNF-004V re-measured the same five widths (glyph run 95.67–95.68%, no horizontal overflow), confirmed the three-file initial font payload and on-demand italic/latin-ext loading in browser network logs, checked the surface focus tokens and the accessibility tree, and rebuilt the production bundle. Real browser keyboard traversal, 200%/400% zoom, and CLS could not be repeated in the verification session (the desktop browser window was not OS-focused and no zoom or field-timing tooling was available); those checks are recorded as NOT RUN in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md), which also lists the two minimal UNF-004V corrections.
+UNF-005V motion verification, measured in the browser on the application root:
 
-No automated test framework is installed. No Lighthouse performance or Core Web Vitals measurement has been produced.
+- Opening: the pre-entrance state was already applied on the first recorded frame at 141.5ms, before FCP at 336ms (glyphs at `translateY(112%)`, copy at opacity 0, frames at `scale(0.52)` offset +55/−24, rotated 45° beyond resolved). The paused 1.31s timeline begins after font readiness; frame 0 resolved by about 1.0s and the copy finished by about 1.43s after navigation. One hero timeline and one ScrollTrigger were live during the entrance.
+- Scroll: `p = scrollTop / (heroHeight × 0.85)`. At p = 1 the group reads `translate(409 260) scale(1.27)`, frame 0's scroll rotation is 27° (resolving to 8° with its approved −19°), frame 18's is 64.8° (175.4° resolved), and the title is at −42px. Reverse scrolling restored the exact values at 0.75, 0.5, 0.25, and 0. Resize recalculated the range from 716px to 604px at 1024 × 768.
+- Interaction: scrolling to 150px during the opening applied the scroll transform immediately (no lock, no jump) and the entrance completed into the correct composed state. Wheel input through the real Lenis listener scrolled smoothly (188 → 400px), and `scrollToTarget()` reached every sampled position. No programmatic desynchronization was reproduced.
+- Reduced motion: verified with browser media emulation — no timeline, no ScrollTrigger, no Lenis instance, no inline transforms, static composition preserved. Flipping to reduced mid-entrance reverted the hero in place and kept the scroll position; flipping back applied the scroll-linked state without replaying the entrance.
+- Failure paths: a blocked display font left a readable fallback hero; a synchronous partial setup failure and a deferred font-ready failure now restore the complete static composition, clear direct styles, and leave no uncaught exception. The deferred case was the one P2 defect found and corrected.
+- Wordmark clearance: 2.04% at 1920, 1440, 1024, 768, and 390, 2.02% at 320; 93.86% glyph run; no clipping and no horizontal overflow at any width.
+- Performance: on the local production preview at 1440 × 900, FCP 148ms, LCP 932ms, CLS 0, and no long tasks during the opening or a full document scroll; a 4× CPU-throttled run measured FCP 100ms, LCP 956ms, CLS 0. These are lab measurements on one machine, not field data.
+
+The current document is shorter than the hero's scroll range (the remaining homepage sections do not exist), so the production page reaches p ≈ 0.263. The full range was verified with a temporary runtime spacer that was removed afterward; nothing was added to the repository. Real keyboard traversal was exercised with CDP key events (skip link → logo → CTA), and focus outlines were measured. Whole-hero remount, real browser zoom, real-device rendering, and a physical OS reduced-motion change remain documented limitations.
+
+Lighthouse on the application root reports accessibility 1.0 and best practices 1.0 (SEO 0.8 because `robots.txt` does not exist). These are not performance or real-device claims.
 
 ---
 

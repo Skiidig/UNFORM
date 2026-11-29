@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-004B, production visual foundation & design system |
-| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation and the UNF-004B visual foundation; no production routes or sections |
+| Checkpoint | UNF-005V, final signature hero integration and verification |
+| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation, the UNF-004B visual foundation, and the UNF-005 signature hero and navigation shell; no other production route or section |
 | Authority | Owner decisions override this document |
 
-This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004V through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. UNF-004B added the production font declarations in `src/styles/fonts.css`, the token, layout, and primitive stylesheets, self-hosted fonts in `public/fonts/`, and the development-only foundation specimen. No production section, hero, navigation, or route exists.
+This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004V through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. UNF-004B added the production font declarations in `src/styles/fonts.css`, the token, layout, and primitive stylesheets, self-hosted fonts in `public/fonts/`, and the development-only foundation specimen. UNF-005 added the signature hero, its scoped choreography, and the navigation shell; UNF-005V verified it and is recorded in [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md). No other production section or route exists.
 
 ---
 
@@ -168,7 +168,11 @@ UNFORM/
   vite.config.ts
 ```
 
-Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/fonts.css`, `src/styles/global.css`, `src/styles/layout.css`, `src/styles/primitives.css`, `src/App.css`, and the seven modules in `src/motion/`. The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and the three `*-dev.html` entries are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only. `public/fonts/` is copied verbatim into `dist/fonts/`, which is how the build isolates the nine approved binaries and three license texts from the unselected candidates that remain in `dev/typography/fonts/`.
+Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/fonts.css`, `src/styles/global.css`, `src/styles/layout.css`, `src/styles/primitives.css`, `src/App.css`, the seven modules in `src/motion/`, and the UNF-005 hero under `src/components/hero/` (`Hero.tsx`, `OpticalField.tsx`, `heroMotion.ts`, `useHeroMotion.ts`, `hero.css`) and `src/components/navigation/` (`SiteHeader.tsx`, `site-header.css`). The hero and the navigation shell sit under `components/` because the UNF-005A brief specified that placement; they move under `sections/` if a second route ever needs to share them. Stylesheet import order in `src/main.tsx` is foundation first, application second, so component stylesheets always land after tokens, reset, layout, and primitives in the bundle.
+
+The hero writes SVG transform attributes directly (`heroMotion.ts` produces the strings). That is deliberate: the resolved markup stays identical to the static hero, and the opening and the scroll own separate elements (`.hero__frame-open` versus `.hero__field-scroll`/`.hero__frame-motion`), so there is no GSAP/CSS/attribute collision on one transform. Attribute writes are not owned by `gsap.context()`, so `useHeroMotion` also restores them explicitly on every teardown path. Teardown is registered before the entrance is built; a partial setup failure restores the attributes and rethrows into the context, and a deferred start failure restores the static composition without an uncaught exception.
+
+The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and the three `*-dev.html` entries are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only. `public/fonts/` is copied verbatim into `dist/fonts/`, which is how the build isolates the nine approved binaries and three license texts from the unselected candidates that remain in `dev/typography/fonts/`.
 
 ### 5.1 Component responsibility boundaries
 
@@ -416,7 +420,7 @@ Rules in force:
 - A setup failure reverts only that context, restores its inline styles, logs the error, and leaves other sections and the runtime untouched.
 - Animations created asynchronously after `setup` returns are not owned by the context. Use `context.add()` or track and revert them explicitly.
 - Refresh after layout changes through the runtime API (`getScrollRuntime()?.refresh()`), which coalesces to one animation frame. Route transitions must kill outgoing triggers before initializing the incoming route.
-- The hero section owns its opening timeline and scroll transformation. The field is 19 inline SVG rectangles with four accent frames; the opening and scroll math are in `HERO-SPEC.md`.
+- The hero section owns its opening timeline and scroll transformation through `useHeroMotion`, which is built on `useMotionContext`. The field is 19 inline SVG rectangles with four accent frames; the open/scroll split, replay policy, and maths are documented in `MOTION.md` M-01/M-02 and `HERO-SPEC.md`.
 - Route-level components own route transitions and cleanup.
 - The IN MOTION route owns its chapter timelines and media preloading.
 - Shared motion helpers stay in `src/motion` only after a second real use.
@@ -494,7 +498,7 @@ Manual accessibility testing is required because the compatible jsx-a11y lint pl
 | Hero media | ≤ 250KB at 2x | Proposed |
 | Long tasks during scroll | No sustained task over 50ms | Proposed |
 
-Current build output is a measurement of the scaffold plus motion foundation plus visual foundation, not a production performance claim: 357.83 kB JS (119.90 kB gzip) and 12.48 kB CSS (3.03 kB gzip) across 33 modules. The UNF-002 scaffold measured 220.50 kB JS (69.11 kB gzip) and 3.31 kB CSS (1.17 kB gzip). The UNF-003 difference is GSAP, ScrollTrigger, and Lenis plus the motion foundation itself, all in the initial bundle because the shell owns the runtime. The UNF-004B difference is +0.14 kB JS (checkpoint copy) and a CSS total of 12.48 kB, +9.17 kB (+1.86 kB gzip) over the UNF-002 scaffold, for the font declarations, token scale, layout primitives, and interaction primitives. The initial route additionally downloads three font files (68,180 bytes, ~66.6 KiB): archivo-black-latin (preloaded), archivo-var-latin, and plex-mono-400-latin; the symbol subset, latin-ext subsets, and italic faces fetch only when rendered text needs them. No Lighthouse performance or Core Web Vitals result has been produced.
+Current build output is a measurement of the scaffold plus motion foundation, visual foundation, and signature hero, not a production performance claim: 364.55 kB JS (122.29 kB gzip) and 14.85 kB CSS (3.60 kB gzip) across 41 modules. The UNF-002 scaffold measured 220.50 kB JS (69.11 kB gzip) and 3.31 kB CSS (1.17 kB gzip). The UNF-003 difference is GSAP, ScrollTrigger, and Lenis plus the motion foundation itself, all in the initial bundle because the shell owns the runtime. UNF-004B added the font declarations, token scale, layout primitives, and interaction primitives. UNF-005 added the hero, its timing math, the choreography, and the navigation shell; UNF-005V added 0.38 kB JS (0.11 kB gzip) of failure recovery. The initial route additionally downloads four font files (69,556 bytes, ~67.9 KiB): archivo-black-latin (preloaded), archivo-var-latin, plex-mono-400-latin, and the plex-mono symbol subset. Latin-ext and italic faces fetch only when rendered text needs them. UNF-005V measured FCP 148ms, LCP 932ms, and CLS 0 on a local production preview at 1440 × 900; the 4× CPU-throttled run measured FCP 100ms, LCP 956ms, and CLS 0. These are lab values from one machine, not field data, and Lighthouse performance was not run.
 
 ---
 

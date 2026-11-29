@@ -1,97 +1,55 @@
 /*
- * Development checkpoint screen (UNF-004B). Renders on top of the production
- * visual foundation: tokens, fonts, layout primitives. It is not the
- * production homepage and carries no production sections.
+ * Application shell styles — UNF-005A.
+ *
+ * The shell owns two things beyond the sections: the skip link that precedes
+ * the repeated header, and the checkpoint marker below the hero. The hero and
+ * the navigation shell carry their own component stylesheets.
  */
 
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  padding: 12px 16px;
+  clip-path: none;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: var(--type-micro-tracking);
+  text-decoration: none;
+}
+
+/*
+ * Checkpoint marker. Deliberately plain: a rule, a mono label, and one sentence
+ * of copy. It exists so document scrolling can be inspected below the hero and
+ * so the page never presents unimplemented work as a section.
+ */
 .checkpoint {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
-  padding: clamp(1.5rem, 4vw, 4rem);
-  gap: clamp(2rem, 6vw, 5rem);
-  border-top: 0.5rem solid var(--color-accent);
-  /* Responsive typography container so cqw-based tokens resolve here too. */
-  container-type: inline-size;
-}
-
-.checkpoint__eyebrow,
-.checkpoint__label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.checkpoint__eyebrow {
-  color: var(--color-text);
-}
-
-.checkpoint__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.5rem, 14vw, 11rem);
-  line-height: 0.86;
-  letter-spacing: -0.03em;
-  margin-block: 0.5rem 1rem;
-}
-
-.checkpoint__lede {
-  max-width: 34ch;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  color: var(--color-text);
-}
-
-.checkpoint__section {
-  align-self: start;
-  max-width: 62rem;
-}
-
-.checkpoint__section h2 {
-  font-family: var(--font-editorial);
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  margin-bottom: 1.5rem;
-}
-
-.checkpoint__list {
+  padding: var(--section-pad-block) var(--gutter);
   border-top: 1px solid var(--color-border-strong);
-}
-
-.checkpoint__row {
   display: grid;
-  grid-template-columns: minmax(8rem, 16rem) 1fr;
-  gap: 1rem;
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--color-border);
+  gap: 6px;
 }
 
-.checkpoint__row dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding-top: 0.2em;
+.checkpoint__label {
+  color: var(--color-text);
 }
 
-.checkpoint__row dd {
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
-}
-
-.checkpoint__footer {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+.checkpoint__note {
   color: var(--color-text-muted);
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-border);
-}
-
-@media (max-width: 40rem) {
-  .checkpoint__row {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
+  max-width: 62ch;
 }

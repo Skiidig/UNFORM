@@ -311,6 +311,8 @@ Composition rules unchanged: full-bleed color fields with an inner grid, no cent
 
 **Owner-approved reference: V1.1+.** The composition is specified in [`HERO-SPEC.md`](HERO-SPEC.md).
 
+**Implemented.** UNF-005A shipped the static composition; UNF-005B added the approved opening sequence and the FORM / DEFORM / REFORM scroll transformation.
+
 - Royal Blue background.
 - Monumental Whiteout `UNFORM` wordmark with a Nitro Orange period.
 - Integrated rectilinear optical field: 19 sharp-corner frames, four Nitro Orange accents, fifteen Whiteout secondary strokes. The field passes behind the right side of the wordmark and extends into the lower-right hero area. It is not an isolated decorative object.
@@ -321,7 +323,17 @@ Composition rules unchanged: full-bleed color fields with an inner grid, no cent
 - Scroll invitation and lower editorial divider: **SCROLL TO EXPERIENCE** and **01 / ∞.**
 - Solid Royal Blue navigation with the reference labels **WORK**, **STUDIO**, **IN MOTION**, and **LET'S TALK ↗**.
 
-The approved reference does not contain adaptive section-based navigation colors or a fullscreen mobile menu. Those remain future proposals and must not be presented as implemented. The reference hides the section links at 420px or less; production must supply an accessible mobile navigation before UNF-007.
+Pending destinations are inert placeholders: the header labels and the hero CTA are not links and have no handler until UNF-007 ships real routes and UNF-006 ships the experience. They keep the approved appearance and carry no hover affordance.
+
+**Wordmark mask correction (UNF-005A).** The reference wraps the wordmark in `.wordmask` with `overflow: hidden` for the opening reveal, and sizes that block to the h1 box (about 91.8% of the page) while the glyph run measures about 95.68%. The consequence in the reference source is that the trailing Nitro Orange period is clipped: at 1440 the period span occupies 1364.4–1436.4 and the mask ends at 1371.4, so roughly 7 px of a 72 px advance is painted. Production sizes the mask to the lockup (`width: max-content`), which keeps the vertical clip boundary that UNF-005B needs, restores the approved 95.68% run, and makes the period visible at every tested width — the property UNF-004V verified and HERO-SPEC acceptance criterion 1 requires. The run still ends inside the page edge (3.1 px at 1440, 0.6 px at 320), so the composition is otherwise unchanged.
+
+The approved reference does not contain adaptive section-based navigation colors or a fullscreen mobile menu. Those remain future proposals and must not be presented as implemented. The reference hides the section links at 420px or less; production reproduces that behavior and must supply an accessible mobile navigation before UNF-007.
+
+**Wordmark clearance refinement (owner-approved, UNF-005B).** The lockup now renders at `clamp(50px, 20.6cqw, 440px)` in the hero — a 1.9% reduction from the reference's 21cqw that moves the Nitro Orange period from about 0.2% to about 2% clearance at the right edge. Measured: 38.9px at 1920, 29.1px at 1440, 20.6px at 1024, 15.4px at 768, 7.6px at 390, 6.2px at 320. The glyph run holds 93.86% of the page at every width, the mask still clips nothing horizontally, and no width produces document overflow. Family, weight, tracking, leading, left alignment, and the −1% inline bleed are unchanged, as are the artwork geometry, navigation, and supporting layout. The `--type-wordmark-size` token keeps the 21cqw reference baseline so the foundation specimens continue to document the measured reference.
+
+**Hero choreography (UNF-005B).** The resolved composition remains the CSS default; the opening and the scroll transformation are enhancements owned by the hero's scoped GSAP context. Opening: field master 1.3s, per-frame 0.92s at 14ms stagger, glyphs 0.70s at 62ms stagger from 130ms, copy 0.46s from 850ms, total 1.31s. Scroll: `p = scrollTop / (heroHeight * 0.85)`, reversible, unpinned, no idle motion. Reduced motion renders the static composition with no timeline, no trigger, and no Lenis instance. Detail and measurement records live in `MOTION.md` M-01/M-02.
+
+**Verified (UNF-005V).** The resolved composition, glyph run (93.86%), right clearance (2.02–2.04%), visible period, opening order, scroll mapping, reverse restoration, reduced-motion transitions, controlled failure recovery, and responsive composition at 1920, 1440, 1024, 768, 390, and 320 were measured in the browser. Evidence and remaining limitations are in [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md). The resolved hero did not change during verification; the only correction was the deferred-start failure guard recorded there.
 
 The artwork, opening, scroll transformation, reduced-motion composition, and acceptance criteria are in `HERO-SPEC.md`. This document does not duplicate them.
 

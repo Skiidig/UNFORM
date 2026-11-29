@@ -1,0 +1,328 @@
+/*
+ * UNF-005A static composition, UNF-005B choreography.
+ *
+ * Derived from the approved V1.1+ reference through docs/HERO-SPEC.md. Every
+ * measurement below is reference-derived; the only substitutions are the
+ * approved production type system (Archivo Black / Archivo 900 / IBM Plex Mono),
+ * the token palette, and the owner-approved wordmark clearance.
+ *
+ * Structural reuse: the section also carries .u-clip (positioning, overflow,
+ * stacking isolation) and .u-surface--blue (Royal Blue field with its remapped
+ * text, border, selection, and focus tokens). Container queries resolve against
+ * .u-page, so the reference's content-driven 700px and 420px breakpoints are
+ * preserved without copying viewport units.
+ *
+ * The resolved composition is still the CSS default and the animation is still
+ * an enhancement: every animated channel is a transform written by GSAP or by
+ * ScrollTrigger, never a hidden default state. With reduced motion, a failed
+ * script, or scripting disabled, this stylesheet alone renders the approved
+ * static hero.
+ */
+
+/* ------------------------------------------------------------ composition */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  /*
+   * Reference height strategy: the hero fills the viewport below the sticky
+   * header. --nav-height is the approved 58px header offset, which the
+   * reference also uses, so the composition matches the approved measurement
+   * rather than a recomputed header height.
+   */
+  min-height: max(590px, calc(100svh - var(--nav-height)));
+  padding: 30px var(--gutter) 25px;
+}
+
+/* ---------------------------------------------------------- top metadata */
+
+.hero__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  position: relative;
+  z-index: 3;
+}
+
+/*
+ * The right block carries an opaque Royal Blue patch so it stays readable if
+ * the optical field reaches it (HERO-SPEC 5.4).
+ */
+.hero__meta--right {
+  text-align: right;
+  align-self: flex-start;
+  padding: 0 0 4px 8px;
+  background-color: var(--color-bg-inverse);
+}
+
+/* --------------------------------------------------------- optical field */
+
+/*
+ * The container is anchored to the top and right and stops 49px above the hero
+ * bottom, so the field keeps its extended vertical presence and its lower edge
+ * never cuts through the artwork. The right-edge crop comes from the negative
+ * right offset plus the hero's clipping boundary.
+ */
+.hero__field {
+  position: absolute;
+  top: 0;
+  right: -8%;
+  bottom: 49px;
+  width: 77%;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__field-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/*
+ * Sharp-corner frames. No rx anywhere: the geometry stays rectilinear at rest
+ * and through the transformation. transform-box/transform-origin give the rect a
+ * stable centre for its approved static rotation.
+ *
+ * The two wrapper <g> elements carry no CSS. Their transforms are attributes
+ * written by the choreography (heroMotion.ts): .hero__frame-motion owns the
+ * scroll contribution, .hero__frame-open owns the opening contribution. At rest
+ * neither carries a transform, so the resolved artwork is the frame markup
+ * alone.
+ */
+.hero__frame {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 1.7;
+  opacity: 0.86;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero__frame--accent {
+  stroke: var(--color-accent);
+  stroke-width: 5.5;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- wordmark */
+
+/*
+ * .u-wordmark supplies the approved lockup: Archivo Black 400, the 21cqw
+ * reference clamp, -0.095em tracking, 0.76 leading, nowrap, and the -1% inline
+ * bleed. Only the vertical composition margin is hero-specific.
+ *
+ * Clearance refinement (owner-approved in UNF-005B). At the 21cqw reference
+ * baseline the glyph run ended 3.1px (0.2%) from the right edge at 1440 and 0.6px
+ * at 320, which left the Nitro Orange period almost touching the viewport. The
+ * hero now scales the lockup at 20.6cqw, a 1.9% reduction that moves the period
+ * to about 2% clearance at every width without touching family, weight,
+ * tracking, leading, left alignment, or the -1% bleed. Measured in the browser:
+ *
+ *   viewport  page   run @21   clear @21   run @20.6   clear @20.6
+ *   1920      1905   1822.7    4.2 px      1788.0      38.9 px (2.04%)
+ *   1440      1425   1363.5    3.1 px      1337.4      29.1 px (2.04%)
+ *   1024      1009    965.4    2.2 px       947.0      20.6 px (2.04%)
+ *    768       753    720.5    1.6 px       706.8      15.4 px (2.04%)
+ *    390       375    358.8    0.8 px       352.0       7.6 px (2.04%)
+ *    320       305    291.9    0.6 px       286.3       6.2 px (2.02%)
+ *
+ * The glyph run holds 93.86% of the page at every width, the mask clips nothing
+ * horizontally, and no width produces document overflow.
+ *
+ * The token in tokens.css stays the recorded 21cqw reference baseline; the hero
+ * applies the approved refinement so the foundation specimens keep documenting
+ * the reference measurement.
+ *
+ * The mask is the approved V1.1+ wordmark structure (HERO-SPEC 9.3). Its
+ * padding/negative-margin pair protects the period from vertical clipping. The
+ * h1 exposes "UNFORM." once through aria-label while the glyph spans stay hidden
+ * from assistive technology.
+ */
+.hero__title {
+  font-size: clamp(50px, 20.6cqw, 440px);
+  margin-block: clamp(95px, 17vh, 190px) 30px;
+  position: relative;
+  z-index: 4;
+}
+
+.hero__wordmask {
+  display: block;
+  /*
+   * The mask exists for the UNF-005B reveal, which slides glyphs up from below.
+   * It must clip vertically and must not clip across the lockup.
+   *
+   * The reference sizes this block to the h1 box (about 91.8% of the page) while
+   * the rendered glyph run is about 95.68%, so `overflow: hidden` on a
+   * box-width mask clips the trailing Nitro Orange period: at 1440 the period
+   * span occupies 1364.4–1436.4 and the reference mask ends at 1371.4, leaving
+   * roughly 7px of a 72px advance visible. That is the animated mask's clipping
+   * artifact, not a composition decision: the approved lockup direction, the
+   * UNF-004V punctuation check, and HERO-SPEC acceptance criterion 1 all require
+   * the period to be visible, and V1.1 (which had no mask) rendered it.
+   *
+   * Sizing the mask to the lockup keeps the vertical clip boundary and restores
+   * the approved 95.68% run, which still ends inside the page edge at every
+   * tested width.
+   */
+  width: max-content;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero__glyph {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+/* ------------------------------------------------------- copy and CTA row */
+
+.hero__copy {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-top: auto;
+  min-height: 110px;
+}
+
+.hero__copy-text {
+  max-width: 54%;
+  position: relative;
+}
+
+/*
+ * Tagline role: reference size, tracking, and leading with the approved
+ * production family. It carries the 0.1em display word-spacing correction that
+ * compensates Archivo's narrower space glyph (DESIGN.md 6.3).
+ */
+.hero__tagline {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(24px, 4.5cqw, 66px);
+  letter-spacing: -0.05em;
+  line-height: 0.91;
+  word-spacing: 0.1em;
+  margin: 12px 0;
+}
+
+.hero__cta {
+  position: relative;
+  z-index: 5;
+}
+
+/*
+ * Pending campaign destination (the IN MOTION experience is UNF-006). The
+ * control keeps its approved appearance and its place in the tab order, is
+ * announced as unavailable, and offers no hover affordance, so it does not
+ * impersonate working navigation.
+ */
+.hero__cta[aria-disabled='true'] {
+  cursor: default;
+}
+
+.hero__cta[aria-disabled='true']:hover,
+.hero__cta[aria-disabled='true']:active {
+  transform: none;
+}
+
+/* ------------------------------------------------------------ footer rule */
+
+.hero__footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: clamp(32px, 6vh, 64px);
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-inverse-strong);
+}
+
+/* ------------------------------------------------------------ breakpoints */
+
+@container (max-width: 700px) {
+  .hero {
+    min-height: max(510px, calc(100svh - var(--nav-height)));
+  }
+
+  .hero__field {
+    top: 22px;
+    right: -18%;
+    bottom: 54px;
+    width: 94%;
+  }
+
+  .hero__title {
+    margin-block: clamp(120px, 21vh, 190px) 24px;
+  }
+
+  .hero__copy-text {
+    max-width: 62%;
+  }
+
+  .hero__tagline {
+    font-size: clamp(24px, 5.2cqw, 40px);
+  }
+
+  .hero .u-body-hero {
+    max-width: 185px;
+  }
+
+  .hero__footer {
+    margin-top: 35px;
+  }
+}
+
+@container (max-width: 420px) {
+  .hero {
+    min-height: max(470px, calc(100svh - 50px));
+    padding-top: 24px;
+  }
+
+  .hero__field {
+    top: 42px;
+    right: -37%;
+    bottom: 64px;
+    width: 116%;
+  }
+
+  .hero__title {
+    margin-block: clamp(110px, 20vh, 165px) 24px;
+  }
+
+  /* Reference behavior: the availability block is dropped below 420px. */
+  .hero__meta--right {
+    display: none;
+  }
+
+  .hero__copy-text {
+    max-width: 64%;
+  }
+
+  .hero__tagline {
+    font-size: 27px;
+  }
+
+  .hero .u-body-hero {
+    max-width: 155px;
+  }
+
+  .hero__cta {
+    width: 58px;
+    height: 58px;
+  }
+
+  .hero__cta svg {
+    width: 34px;
+  }
+
+  .hero__footer {
+    margin-top: 28px;
+  }
+}

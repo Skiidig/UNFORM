@@ -1,74 +1,40 @@
 import './App.css'
+import { Hero } from './components/hero/Hero'
+import { SiteHeader } from './components/navigation/SiteHeader'
 import { useScrollRuntime } from './motion/useScrollRuntime'
 
-type CheckpointFact = {
-  readonly label: string
-  readonly value: string
-}
-
-const facts: readonly CheckpointFact[] = [
-  {
-    label: 'Workspace',
-    value: 'D:\\GitHub\\UNFORM · Windows · PowerShell',
-  },
-  {
-    label: 'Runtime',
-    value: 'Node.js 26.13.1 · npm 11.20.0',
-  },
-  {
-    label: 'Application',
-    value: 'React 19.3.1 · Vite 8.4.0 · TypeScript 5.9.3',
-  },
-  {
-    label: 'Typography',
-    value: 'Archivo Black 400 · Archivo 900/800 (+900 italic) · IBM Plex Mono 400 · Arial body',
-  },
-  {
-    label: 'Fonts',
-    value: 'Self-hosted WOFF2 in public/fonts/ · SIL OFL 1.1 · no runtime CDN',
-  },
-  {
-    label: 'Palette',
-    value: 'Royal Blue #191970 · Nitro Orange #FB5607 · Whiteout #E9ECEF',
-  },
-  {
-    label: 'Documentation',
-    value: 'docs/DESIGN.md · docs/MOTION.md · docs/ARCHITECTURE.md',
-  },
-  {
-    label: 'Scope',
-    value:
-      'Visual foundation only. Production sections, hero, navigation, and routes are not implemented.',
-  },
-]
-
+/*
+ * Application shell — UNF-005A.
+ *
+ * One page, one hero. The shell owns the skip link, the navigation shell, the
+ * single Lenis runtime, and the page's single main landmark. No router exists
+ * yet and no other homepage section is implemented; the strip below the hero is
+ * a checkpoint marker, not a section.
+ */
 function App() {
   useScrollRuntime()
 
   return (
-    <main className="checkpoint">
-      <header>
-        <p className="checkpoint__eyebrow">UNFORM / Development checkpoint</p>
-        <h1 className="checkpoint__title">UNF-004B</h1>
-        <p className="checkpoint__lede">Production visual foundation and design system.</p>
-      </header>
+    <div className="u-page">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
 
-      <section className="checkpoint__section" aria-labelledby="status-heading">
-        <h2 id="status-heading">Verified status</h2>
-        <dl className="checkpoint__list">
-          {facts.map((fact) => (
-            <div className="checkpoint__row" key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <SiteHeader />
 
-      <footer className="checkpoint__footer">
-        This screen verifies the scaffold only. It is not the production homepage.
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+      </main>
+
+      <footer className="checkpoint">
+        <p className="checkpoint__label u-micro">UNFORM / UNF-005B — HERO CHOREOGRAPHY</p>
+        <p className="checkpoint__note u-body-copy">
+          This build renders the hero, its 1.31-second opening, and the FORM / DEFORM / REFORM
+          scroll transformation. Every other homepage section is not implemented, so the
+          document is intentionally shorter than the transformation's full range until they ship.
+        </p>
       </footer>
-    </main>
+    </div>
   )
 }
 
