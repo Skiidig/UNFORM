@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM, fictional independent digital and creative studio |
-| Checkpoint | UNF-006P-C, final prototype reference lock |
-| Document status | Owner-approved design direction; production sections remain unimplemented |
+| Checkpoint | UNF-006B, production kinetic choreography |
+| Document status | Owner-approved design direction, implemented through IN MOTION |
 | Authority | Owner decisions override this document; this document overrides generic skill advice |
 | Last updated | 2026-11-30 |
 
@@ -585,18 +585,18 @@ Target **WCAG 2.2 AA** where applicable.
 | --- | --- | --- |
 | V1.1 and V1.1+ reference files | Resolved | Present in `references/`; checksums in `PROTOTYPE-REFERENCE.md` |
 | Revised hero composition | Approved and implemented | Existing production hero and V1.1+; unchanged by UNF-006P |
-| Non-hero composition, geometry, choreography, and interactions | Owner-approved prototype reference | UNF-006P-R2; production work remains ahead |
+| Non-hero composition, geometry, choreography, and interactions | Owner-approved prototype reference | Implemented through IN MOTION. Later sections await UNF-007 |
 | Final font families and weights | **Resolved in UNF-004A/004B** | Owner-approved specimen; implemented in `fonts.css` |
 | Display sizes, tracking, line heights | **Resolved in UNF-004B** | Approved baselines implemented as tokens in `tokens.css` |
 | Word-spacing correction on display roles | Implemented, owner review available | 0.1em; compensates Archivo's narrower space glyph against the reference rendering |
 | Grid columns, gutters, margins | Gutter and section container implemented; column counts still proposal | Layout comparison when the first sections ship |
 | Navigation labels and order | Recorded from V1.1+ | Route and section mapping pending |
 | Production mobile navigation integration | Pending | Preserve the owner-approved R2 disclosure menu and keyboard behavior |
-| Marquee interaction | Owner-approved | Bounded document-scroll translation, no control or autonomous animation |
+| Marquee interaction | Approved and implemented | Bounded document-scroll translation |
 | Gallery interaction model | Proposal | Native snap is the reference; keyboard and fallback pending |
 | Motion durations and easings | Partially extracted | Hero opening and scroll are specified; other sequences await UNF-003 |
 | Hero pinning | Not approved | Current direction is unpinned |
-| IN MOTION homepage geometry and choreography | Owner-approved prototype reference | UNF-006P-R2; production work remains ahead |
+| IN MOTION homepage geometry and choreography | Approved reference implemented in UNF-006B | Independent verification in UNF-006V |
 | Photography sourcing and licensing | Pending | Budget, releases, usage rights |
 | Contact surface | Owner-approved | No form or data collection; minimal closing CTA; address remains unconfirmed |
 | Router dependency | Proposal | Justification in UNF-004 |

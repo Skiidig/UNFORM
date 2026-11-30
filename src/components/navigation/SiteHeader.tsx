@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import './site-header.css'
 
 /*
@@ -23,9 +24,9 @@ import './site-header.css'
 
 const PENDING_SECTIONS = ['WORK', 'STUDIO', 'IN MOTION'] as const
 
-export function SiteHeader() {
+export function SiteHeader({ ref }: { readonly ref: Ref<HTMLElement> }) {
   return (
-    <header className="site-header u-surface--blue">
+    <header className="site-header u-surface--blue" ref={ref}>
       <a className="site-header__logo u-wordmark u-wordmark--logo" href="/">
         UNFORM<span className="u-wordmark__accent">.</span>
       </a>

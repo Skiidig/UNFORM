@@ -7,8 +7,8 @@
  *   - Archivo variable 100–900 — editorial headings. Production uses 900
  *     (monumental) and 800 (secondary); the variable file covers both.
  *   - Archivo variable italic — the kinetic accent. A true italic face; never
- *     synthesize an oblique. No current route renders italic text, so the
- *     italic files are not requested until a consumer ships (UNF-005/006).
+ *     synthesize an oblique. The first consumer ships in UNF-006A (the IN
+ *     MOTION lockup), so the italic latin file now joins the initial route.
  *   - Arial, Helvetica, sans-serif — body copy. A system stack, not a webfont.
  *   - IBM Plex Mono 400 — navigation, indices, micro labels. Weight 500 is a
  *     development candidate only and is not shipped.
@@ -17,8 +17,10 @@
  * Fonts WOFF2 distributions with SIL OFL 1.1 texts beside them; see
  * public/fonts/README.md. Every face is gated by unicode-range, so a file is
  * fetched only when rendered text actually needs it. The initial-route payload
- * is therefore archivo-black-latin + archivo-var-latin + plex-mono-400-latin
- * (plus the symbol subset only when ↗ or ∞ renders), approximately 69 KB.
+ * is archivo-black-latin + archivo-var-latin + plex-mono-400-latin (plus the
+ * symbol subset only when ↗ or ∞ renders), approximately 69 KB. UNF-006A adds
+ * the first italic consumer, so archivo-italic-var-latin (39,156 B) joins that
+ * route: four files, about 107 KB before the symbol subset.
  *
  * font-display: display faces use `block` so a monumental lockup never renders
  * in the fallback and then reflows (a FOUT at 300px is severe); the fallback
@@ -54,8 +56,8 @@
 }
 
 /*
- * The kinetic italic accent. Selective use only. Because no element currently
- * sets font-style: italic with this family, the browser downloads nothing.
+ * The kinetic italic accent. Selective use only: the IN MOTION lockup is the
+ * one consumer (UNF-006A), so this file is fetched when that stage renders.
  */
 @font-face {
   font-family: 'Archivo';

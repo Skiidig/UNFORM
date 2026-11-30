@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useCallback, useRef, type MouseEvent } from 'react'
+import { scrollToTarget } from '../../motion/scrollToTarget'
 import { OpticalField } from './OpticalField'
 import { useHeroMotion } from './useHeroMotion'
 import './hero.css'
@@ -12,10 +13,11 @@ import './hero.css'
  * transformation are enhancements owned by useHeroMotion and applied only under
  * full motion.
  *
- * Pending destinations: the campaign CTA is the only control in the hero and
- * its destination (the IN MOTION experience) does not exist yet. It stays in
- * the tab order and announces itself as unavailable, and it has no hover
- * affordance, so it cannot be mistaken for working navigation.
+ * The campaign CTA is the hero's only control and it reaches the IN MOTION
+ * canvas (UNF-006A). It is a real anchor: the hash URL is meaningful, the
+ * native fallback scrolls without scripting, and the click handler routes
+ * through the shared scrollToTarget() abstraction so Lenis, reduced motion, and
+ * the sticky-header offset all behave the way the rest of the site does.
  */
 
 const WORDMARK = 'UNFORM'
@@ -24,6 +26,21 @@ export function Hero() {
   const rootRef = useRef<HTMLElement | null>(null)
 
   useHeroMotion(rootRef)
+
+  const handleCtaClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
+    /*
+     * Offset by the live header height rather than the --nav-height token:
+     * the canvas must land directly beneath the sticky bar, not under it. A
+     * false return (target missing) leaves the native anchor to its default
+     * behaviour instead of swallowing the navigation.
+     */
+    const header = document.querySelector<HTMLElement>('.site-header')
+    const offset = header?.offsetHeight ?? 0
+
+    if (scrollToTarget('#in-motion', { offset })) {
+      event.preventDefault()
+    }
+  }, [])
 
   return (
     <section
@@ -70,11 +87,11 @@ export function Hero() {
           </p>
         </div>
 
-        <button
-          type="button"
+        <a
           className="u-cta-circle hero__cta"
+          href="#in-motion"
+          onClick={handleCtaClick}
           aria-label="Explore campaign"
-          aria-disabled="true"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path
@@ -84,7 +101,7 @@ export function Hero() {
               strokeWidth="1.8"
             />
           </svg>
-        </button>
+        </a>
       </div>
 
       <div className="hero__footer u-micro">

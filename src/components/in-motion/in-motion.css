@@ -1,0 +1,391 @@
+/*
+ * IN MOTION (M-07). The stage follows the V4.1-R2 composition and the
+ * authoritative full-bleed geometry in motionGeometry.ts.
+ *
+ * Intentional desktop cropping: .motion__type-motion is nowrap and the plate
+ * clips it, so the monumental italic MOTION. runs past the right edge at large
+ * widths. That is the approved treatment; responsive protections below keep the
+ * lockup readable and the document free of horizontal overflow at narrow widths.
+ */
+
+/* -------------------------------------------------------------- section */
+
+.motion {
+  --motion-header-height: var(--nav-height);
+  --motion-travel: 225svh;
+  --motion-canvas-height: max(1px, 100dvh - var(--motion-header-height));
+  position: relative;
+  overflow-anchor: none;
+  scroll-margin-top: calc(var(--motion-header-height) - var(--nav-height));
+}
+
+.motion__scroller,
+.motion[data-kinetic] .motion__static {
+  display: none;
+}
+
+.motion[data-kinetic] .motion__scroller {
+  display: block;
+  position: relative;
+  height: calc(var(--motion-canvas-height) + var(--motion-travel));
+}
+
+.motion__sticky {
+  position: sticky;
+  top: var(--motion-header-height);
+  height: var(--motion-canvas-height);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- stage */
+
+.motion__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --in-x: 0px;
+  --in-y: 0px;
+  --in-r: 0deg;
+  --in-s: 1;
+  --mo-x: 0px;
+  --mo-y: 0px;
+  --mo-r: 0deg;
+  --mo-s: 1;
+}
+
+/* --------------------------------------------------------------- plates */
+
+/*
+ * Three synchronized palette plates. They share identical geometry and differ
+ * only in surface tokens and in the diagonal wipe clip.
+ * The clip paths below are the progress-0 state: the orange plate is collapsed
+ * off the left edge and the white plate off the right, so the Royal Blue FORM
+ * composition is the whole visible canvas.
+ */
+.motion__plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.motion__plate--blue {
+  --surface: var(--unf-royal-blue);
+  --ink: var(--unf-whiteout);
+  --accent-ink: var(--unf-nitro-orange);
+  --period: var(--unf-whiteout);
+  --geo-a: var(--unf-whiteout);
+  --geo-b: var(--unf-nitro-orange);
+  z-index: 1;
+}
+
+.motion__plate--orange {
+  --surface: var(--unf-nitro-orange);
+  --ink: var(--unf-royal-blue);
+  --accent-ink: var(--unf-royal-blue);
+  --period: var(--unf-whiteout);
+  --geo-a: var(--unf-royal-blue);
+  --geo-b: var(--unf-whiteout);
+  z-index: 2;
+}
+
+.motion__plate--white {
+  --surface: var(--unf-whiteout);
+  --ink: var(--unf-royal-blue);
+  --accent-ink: var(--unf-royal-blue);
+  --period: var(--unf-nitro-orange);
+  --geo-a: var(--unf-royal-blue);
+  --geo-b: var(--unf-nitro-orange);
+  z-index: 3;
+}
+
+.motion__plate.motion__plate--orange {
+  --wipe: var(--wipe-orange, -30%);
+  clip-path: polygon(0 0, var(--wipe) 0, calc(var(--wipe) - 18%) 100%, 0 100%);
+}
+
+.motion__plate.motion__plate--white {
+  --wipe: var(--wipe-white, 130%);
+  clip-path: polygon(100% 0, 100% 100%, var(--wipe) 100%, calc(var(--wipe) + 16%) 0);
+}
+
+/* ------------------------------------------------------------------ art */
+
+/*
+ * The viewBox height follows the stage aspect ratio so one art unit has
+ * the same length on both axes.
+ */
+.motion__art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/*
+ * Sharp-corner frames: no rx anywhere, 1.5px secondary stroke at 0.84 opacity,
+ * 4px Nitro Orange accent on every sixth frame (0, 6, 12, 18) at full opacity.
+ * Presentation lives here so the strokes stay token-owned; geometry lives in
+ * motionGeometry.ts.
+ */
+.motion__geo {
+  fill: none;
+  stroke: var(--geo-a);
+  stroke-width: 1.5;
+  opacity: 0.84;
+}
+
+.motion__geo--accent {
+  stroke: var(--geo-b);
+  stroke-width: 4;
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------- type */
+
+.motion__type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.motion__type-in,
+.motion__type-motion {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+/* Monumental "IN": Archivo Black at the reference clamp, 0.7 leading. */
+.motion__type-in {
+  top: 17%;
+  left: 4%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(112px, 30cqw, 520px);
+  line-height: 0.7;
+  letter-spacing: -0.075em;
+  color: var(--ink);
+  transform: translate(var(--in-x), var(--in-y)) rotate(var(--in-r))
+    scale(var(--in-s));
+}
+
+/*
+ * Kinetic "MOTION.": Archivo 900 true italic — never a synthetic oblique — in
+ * Nitro Orange, nowrap so the desktop run crops at the plate edge as approved.
+ */
+.motion__type-motion {
+  top: 53%;
+  left: 4%;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(80px, 24cqw, 400px);
+  line-height: 0.72;
+  letter-spacing: -0.09em;
+  word-spacing: 0.1em;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  transform: translate(var(--mo-x), var(--mo-y)) rotate(var(--mo-r))
+    scale(var(--mo-s));
+}
+
+/* The reference mask padding protects the decorative period. */
+.motion__type-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.motion__type-line {
+  display: block;
+}
+
+/* The period is a decorative mark, including Whiteout on Nitro Orange. */
+.motion__type-period {
+  color: var(--period);
+}
+
+/* -------------------------------------------------------------- metadata */
+
+/* Chip and label sit on an opaque patch of their own plate surface so they
+ * stay readable over the artwork. Both are .u-micro in the markup. */
+.motion__chapter {
+  position: absolute;
+  left: calc(var(--gutter) - 8px);
+  bottom: 68px;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 5px 8px 4px;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.motion__chapter-name {
+  opacity: 0.78;
+}
+
+.motion__label {
+  position: absolute;
+  top: 18px;
+  right: calc(var(--gutter) - 8px);
+  z-index: 3;
+  padding: 5px 8px 4px;
+  background-color: var(--surface);
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.motion__plate--orange :is(.motion__chapter-name, .motion__label) {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ hud */
+
+.motion__hud {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.motion__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--progress-track, var(--color-border));
+}
+
+.motion__progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--progress-ink, var(--color-accent));
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+
+.motion:is([data-surface='orange'], [data-surface='white']) {
+  --progress-ink: var(--unf-royal-blue);
+  --progress-track: color-mix(in srgb, var(--unf-royal-blue) 28%, transparent);
+}
+
+/* --------------------------------------------------------------- fallback */
+
+.motion__static-chapter {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid currentColor;
+  background-color: var(--surface);
+  color: var(--ink);
+  --color-selection-bg: var(--ink);
+  --color-selection-text: var(--surface);
+}
+
+.motion__static-art {
+  position: relative;
+  height: min(48svh, 430px);
+  opacity: 0.9;
+}
+
+.motion__static-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1000px;
+  padding: clamp(32px, 5cqw, 64px) var(--gutter) clamp(40px, 6cqw, 76px);
+}
+
+.motion__static-copy h3 {
+  max-width: 12ch;
+  font-family: var(--font-editorial);
+  font-size: clamp(40px, 8.6cqw, 118px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  word-spacing: 0.1em;
+}
+
+.motion__static-copy p:last-child {
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* ------------------------------------------------------- container queries */
+
+@container (max-width: 700px) {
+  .motion {
+    --motion-travel: 200svh;
+  }
+
+  .motion__type-in {
+    top: 18%;
+    left: 5%;
+    font-size: clamp(108px, 30cqw, 260px);
+  }
+
+  .motion__type-motion {
+    top: 52%;
+    left: 4%;
+    font-size: clamp(76px, 24cqw, 190px);
+  }
+
+  .motion__chapter {
+    bottom: 64px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
+
+@container (max-width: 480px) {
+  .motion {
+    --motion-travel: 180svh;
+  }
+
+  .motion__type-in {
+    top: 20%;
+    font-size: clamp(104px, 32cqw, 160px);
+  }
+
+  .motion__type-motion {
+    top: 52%;
+    left: 4%;
+    font-size: clamp(64px, 24cqw, 110px);
+  }
+
+  .motion__chapter {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 58px;
+    font-size: 9px;
+  }
+}
+
+@container (max-width: 360px) {
+  .motion__type-motion {
+    font-size: clamp(58px, 20.5cqw, 76px);
+  }
+}
+
+/*
+ * Portrait protection: both lockups drop toward the middle of the stage so the
+ * artwork stays visible above and below them. Declared after the container
+ * queries, as in the reference, so it wins on `top` at narrow portrait widths.
+ */
+@media (max-aspect-ratio: 1 / 1) {
+  .motion__type-in {
+    top: 30%;
+  }
+
+  .motion__type-motion {
+    top: 60%;
+  }
+}

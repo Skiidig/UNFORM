@@ -1,9 +1,14 @@
 /*
  * Application shell styles — UNF-005A.
  *
- * The shell owns two things beyond the sections: the skip link that precedes
- * the repeated header, and the checkpoint marker below the hero. The hero and
- * the navigation shell carry their own component stylesheets.
+ * The shell owns one thing beyond the sections: the skip link that precedes
+ * the repeated header. It is visually hidden until focused, then pins to the
+ * top-left corner over the page. The hero, the marquee, the manifesto, and the
+ * IN MOTION stage each carry their own component stylesheet.
+ *
+ * UNF-006A removed the UNF-005 checkpoint marker: real sections now follow the
+ * hero, so the document is no longer intentionally short and a marker below the
+ * hero would read as an unimplemented section.
  */
 
 .skip-link {
@@ -31,25 +36,4 @@
   line-height: 1;
   letter-spacing: var(--type-micro-tracking);
   text-decoration: none;
-}
-
-/*
- * Checkpoint marker. Deliberately plain: a rule, a mono label, and one sentence
- * of copy. It exists so document scrolling can be inspected below the hero and
- * so the page never presents unimplemented work as a section.
- */
-.checkpoint {
-  padding: var(--section-pad-block) var(--gutter);
-  border-top: 1px solid var(--color-border-strong);
-  display: grid;
-  gap: 6px;
-}
-
-.checkpoint__label {
-  color: var(--color-text);
-}
-
-.checkpoint__note {
-  color: var(--color-text-muted);
-  max-width: 62ch;
 }

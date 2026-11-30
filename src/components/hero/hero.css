@@ -211,24 +211,16 @@
   margin: 12px 0;
 }
 
+/*
+ * The campaign CTA is a real anchor to #in-motion (UNF-006A). It keeps the
+ * approved circular control, its arrow, and the 250ms rotate-and-grow hover;
+ * the click routes through scrollToTarget() in Hero.tsx, and without scripting
+ * the hash navigation still reaches the canvas.
+ */
 .hero__cta {
   position: relative;
   z-index: 5;
-}
-
-/*
- * Pending campaign destination (the IN MOTION experience is UNF-006). The
- * control keeps its approved appearance and its place in the tab order, is
- * announced as unavailable, and offers no hover affordance, so it does not
- * impersonate working navigation.
- */
-.hero__cta[aria-disabled='true'] {
-  cursor: default;
-}
-
-.hero__cta[aria-disabled='true']:hover,
-.hero__cta[aria-disabled='true']:active {
-  transform: none;
+  text-decoration: none;
 }
 
 /* ------------------------------------------------------------ footer rule */

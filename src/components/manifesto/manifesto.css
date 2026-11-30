@@ -1,0 +1,143 @@
+/*
+ * UNF-006A studio manifesto.
+ *
+ * Reference: approved V4.1-R2 prototype. Padding, grid, statement scale, and
+ * the container-query ladder are the R2 values; the only substitutions are the
+ * production tokens for the locked palette, .u-sectiontop / .u-micro for the
+ * shared editorial primitives (identical metrics), and the decorative rule
+ * alpha, which uses the system's --color-border instead of the prototype's
+ * 28% Royal Blue (1.55:1 versus about 1.7:1 on a hairline).
+ *
+ * Statement scale note: R2 renders this at clamp(42px, 9.3cqw, 190px) with
+ * 0.87 leading, which supersedes the V1.1-derived --type-display-md baseline
+ * (80px cap) for this section. The token stays in tokens.css as the recorded
+ * V1.1 measurement; the R2 prototype governs the final composition.
+ *
+ * The resolved composition is the CSS default for the M-04 entrance.
+ */
+
+.manifest {
+  position: relative;
+  /* The statement lines are nowrap, so the section owns the overflow. */
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: clamp(56px, 8cqw, 110px) var(--gutter) clamp(48px, 6cqw, 80px);
+}
+
+.manifest__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(34px, 4.5cqw, 64px);
+  padding: clamp(44px, 7cqw, 96px) 0 clamp(48px, 6cqw, 82px);
+}
+
+/*
+ * Monumental statement. Archivo 900 with the approved -0.075em tracking, the
+ * 0.1em display word-spacing correction, and R2's 0.87 leading.
+ */
+.manifest__statement {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(42px, 9.3cqw, 190px);
+  line-height: 0.87;
+  letter-spacing: -0.075em;
+  word-spacing: 0.1em;
+}
+
+/* Editorial line breaks are fixed: every line is its own block and never
+ * wraps, at any width. */
+.manifest__statement > * {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Third line: normal-style emphasis carrying the Nitro Orange underline. */
+.manifest__em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
+}
+
+.manifest__aside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 4cqw, 56px);
+  justify-self: end;
+  width: min(100%, 740px);
+  padding-bottom: 0.5em;
+}
+
+/*
+ * Supporting copy: Arial at R2's 14px / 1.65 on a 36ch measure. The system's
+ * --type-body-copy size (13px) is the V1.1 baseline; R2 governs here.
+ */
+.manifest__copy {
+  max-width: 36ch;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.manifest__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ------------------------------------------------------- container queries */
+
+@container (max-width: 860px) {
+  .manifest__layout {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 38px;
+    padding-top: 44px;
+  }
+
+  .manifest__aside {
+    justify-self: start;
+    width: 100%;
+    max-width: 660px;
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .manifest__foot {
+    flex-wrap: wrap;
+  }
+}
+
+@container (max-width: 700px) {
+  .manifest__statement {
+    font-size: clamp(38px, 10.4cqw, 92px);
+    line-height: 0.9;
+  }
+
+  .manifest__aside {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 22px;
+  }
+
+  .manifest__foot {
+    gap: 10px 18px;
+  }
+}
+
+@container (max-width: 480px) {
+  .manifest__statement {
+    font-size: clamp(32px, 10cqw, 46px);
+  }
+
+  .manifest__foot {
+    display: grid;
+    gap: 5px;
+  }
+}

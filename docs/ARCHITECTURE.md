@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-006P-C, final prototype reference lock |
-| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation, UNF-004B visual foundation, and UNF-005 hero; approved homepage prototype remains development-only |
+| Checkpoint | UNF-006B, production kinetic choreography |
+| Runtime state | React, Vite, and TypeScript production homepage through IN MOTION, with shared GSAP, ScrollTrigger, and Lenis |
 | Authority | Owner decisions override this document |
 
-This document records the verified environment, approved technical boundary, and production architecture proposals. UNF-006P-R2 is approved as the final homepage visual and behavior reference outside the existing hero. Production implementation remains future work. The prototype is development-only and is not production architecture.
+This document records the verified environment, approved technical boundary, and production architecture proposals. The development-only UNF-006P-R2 prototype is the visual and behavioral reference outside the existing hero.
 
 ---
 
@@ -134,6 +134,7 @@ UNFORM/
     DESIGN.md
     MOTION.md
     MOTION-VERIFICATION.md
+    IN-MOTION-VERIFICATION.md
     ARCHITECTURE.md
     PROTOTYPE-REFERENCE.md
     HERO-SPEC.md

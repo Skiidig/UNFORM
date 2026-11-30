@@ -229,10 +229,11 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 - **Geometry:** Exactly 24 persistent rectangles following the V4 reference. Preserve identity through nested formation, optical expansion, horizontal fragmentation with sinusoidal vertical offsets, and the ordered 6-column by 4-row reconstruction. All palette plates share identical geometry.
 - **Choreography:** Reference interpolation at 0–23%, 23–61%, 61–91%, and 91–100%, with sharp diagonal color wipes, monumental kinetic typography, and intentional desktop cropping with responsive protections.
 - **Scroll travel:** 225svh desktop, 200svh at widths ≤700px, 180svh at widths ≤480px, pending production usability verification.
-- **Implementation:** UNF-006A composes the static canvas. UNF-006B integrates reversible geometry and type motion with existing GSAP, ScrollTrigger, and Lenis. No scroll hijacking.
-- **Reduced motion:** Static readable composition. Live reduced/full preference switching is mandatory regression coverage in UNF-006B and UNF-006V.
+- **Implementation:** `src/components/in-motion/useInMotionChoreography.ts` drives the sticky canvas through scoped ScrollTrigger updates. The canvas fits the dynamic viewport below the measured header. Travel uses `svh` at all three breakpoints.
+- **Reduced motion:** Three static chapters use the same geometry. Switching modes maps scroll position through the chapter being read. Live reduced/full switching remains a required UNF-006V check.
+- **Contrast:** The Whiteout period on Nitro Orange is a decorative mark. Chapter metadata uses full-opacity Royal Blue on Nitro Orange, and the progress fill uses Royal Blue on Whiteout for legibility.
 - **Performance risks:** 24 synchronized forms across palette plates and mobile rendering. Measure on the agreed device before making performance claims.
-- **Fallback:** Static full-bleed canvas with all content available.
+- **Fallback:** The same three readable chapters appear whenever canvas setup fails.
 
 #### Chapter intents
 
