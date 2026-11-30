@@ -32,7 +32,8 @@ The production homepage contains the signature hero and navigation shell, kineti
 - Implemented: UNF-007A, Selected Work section and `/work` + `/work/:slug` routes on the native History API. See `docs/ARCHITECTURE.md` §6.
 - Implemented: UNF-007B, capability accordion, closing contact stage and footer, production MENU disclosure, cross-route section anchors, and the measured sticky-header offset. See `docs/ARCHITECTURE.md` §6.8.
 - Completed: UNF-007V, browser-capable integration verification and local closure. Six defects (Selected Work controls and end snap, same-path history restoration, header arrow, project artwork width, mobile title break, `/work` heading order) were fixed and re-verified. See [the functional verification record](docs/FUNCTIONAL-VERIFICATION.md).
-- Next: UNF-008, Art Direction Polish, pending explicit owner approval.
+- Approved: UNF-008 and UNF-008R, cinematic motion refinement (hero assembly, pausable marquee loop, masked manifesto and closing type, refined IN MOTION curves and wipes, editorial and route entrances, and control timings). Implementation committed locally; timing and easing are recorded in `docs/MOTION.md`.
+- Next: UNF-009, QA & Release, pending explicit owner approval.
 
 Checkpoint sequence:
 
@@ -48,7 +49,7 @@ Checkpoint sequence:
 10. UNF-006V, independent verification, with UNF-006V-R1 browser follow-up.
 11. UNF-007, remaining functional experience (UNF-007A, UNF-007B).
 12. UNF-007V, functional verification and local closure.
-13. UNF-008, Art Direction Polish.
+13. UNF-008 and UNF-008R, cinematic motion refinement (owner-approved).
 14. UNF-009, QA & Release.
 
 ## 3. Authority and Precedence
@@ -303,7 +304,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - No scroll hijacking, no artificial loading delay, no repeated entrance animations.
 - Reduced-motion users get the same content, navigation, and actions without the full animated experience.
 - The development harness (`/motion-dev.html`, `dev/motion/`) is diagnostic tooling. Do not import it from `src/` and do not turn it into a general test framework.
-- The homepage marquee moves only with natural document scroll, has no autonomous animation, and has no pause/play control.
+- The homepage marquee is a seamless constant-speed loop (50 px/s in UNF-008R) over one measured repeat. The whole strip is a keyboard-operable pause/resume control; the loop stops while paused, offscreen, or while the document is hidden, and reduced motion shows the static readable statement. No other autonomous ambient loop is approved.
 - The horizontal gallery needs keyboard controls and a vertical fallback.
 - IN MOTION is one continuous full-bleed homepage canvas. No Focus Mode, playback surface, or mandatory entry exists.
 - IN MOTION uses 24 persistent rectangles: nested formation, expansion, fragmentation, and a responsive 6×4 reconstruction. All palette plates share geometry. Preserve sharp diagonal color wipes, monumental kinetic typography, desktop cropping with responsive protection, reversible scroll motion, and subtle pointer interaction.
@@ -335,6 +336,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/motion/scrollRuntime.ts`, `src/motion/useScrollRuntime.ts`: the single Lenis runtime, ticker integration, and refresh scheduling.
 - `src/motion/scrollToTarget.ts`: scrolling abstraction with native fallback.
 - `src/motion/useMotionContext.ts`: scoped, revertible component animation context.
+- `src/motion/revealOnEntry.ts`: shared once-only editorial reveal for sections that are below the fold on entry; skipped on route restoration and for content already in view.
 - `dev/motion/`, `motion-dev.html`: development-only harness. Never imported by `src/` and never part of the production build.
 - `dev/typography/`, `typography-dev.html`: development-only UNF-004A typography specimen. Never imported by `src/`.
 - `dev/foundation/`, `foundation-dev.html`: development-only UNF-004B visual foundation specimen. Imports the real production stylesheets; never part of the production build.
@@ -355,7 +357,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/components/hero/OpticalField.tsx`: the 19-frame rectilinear optical field as declarative SVG, with the scroll and opening transform groups.
 - `src/components/hero/heroMotion.ts`: approved timing constants and the pure transform/easing math shared by the opening and the scroll mapping.
 - `src/components/hero/useHeroMotion.ts`: the hero's scoped choreography (opening timeline, ScrollTrigger, replay policy, reduced-motion and teardown handling).
-- `src/components/marquee/` contains the scroll-driven statement marquee and its static fallback.
+- `src/components/marquee/` contains the constant-speed statement marquee, its integrated pause/resume control, and its static reduced-motion fallback.
 - `src/components/manifesto/` contains the studio statement and its one-time reveal.
 - `src/components/in-motion/` contains the full-bleed kinetic stage, static chapters, frame geometry, and reduced-motion switching.
 - `src/App.tsx` owns the skip link, header, single scroll runtime, and homepage section order.

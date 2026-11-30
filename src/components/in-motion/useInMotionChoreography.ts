@@ -3,7 +3,7 @@ import { gsap, ScrollTrigger } from '../../motion/gsap'
 import { getMotionPreference } from '../../motion/motionPreferences'
 import { useMotionContext, type MotionSetup } from '../../motion/useMotionContext'
 import { useMotionPreference } from '../../motion/useMotionPreference'
-import { ART_WIDTH, buildGeoStates, clamp, smoothstep, type GeoState } from './motionGeometry'
+import { ART_WIDTH, buildGeoStates, clamp, impulse, smoothstep } from './motionGeometry'
 
 export const MOTION_CHAPTERS = [
   {
@@ -44,17 +44,8 @@ function chapterAt(progress: number): ChapterIndex {
   return progress < MOTION_CHAPTERS[1].start ? 0 : progress < MOTION_CHAPTERS[2].start ? 1 : 2
 }
 
-function drawFrames(frames: NodeListOf<SVGRectElement>, states: readonly GeoState[]) {
-  states.forEach(({ w, h, transform }, index) => {
-    const frame = frames[index]
-    if (!frame) return
-
-    frame.setAttribute('x', String(-w / 2))
-    frame.setAttribute('y', String(-h / 2))
-    frame.setAttribute('width', String(w))
-    frame.setAttribute('height', String(h))
-    frame.setAttribute('transform', transform)
-  })
+function drawFrames(frames: NodeListOf<SVGRectElement>, states: readonly string[]) {
+  states.forEach((transform, index) => frames[index]?.setAttribute('transform', transform))
 }
 
 function viewBox(height: number): string {
@@ -62,21 +53,23 @@ function viewBox(height: number): string {
 }
 
 function renderTypography(stage: HTMLElement, progress: number, width: number) {
-  const widthScale = clamp(width / 1440, 0.36, 1.15)
-  const shift = smoothstep(0.3, 0.62, progress) * (1 - smoothstep(0.68, 0.92, progress))
-  const settle = smoothstep(0.66, 0.9, progress)
-  const release = smoothstep(0.94, 1, progress)
+  const room = clamp((width - 330) / 1100, 0.06, 1.2)
+  const split = impulse(0.19, 0.345, 0.53, progress)
+  const recoil = 0.55 * impulse(0.34, 0.465, 0.60, progress)
+  const burst = impulse(0.425, 0.59, 0.76, progress)
+  const register = impulse(0.60, 0.77, 0.96, progress)
+  const release = smoothstep(0.88, 1, progress)
   const styles = {
-    '--in-x': `${(58 * shift * widthScale).toFixed(2)}px`,
-    '--in-y': `${(-22 * shift + 8 * settle - 18 * release).toFixed(2)}px`,
-    '--in-r': `${(-1.4 * shift).toFixed(2)}deg`,
-    '--in-s': (1 + 0.025 * shift).toFixed(3),
-    '--mo-x': `${(118 * shift * widthScale).toFixed(2)}px`,
-    '--mo-y': `${(28 * shift - 12 * release).toFixed(2)}px`,
-    '--mo-r': `${(-1.9 * shift).toFixed(2)}deg`,
-    '--mo-s': (1 + 0.02 * shift).toFixed(3),
-    '--wipe-orange': `${(-30 + 152 * smoothstep(0.3, 0.44, progress)).toFixed(2)}%`,
-    '--wipe-white': `${(130 - 152 * smoothstep(0.62, 0.76, progress)).toFixed(2)}%`,
+    '--in-x': `${((76 * split - 70 * burst + 24 * register) * room).toFixed(2)}px`,
+    '--in-y': `${(-48 * split + 19 * recoil - 56 * burst - 12 * register - 18 * release).toFixed(2)}px`,
+    '--in-r': `${((-6 * split + 3 * recoil - 5 * burst) * (0.55 + room * 0.45)).toFixed(2)}deg`,
+    '--in-s': (1 + 0.045 * split - 0.12 * recoil + 0.14 * burst).toFixed(3),
+    '--mo-x': `${((-96 * split - 28 * recoil + 140 * burst - 42 * register) * room).toFixed(2)}px`,
+    '--mo-y': `${((18 + 31 * room) * split - 20 * recoil + (38 + 34 * room) * burst + 13 * register - 12 * release).toFixed(2)}px`,
+    '--mo-r': `${((6 * split - 2 * recoil - 6 * burst) * (0.52 + room * 0.48)).toFixed(2)}deg`,
+    '--mo-s': (1 - 0.15 * recoil + 0.115 * burst * room).toFixed(3),
+    '--wipe-orange': `${(-30 + 152 * smoothstep(0.25, 0.46, progress)).toFixed(2)}%`,
+    '--wipe-white': `${(130 - 152 * smoothstep(0.59, 0.795, progress)).toFixed(2)}%`,
   }
 
   Object.entries(styles).forEach(([name, value]) => stage.style.setProperty(name, value))
@@ -190,6 +183,9 @@ export function useInMotionChoreography(
         : staticProgress(chapters, header.getBoundingClientRect().height)
       : null
     let stageWidth = 0
+    let stageHeight = 0
+    let stageLeft = 0
+    let stickyTop = 0
     let artHeight = 0
     let renderedProgress = -1
     let currentChapter = 0
@@ -236,9 +232,11 @@ export function useInMotionChoreography(
       for (const { frames } of layers) drawFrames(frames, states)
       renderTypography(stage, progress, stageWidth)
       root.style.setProperty('--p', progress.toFixed(4))
-      root.dataset.surface = progress < 0.35 ? 'blue' : progress < 0.69 ? 'orange' : 'white'
-
       const chapter = chapterAt(progress)
+      const { kind: surface } = MOTION_CHAPTERS[chapter]
+      if (root.dataset.surface !== surface) root.dataset.surface = surface
+      drawPointer()
+
       if (chapter !== currentChapter) {
         currentChapter = chapter
         announcer.textContent = MOTION_CHAPTERS[chapter].announcement
@@ -248,18 +246,28 @@ export function useInMotionChoreography(
     const measure = () => {
       const size = stage.getBoundingClientRect()
       stageWidth = size.width
-      artHeight = stageWidth > 0 ? ART_WIDTH * size.height / stageWidth : 0
+      stageHeight = size.height
+      stageLeft = size.left
+      stickyTop = header.getBoundingClientRect().height
+      artHeight = stageWidth > 0 ? ART_WIDTH * stageHeight / stageWidth : 0
       for (const { svg } of layers) svg.setAttribute('viewBox', viewBox(artHeight))
       renderedProgress = -1
     }
 
     const hover = window.matchMedia('(hover: hover) and (pointer: fine)')
     const pointer = { x: 0, y: 0 }
+    let lastPointerTransform = ''
     const drawPointer = () => {
-      const transform = `translate(${(pointer.x * 24).toFixed(2)} ${(pointer.y * 16).toFixed(2)}) rotate(${(pointer.x * 1.2).toFixed(2)})`
-      for (const layer of layers) layer.pointer?.setAttribute('transform', transform)
+      const tension = impulse(0, 0.24, 0.78, renderedProgress)
+      const x = (pointer.x * 30 * tension).toFixed(2)
+      const y = (pointer.y * 21 * tension).toFixed(2)
+      const transform = `translate(${x} ${y})`
+      if (transform !== lastPointerTransform) {
+        for (const layer of layers) layer.pointer?.setAttribute('transform', transform)
+        lastPointerTransform = transform
+      }
     }
-    const pointerOptions = { duration: 0.9, ease: 'expo.out', onUpdate: drawPointer }
+    const pointerOptions = { duration: 1.02, ease: 'sine.out', onUpdate: drawPointer }
     const pointerX = gsap.quickTo(pointer, 'x', pointerOptions)
     const pointerY = gsap.quickTo(pointer, 'y', pointerOptions)
     const resetPointer = () => {
@@ -283,12 +291,11 @@ export function useInMotionChoreography(
 
     const options = { signal: listeners.signal }
     stage.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse' || !hover.matches) return
+      if (event.pointerType !== 'mouse' || !hover.matches || !trigger.isActive ||
+        renderedProgress > 0.78 || !stageWidth || !stageHeight) return
 
-      const { left, top, width, height } = stage.getBoundingClientRect()
-      if (!width || !height) return
-      pointerX(clamp((event.clientX - left) / width * 2 - 1, -1, 1))
-      pointerY(clamp((event.clientY - top) / height * 2 - 1, -1, 1))
+      pointerX(clamp((event.clientX - stageLeft) / stageWidth * 2 - 1, -1, 1))
+      pointerY(clamp((event.clientY - stickyTop) / stageHeight * 2 - 1, -1, 1))
     }, options)
     stage.addEventListener('pointerleave', resetPointer, options)
     stage.addEventListener('pointercancel', resetPointer, options)

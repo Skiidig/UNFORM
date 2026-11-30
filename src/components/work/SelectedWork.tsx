@@ -7,6 +7,9 @@ import {
   type KeyboardEvent,
 } from 'react'
 import { PROJECTS, projectLabel } from '../../content/projects'
+import { gsap } from '../../motion/gsap'
+import { revealOnEntry } from '../../motion/revealOnEntry'
+import { useMotionContext, type MotionSetup } from '../../motion/useMotionContext'
 import { useMotionPreference } from '../../motion/useMotionPreference'
 import { Link } from '../../router/Link'
 import { ProjectArtwork } from './ProjectArtwork'
@@ -42,6 +45,21 @@ import './selected-work.css'
 
 const pad = (value: number): string => String(value).padStart(2, '0')
 
+const setupGallery: MotionSetup<HTMLElement> = (_context, root) => {
+  const cover = root.querySelector<HTMLElement>('.project__cover')
+  if (!cover) return
+
+  revealOnEntry(root, cover, (timeline) => {
+    gsap.set(cover, { clipPath: 'polygon(0 0, 100% 0, 100% 16%, 0 42%)' })
+    timeline.to(cover, {
+      clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 126%)',
+      duration: 1.12,
+      ease: 'sine.inOut',
+      clearProps: 'clipPath',
+    })
+  })
+}
+
 export function SelectedWork({
   headingLevel = 'h2',
 }: {
@@ -51,11 +69,13 @@ export function SelectedWork({
   const Heading = headingLevel
   /** Card titles nest under the section heading (h3) or the page heading (h2). */
   const CardTitle = headingLevel === 'h1' ? 'h2' : 'h3'
+  const rootRef = useRef<HTMLElement | null>(null)
   const trackRef = useRef<HTMLDivElement | null>(null)
   const cardRefs = useRef<Array<HTMLElement | null>>([])
   const trackId = useId()
   const motionPreference = useMotionPreference()
   const [activeIndex, setActiveIndex] = useState(0)
+  useMotionContext(rootRef, setupGallery, { enabled: headingLevel === 'h2' })
 
   const total = PROJECTS.length
 
@@ -188,14 +208,14 @@ export function SelectedWork({
   }
 
   return (
-    <section className="work" id="work" aria-labelledby="work-title">
+    <section className="work" id="work" aria-labelledby="work-title" ref={rootRef}>
       <div className="u-sectiontop">
         <span className="u-micro">03 / THE INDEX</span>
         <span className="u-micro">SELF-INITIATED CONCEPTS</span>
       </div>
 
       <div className="work__head">
-        <Heading className="work__title" id="work-title">
+        <Heading className="work__title" id="work-title" data-route-entrance={headingLevel === 'h1' ? '' : undefined}>
           SELECTED
           <br />
           WORK.

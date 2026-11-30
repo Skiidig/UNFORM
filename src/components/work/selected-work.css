@@ -72,6 +72,10 @@
   outline-offset: 6px;
 }
 
+.work__track:focus-within .project__cover {
+  clip-path: none !important;
+}
+
 /*
  * The final card aligns to the end of the snapport. Without this, its
  * align-start position would sit beyond the maximum offset (a 75%-wide card
@@ -108,16 +112,11 @@
   position: absolute;
   inset: 0;
   display: block;
-  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .project__art svg {
   width: 100%;
   height: 100%;
-}
-
-.project__link:hover .project__art {
-  transform: scale(1.045);
 }
 
 .project__index {
@@ -144,7 +143,7 @@
  * Only the active card's row is shown, as in the reference. The card link keeps
  * its own accessible name, so the hidden row never leaves an unnamed link.
  */
-.project:not([data-active='true']) .project__row {
+.project:not([data-active='true'], :focus-within) .project__row {
   visibility: hidden;
 }
 
@@ -183,7 +182,8 @@
   stroke-width: 1.4;
 }
 
-.project__link:hover .project__open {
+.project__link:focus-visible .project__open,
+.project__link:active .project__open {
   background-color: var(--unf-nitro-orange);
   color: var(--unf-royal-blue);
 }
@@ -228,7 +228,7 @@
   stroke-width: 1.4;
 }
 
-.work__arrow:hover:not(:disabled) {
+.work__arrow:is(:focus-visible, :active):not(:disabled) {
   background-color: var(--unf-royal-blue);
   color: var(--unf-whiteout);
 }
@@ -236,6 +236,83 @@
 .work__arrow:disabled {
   opacity: 0.32;
   cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project__link:hover .project__open {
+    background-color: var(--unf-nitro-orange);
+    color: var(--unf-royal-blue);
+  }
+
+  .work__arrow:hover:not(:disabled) {
+    background-color: var(--unf-royal-blue);
+    color: var(--unf-whiteout);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project__art,
+  .project__title {
+    transition: transform var(--motion-decorative) var(--ease-decorative);
+  }
+
+  .project__open svg,
+  .work__arrow svg {
+    transition: transform var(--motion-base) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project__art {
+    transition-duration: 560ms;
+    transform-origin: 58% 42%;
+  }
+
+  .project__link:focus-visible .project__title {
+    transform: translateX(5px);
+  }
+
+  .project__link:is(:focus-visible, :active) .project__open svg {
+    transform: translate(3px, -3px);
+  }
+
+  .work__arrow:first-child { --arrow-travel: -4px; }
+  .work__arrow:last-child { --arrow-travel: 4px; }
+
+  .work__arrow:is(:focus-visible, :active):not(:disabled) svg {
+    transform: translateX(var(--arrow-travel));
+  }
+
+  @container (min-width: 561px) {
+    .project[data-active='true'] .project__row > div {
+      animation: project-register 460ms var(--ease-decorative);
+    }
+  }
+
+  @keyframes project-register {
+    from { transform: translateX(-9px); opacity: 0.74; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project__link:hover .project__art {
+    transform: translate(-1.6%, 1%) scale(1.075);
+  }
+
+  .project__link:hover .project__title {
+    transform: translateX(5px);
+  }
+
+  .project__link:hover .project__open svg {
+    transform: translate(3px, -3px);
+  }
+
+  .work__arrow:hover:not(:disabled) svg {
+    transform: translateX(var(--arrow-travel));
+  }
+
+  .work__arrow:active:not(:disabled) svg {
+    transform: translateX(var(--arrow-travel)) scale(0.82);
+  }
 }
 
 /* Non-horizontal fallback: one column, every row visible, no scrub controls. */
@@ -254,7 +331,7 @@
     scroll-snap-align: none;
   }
 
-  .project:not([data-active='true']) .project__row {
+  .project:not([data-active='true'], :focus-within) .project__row {
     visibility: visible;
   }
 

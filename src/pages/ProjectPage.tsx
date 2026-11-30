@@ -18,7 +18,7 @@ import './pages.css'
  */
 export function ProjectPage({ project }: { readonly project: Project }) {
   return (
-    <article className="project-page" aria-labelledby="project-title">
+    <article className="project-page" key={project.slug} aria-labelledby="project-title">
       <div className="u-sectiontop">
         <span className="u-micro">
           PROJECT {project.index} / {project.discipline}
@@ -31,7 +31,7 @@ export function ProjectPage({ project }: { readonly project: Project }) {
         </Link>
       </div>
 
-      <figure className="project-page__art">
+      <figure className="project-page__art" data-route-entrance="">
         <ProjectArtwork slug={project.slug} />
       </figure>
 

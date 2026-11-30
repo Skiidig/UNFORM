@@ -126,21 +126,21 @@
 }
 
 /*
- * Sharp-corner frames: no rx anywhere, 1.5px secondary stroke at 0.84 opacity,
- * 4px Nitro Orange accent on every sixth frame (0, 6, 12, 18) at full opacity.
- * Presentation lives here so the strokes stay token-owned; geometry lives in
- * motionGeometry.ts.
+ * A single transform scales each unit-square frame. The stroke stays
+ * independent of that scale, with the original weights relative to the stage
+ * width (1.5 and 4 units on a 1000-unit canvas).
  */
 .motion__geo {
   fill: none;
   stroke: var(--geo-a);
-  stroke-width: 1.5;
+  stroke-width: 0.15cqw;
+  vector-effect: non-scaling-stroke;
   opacity: 0.84;
 }
 
 .motion__geo--accent {
   stroke: var(--geo-b);
-  stroke-width: 4;
+  stroke-width: 0.4cqw;
   opacity: 1;
 }
 
@@ -212,8 +212,7 @@
 
 /* -------------------------------------------------------------- metadata */
 
-/* Chip and label sit on an opaque patch of their own plate surface so they
- * stay readable over the artwork. Both are .u-micro in the markup. */
+/* One opaque HUD keeps chapter text intact as the artwork wipes underneath. */
 .motion__chapter {
   position: absolute;
   left: calc(var(--gutter) - 8px);
@@ -223,12 +222,18 @@
   align-items: baseline;
   gap: 14px;
   padding: 5px 8px 4px;
-  background-color: var(--surface);
-  color: var(--ink);
+  background-color: var(--hud-surface, var(--unf-royal-blue));
+  color: var(--hud-ink, var(--unf-whiteout));
 }
 
 .motion__chapter-name {
-  opacity: 0.78;
+  display: none;
+}
+
+.motion[data-surface='blue'] [data-chapter='blue'],
+.motion[data-surface='orange'] [data-chapter='orange'],
+.motion[data-surface='white'] [data-chapter='white'] {
+  display: inline;
 }
 
 .motion__label {
@@ -237,13 +242,18 @@
   right: calc(var(--gutter) - 8px);
   z-index: 3;
   padding: 5px 8px 4px;
-  background-color: var(--surface);
-  color: var(--ink);
-  opacity: 0.8;
+  background-color: var(--hud-surface, var(--unf-royal-blue));
+  color: var(--hud-ink, var(--unf-whiteout));
 }
 
-.motion__plate--orange :is(.motion__chapter-name, .motion__label) {
-  opacity: 1;
+.motion[data-surface='orange'] {
+  --hud-surface: var(--unf-nitro-orange);
+  --hud-ink: var(--unf-royal-blue);
+}
+
+.motion[data-surface='white'] {
+  --hud-surface: var(--unf-whiteout);
+  --hud-ink: var(--unf-royal-blue);
 }
 
 /* ------------------------------------------------------------------ hud */
@@ -335,7 +345,7 @@
   .motion__type-motion {
     top: 52%;
     left: 4%;
-    font-size: clamp(76px, 24cqw, 190px);
+    font-size: clamp(58px, 19.8cqw, 139px);
   }
 
   .motion__chapter {
@@ -358,7 +368,7 @@
   .motion__type-motion {
     top: 52%;
     left: 4%;
-    font-size: clamp(64px, 24cqw, 110px);
+    font-size: clamp(52px, 19.6cqw, 94px);
   }
 
   .motion__chapter {
@@ -371,7 +381,7 @@
 
 @container (max-width: 360px) {
   .motion__type-motion {
-    font-size: clamp(58px, 20.5cqw, 76px);
+    font-size: clamp(46px, 19cqw, 68px);
   }
 }
 

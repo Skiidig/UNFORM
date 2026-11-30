@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-006B, production kinetic choreography |
+| Checkpoint | UNF-008R, cinematic motion refinement |
 | Runtime state | React, Vite, and TypeScript production homepage through IN MOTION, with shared GSAP, ScrollTrigger, and Lenis |
 | Authority | Owner decisions override this document |
 
@@ -172,7 +172,7 @@ UNFORM/
   vite.config.ts
 ```
 
-Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/fonts.css`, `src/styles/global.css`, `src/styles/layout.css`, `src/styles/primitives.css`, `src/App.css`, the seven modules in `src/motion/`, and the UNF-005 hero under `src/components/hero/` (`Hero.tsx`, `OpticalField.tsx`, `heroMotion.ts`, `useHeroMotion.ts`, `hero.css`) and `src/components/navigation/` (`SiteHeader.tsx`, `site-header.css`). The hero and the navigation shell sit under `components/` because the UNF-005A brief specified that placement; they move under `sections/` if a second route ever needs to share them. Stylesheet import order in `src/main.tsx` is foundation first, application second, so component stylesheets always land after tokens, reset, layout, and primitives in the bundle.
+Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/tokens.css`, `src/styles/fonts.css`, `src/styles/global.css`, `src/styles/layout.css`, `src/styles/primitives.css`, `src/App.css`, the eight modules in `src/motion/` (the UNF-008 route and editorial reveal helpers are `revealOnEntry.ts` and the router entrance in `useRouteTransition.ts`), and the UNF-005 hero under `src/components/hero/` (`Hero.tsx`, `OpticalField.tsx`, `heroMotion.ts`, `useHeroMotion.ts`, `hero.css`) and `src/components/navigation/` (`SiteHeader.tsx`, `site-header.css`). The hero and the navigation shell sit under `components/` because the UNF-005A brief specified that placement; they move under `sections/` if a second route ever needs to share them. Stylesheet import order in `src/main.tsx` is foundation first, application second, so component stylesheets always land after tokens, reset, layout, and primitives in the bundle.
 
 The hero writes SVG transform attributes directly (`heroMotion.ts` produces the strings). That is deliberate: the resolved markup stays identical to the static hero, and the opening and the scroll own separate elements (`.hero__frame-open` versus `.hero__field-scroll`/`.hero__frame-motion`), so there is no GSAP/CSS/attribute collision on one transform. Attribute writes are not owned by `gsap.context()`, so `useHeroMotion` also restores them explicitly on every teardown path. Teardown is registered before the entrance is built; a partial setup failure restores the attributes and rethrows into the context, and a deferred start failure restores the static composition without an uncaught exception.
 
@@ -619,7 +619,7 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Hero field/tagline overlap at 320px | Crowded corner | Adjust in UNF-005 and keep text above the field |
 | Prototype artwork is JS-generated | No artwork if scripting fails | Render frames in markup; animate only transforms |
 | Mobile navigation integration | Preserve the R2 disclosure menu and its section destinations | Implement and test the approved toggle and Escape-to-close behavior |
-| Marquee motion | Scroll-linked bounded translation in approved R2 | No autonomous animation or pause/play control; static under reduced motion |
+| Marquee motion | Seamless 50 px/s loop with an integrated keyboard pause/resume toggle (UNF-008/008R) | Stops when paused, offscreen, hidden, or under reduced motion; no other autonomous loop is approved |
 | Focus ring on orange | 2.75:1 with Whiteout `currentColor` | Use Royal Blue focus on orange fields |
 | SVG IDs are global | Duplicate IDs and wrong targets across routes | Namespace IDs or use refs; no document-wide selectors |
 | Prototype inner scroll container | `100dvh` scroller, iOS chrome shifts, nested scroll | Use document scroll and a sticky header |

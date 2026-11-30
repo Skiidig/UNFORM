@@ -12,6 +12,8 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
+**UNF-008 and UNF-008R cinematic motion refinement are implemented, owner-approved, and committed locally.** See the [current timing and easing](docs/MOTION.md#unf-008r-timing-and-easing) and [UNF-008 choreography record](docs/MOTION.md#unf-008-production-choreography).
+
 **Checkpoint UNF-007V, functional verification and local closure (PASS).** UNF-007A and UNF-007B are complete: Selected Work with the `/work` and `/work/:slug` routes on the native History API, the THINK. / MAKE. MOVE. capability accordion, the closing contact stage, the production MENU disclosure below 700px, cross-route section anchors, and the measured sticky-header offset. UNF-007V verified the whole experience in Chromium at 1440×900, 1280×800, 390×844, and 320×640, and fixed six confirmed defects (Selected Work controls and end snap, same-path history restoration, the header arrow, project artwork width, the mobile project title break, and the `/work` heading order). Static validation passes. Evidence and remaining QA limitations are in [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md). The owner-approved R2 reference remains development-only; see [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md) for the reference lock.
 
 Earlier checkpoints are complete: UNF-004A (typography direction, owner-approved), UNF-004B (production visual foundation), UNF-004V (final visual foundation verification, evidence in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md)), and UNF-005A/005B (static hero composition and choreography).
@@ -29,12 +31,12 @@ The repository currently contains:
 - The three-color token foundation.
 - The design, motion, and architecture specifications.
 - The approved V1.1 and V1.1+ prototype references.
-- Seven production motion modules under `src/motion/` (GSAP registration, scroll runtime, motion preferences, scroll abstraction, and two lifecycle hooks).
+- Production motion modules under `src/motion/` for registration, scroll, motion preferences, lifecycle, and scoped editorial reveals.
 - Development-only diagnostics: the motion harness at `/motion-dev.html`, the UNF-004A typography specimen at `/typography-dev.html`, and the UNF-004B visual foundation specimen at `/foundation-dev.html`.
 
 The approved homepage reference is available at `/unform-v4.1-dev.html` on the Vite dev server. UNF-007A, UNF-007B, and UNF-007V complete and verify the remaining functional experience: Selected Work, project detail routes, the capability accordion, the mobile menu, the closing contact section, cross-route anchors, and scroll restoration are implemented and browser-tested. The contact address remains unconfirmed, and the closing contact block stays a non-interactive placeholder until it is supplied.
 
-The production hero and V1.1+ govern the hero. The V4 HTML governs exact IN MOTION geometry. The approved V4.1-R2 prototype governs the rest of the final homepage treatment; V1.1 supplies content not superseded by later decisions. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) and [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md).
+V1.1+ anchors the resolved hero and V4 anchors the initial and final IN MOTION geometry. V4.1-R2 records the approved homepage composition and earlier choreography. V1.1 supplies content where later decisions did not revise it. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) and [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md).
 
 ---
 
@@ -162,7 +164,7 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | UNF-007A | Selected Work & Project Details | Implemented and browser-verified in UNF-007V |
 | UNF-007B | Remaining Functional Experience | Implemented and browser-verified in UNF-007V |
 | UNF-007V | Functional Experience Verification | PASS: browser checks, defect fixes, and static validation recorded in `docs/FUNCTIONAL-VERIFICATION.md` |
-| UNF-008 | Art Direction Polish | Awaiting approval; not started |
+| UNF-008 | Motion & Art Direction | Owner-approved; UNF-008 and UNF-008R implemented and committed |
 | UNF-009 | QA & Release | Awaiting approval; not started |
 
 Do not begin a checkpoint without explicit owner approval.

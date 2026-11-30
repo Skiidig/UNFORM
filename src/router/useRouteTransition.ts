@@ -1,5 +1,7 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react'
+import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
+import { gsap } from '../motion/gsap'
 import { getScrollRuntime } from '../motion/scrollRuntime'
+import { useMotionContext } from '../motion/useMotionContext'
 import {
   getEntryScroll,
   getPendingRouteTransition,
@@ -40,6 +42,34 @@ export function useRouteTransition(
   const description = routeDescription(route)
   const key = routeKey(route)
   const initial = useRef(true)
+
+  const setupEntrance = useCallback((_context: gsap.Context, main: HTMLElement) => {
+    const entrance = main.querySelector<HTMLElement>('[data-route-entrance]')
+    const pending = getPendingRouteTransition()
+    if (!entrance || entrance.dataset.entered || pending?.restoring ||
+      (!pending && (window.scrollY > 1 || (getEntryScroll() ?? 0) > 1))) return
+
+    const artwork = route.kind === 'project' ? entrance.querySelector('svg') : null
+    const target = artwork ?? entrance
+    gsap.fromTo(target, {
+      clipPath: artwork
+        ? 'polygon(0 0, 40% 0, 18% 100%, 0 100%)'
+        : 'polygon(-5% -20%, 70% -20%, 65% 120%, -5% 120%)',
+      x: artwork ? -18 : -10,
+    }, {
+      clipPath: artwork
+        ? 'polygon(0 0, 128% 0, 102% 100%, 0 100%)'
+        : 'polygon(-5% -20%, 120% -20%, 115% 120%, -5% 120%)',
+      x: 0,
+      duration: artwork ? 1.18 : 0.58,
+      ease: artwork ? 'sine.inOut' : 'sine.out',
+      clearProps: 'clipPath,transform',
+      onComplete: () => { entrance.dataset.entered = 'true' },
+    })
+  }, [route])
+  useMotionContext(mainRef, setupEntrance, {
+    enabled: route.kind === 'work' || route.kind === 'project',
+  })
 
   useLayoutEffect(() => {
     document.title = title

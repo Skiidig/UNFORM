@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent } from 'react'
-import { gsap, ScrollTrigger } from '../../motion/gsap'
+import { gsap } from '../../motion/gsap'
+import { revealOnEntry } from '../../motion/revealOnEntry'
 import { useMotionContext, type MotionSetup } from '../../motion/useMotionContext'
 import { getScrollRuntime } from '../../motion/scrollRuntime'
 import { getMotionPreference } from '../../motion/motionPreferences'
@@ -9,14 +10,12 @@ import './closing.css'
  * UNF-007B closing section and footer.
  *
  * Composition follows the approved V4.1-R2 prototype: a full-viewport Nitro
- * Orange field, the NEXT CHAPTER index row, the monumental IN MOTION title,
+ * Orange field, the NEXT CHAPTER index row, the monumental closing title,
  * the two-column closing copy with the contact placeholder, and the footer
  * row with the wordmark, the standing note, and the back-to-top action.
  *
- * The title carries the reference's one-time reveal (`.reveal` in R2: 24px
- * rise plus opacity, 650ms). Only the title reveals, exactly as in the
- * reference, and only once: the ScrollTrigger is scoped, killed on unmount by
- * useMotionContext, and absent under reduced motion.
+ * The three title lines register in their own masks, with the period landing
+ * after the final line. The contact note and footer stay in normal flow.
  *
  * The contact block is the approved non-interactive placeholder, reproduced
  * exactly: a role="note" element reading "GET IN TOUCH ↗" over "CONTACT
@@ -30,35 +29,30 @@ import './closing.css'
 
 const setupReveal: MotionSetup<HTMLElement> = (_context, root) => {
   const title = root.querySelector<HTMLElement>('.closing__title')
+  const lines = root.querySelectorAll<HTMLElement>('.closing__line > span')
+  const period = root.querySelector<HTMLElement>('.closing__period')
+  if (!title || !period) return
 
-  if (!title || root.dataset.revealed ||
-    title.getBoundingClientRect().top < document.documentElement.clientHeight) {
-    return
-  }
-
-  const reveal = gsap.fromTo(
-    title,
-    { y: 24, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration: 0.65,
-      ease: 'power3.out',
-      paused: true,
-      clearProps: 'transform,opacity',
-    },
-  )
-
-  const play = () => {
-    root.dataset.revealed = 'true'
-    reveal.play()
-  }
-
-  ScrollTrigger.create({
-    trigger: title,
-    start: () => `top ${document.documentElement.clientHeight - title.offsetHeight * 0.12}px`,
-    once: true,
-    onEnter: play,
+  revealOnEntry(root, title, (timeline) => {
+    gsap.set(lines, {
+      yPercent: 108,
+      xPercent: (index: number) => index === 1 ? 6 : -3,
+      scaleY: 0.83,
+    })
+    gsap.set(period, { yPercent: 145, scale: 0.6 })
+    lines.forEach((line, index) => {
+      timeline.to(line, {
+        yPercent: 0,
+        xPercent: 0,
+        scaleY: 1,
+        duration: index === 1 ? 1.12 : 0.96,
+        ease: 'sine.inOut',
+        clearProps: 'transform',
+      }, index * 0.205)
+    })
+    timeline.to(period, {
+      yPercent: 0, scale: 1, duration: 0.67, ease: 'sine.inOut', clearProps: 'transform',
+    }, 1.06)
   })
 }
 
@@ -92,8 +86,10 @@ export function Closing() {
         </div>
 
         <div className="closing__stage">
-          <h2 className="closing__title" id="closing-title">
-            LET'S<br />UNFORM<br />IT.
+          <h2 className="closing__title" id="closing-title" aria-label="LET'S UNFORM IT.">
+            <span className="closing__line"><span>LET'S</span></span>
+            <span className="closing__line"><span>UNFORM</span></span>
+            <span className="closing__line"><span>IT<span className="closing__period">.</span></span></span>
           </h2>
         </div>
 

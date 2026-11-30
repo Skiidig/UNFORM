@@ -166,7 +166,10 @@ export function SiteHeader({
           </li>
           <li className="site-header__item">
             <Link className="site-header__contact u-btn u-btn--accent" href="/#contact">
-              LET'S TALK ↗
+              LET'S TALK
+              <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                <path d="M3 13 13 3M5 3h8v8" />
+              </svg>
             </Link>
           </li>
         </ul>
@@ -197,8 +200,8 @@ export function SiteHeader({
                   href={item.href}
                   aria-current={item.work ? workCurrent : undefined}
                 >
-                  <span aria-hidden="true">{pad(index + 1)}</span>
-                  {item.label}
+                  <span className="site-header__menu-index" aria-hidden="true">{pad(index + 1)}</span>
+                  <span className="site-header__menu-label">{item.label}</span>
                 </Link>
               </li>
             ))}

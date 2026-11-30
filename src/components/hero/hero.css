@@ -213,7 +213,7 @@
 
 /*
  * The campaign CTA is a real anchor to #in-motion (UNF-006A). It keeps the
- * approved circular control, its arrow, and the 250ms rotate-and-grow hover;
+ * approved circular control and directional arrow;
  * the click routes through scrollToTarget() in Hero.tsx, and without scripting
  * the hash navigation still reaches the canvas.
  */

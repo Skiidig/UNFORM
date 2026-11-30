@@ -3,13 +3,44 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-006P-C, prototype reference lock |
-| Motion status | Hero foundation implemented; R2 homepage motion approved as the production direction, not yet implemented |
+| Checkpoint | UNF-008R, cinematic motion refinement |
+| Motion status | Owner-approved and implemented in production |
 | Installed runtime | GSAP 3.15.1 with ScrollTrigger; Lenis 1.3.29. SplitText and Flip deferred. |
 | References | Existing production hero and V1.1+ for the hero; V4 full-bleed HTML for IN MOTION geometry; V4.1-R2 for remaining homepage motion |
 | Authority | Owner decisions override this document |
 
-The motion foundation and hero exist in production. The approved R2 homepage prototype is frozen and development-only. Production composition and choreography have not started. The reference record is in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md), verification in [`PROTOTYPE-V41-VERIFICATION.md`](PROTOTYPE-V41-VERIFICATION.md), and hero detail in [`HERO-SPEC.md`](HERO-SPEC.md).
+The approved R2 prototype is frozen and development-only. UNF-008R updates the timing and easing in the UNF-008 production choreography. Earlier records retain their original measurements. See [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md), [`PROTOTYPE-V41-VERIFICATION.md`](PROTOTYPE-V41-VERIFICATION.md), and [`HERO-SPEC.md`](HERO-SPEC.md).
+
+## UNF-008R timing and easing
+
+| Sequence | Refined motion |
+| --- | --- |
+| Hero | The optical assembly runs for 2.14s. Translation leads the counter-rotation and expansion. Masked glyphs rise with cubic ease-in-out and the orange period enters over 720ms with sine easing. The field starts on the first animation frame and the CTA and navigation are available throughout. |
+| Marquee | The same seamless loop runs at 50 px/s. The integrated pause control, visibility suspension, and static reduced-motion layout carry forward. |
+| IN MOTION | Overlapping quintic curves maintain continuous velocity and acceleration across compression, separation, and reconstruction. The orange wipe spans 25–46% and Whiteout spans 59–79.5%. The recoil is shallower, while the main burst retains its displacement. The canvas uses the same direct, reversible scroll progress and 225/200/180svh travel. |
+| Fine pointer | Sine deceleration settles the hero field in 940ms and the canvas in 1.02s. Existing displacement bounds and cleanup apply. |
+| Editorial and artwork | Manifesto 1.48s, first homepage cover 1.12s, project artwork 1.18s, work index title 580ms, and closing 1.73s. The title masks and diagonal artwork crops keep their final compositions. |
+| Controls | Decorative hover motion runs at about 500ms. The capability panel opens in 420ms and closes in 260ms. The mobile menu appears immediately while its labels settle over 420ms. Keyboard focus and functional state changes remain immediate. |
+
+Edge measured the field settling in 2.14s at 1440×900 and 390×844, and the marquee at 50.1 px/s on desktop. All three plates matched the V4 opening and closing geometry at both sizes. The grid was already in place at 97.7% progress, and travelling back to FORM reproduced the opening pose exactly. A scripted canvas traversal registered zero Long Tasks in both desktop and mobile emulation. Physical-device performance was not measured.
+
+## UNF-008 production choreography
+
+Timing and easing in this record are the final owner-approved values after the UNF-008R refinement above. The measurements describe the initial UNF-008 verification pass.
+
+| Section | Change from the earlier production sequence |
+| --- | --- |
+| Hero | Four orange frames lead counter-rotating clusters. The optical field starts on the first animation frame, while the masked letters enter in measured beats and the period lands last. A bounded local-font wait applies to the type. As the hero scrolls away, the field compresses, shears, and opens while the wordmark lifts. Fine-pointer travel uses a separate, easing layer. |
+| Marquee | The R2 scroll mapping gives way to a seamless 50 px/s loop over the measured width of one repeat. The entire strip is one keyboard-operable toggle with a visible Pause/Resume label. The loop stops while the user has paused, while the strip is offscreen, or while the document is hidden. Reduced motion uses a wrapping static statement. |
+| Manifesto | Three fixed masks replace the single fade-and-rise. The middle line enters from above. The final line lands before the orange underline extends, followed by the supporting copy. |
+| IN MOTION | The V4 FORM pose and 6×4 UNFORM grid anchor alternating compression, separation, recoil, and outward bursts. The orange wipe runs across 25–46% of progress and the Whiteout wipe across 59–79.5%. The 24 rectangles realign by diagonal groups. Each rectangle updates one SVG transform shared by all plates. The chapter labels sit above the wipes, and the italic line stays within the available width on narrow screens. Scroll travel remains 225/200/180svh. Pointer response fades to zero before the final grid. |
+| Selected Work and project routes | A diagonal mask introduces the first homepage cover, and the existing SVGs shift within their crops on fine-pointer hover. The index headline and project artwork get their own short entrance on fresh route entry. The router commits the destination, focus, and scroll immediately. Back and Forward restore the saved position with the incoming route entrance skipped. Native gallery scrolling and snap positions stay in use. |
+| Capabilities and navigation | The existing one-panel disclosure has distinct open and close timings, with the rotating bar and content tied to the same state. The mobile menu opens from the header edge. The header, project links and arrows, hero CTA, and back-to-top move their marks within fixed targets. |
+| Closing | The three title lines move through their own masks. The last period has a short independent settling beat. The contact note and footer are in normal flow throughout. |
+
+GSAP and ScrollTrigger own the scoped entrances and scroll sequences. The marquee uses one native Web Animation with resize and visibility observers inside the shared motion context. The shared reduced-motion preference reverts active scroll choreography and exposes the static layouts. Site copy, fonts, route destinations, and the three base colors follow their approved baselines.
+
+Focused Edge verification at 1440×900, 390×844, and 320×700 covered the hero entrance, both wipe boundaries, the gallery, all project routes, the closing, and reduced motion. The initial marquee pass sampled 76.2 px/s before UNF-008R set 50 px/s; keyboard pause held the measured offset while Enter resumed it. The canvas returned to identical frame transforms at the same scroll position in reverse. Back restored the sampled 520px route offset exactly, and a cross-route Studio link placed the section at the measured 66px header edge. No horizontal overflow or application console errors were observed. A scripted 1.4s canvas traversal registered zero Long Tasks in the desktop and mobile-emulation samples. Physical-device performance remains unmeasured.
 
 ---
 
@@ -37,7 +68,7 @@ The homepage alternates pressure and release:
 | Phase | Section | Rhythm |
 | --- | --- | --- |
 | Arrival | Hero | Fast assembly, then stillness |
-| Interruption | Marquee | Bounded lateral movement tied to document scroll |
+| Interruption | Marquee | Constant-speed lateral loop with integrated pause |
 | Statement | Manifesto | Slow, weighted reveals |
 | Portal | IN MOTION | Build, then a deliberate threshold |
 | Evidence | Selected Work | Lateral, browsing rhythm |
@@ -56,9 +87,9 @@ The continuous IN MOTION homepage canvas is the climax. It gets the most spatial
 | Orientation | Explains structure and location | Hero scroll, route transitions, gallery progress | Moderate |
 | Editorial | Controls reading rhythm | Manifesto line reveals, closing statement | Small, repeated sparingly |
 | Feedback | Confirms interaction | Links, accordion, buttons, focus | Immediate, under 200ms perceived |
-| Editorial | Scroll-linked section motion | Marquee | Bounded by document scroll |
+| Editorial | Section-level editorial motion | Marquee, entrance reveals | Bounded and pausable |
 
-The marquee moves only with document scroll; no autonomous ambient loop is approved. No looping background animation, floating shapes, or perpetual cursor effects.
+The marquee is one constant-speed loop the reader can pause, and it suspends itself while offscreen or while the page is hidden. No other looping background animation, floating shapes, or perpetual cursor effects are approved.
 
 ---
 
@@ -86,7 +117,7 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 | --- | --- | --- | --- | --- |
 | M-01 | Opening assembly | First load | Timeline | Narrative |
 | M-02 | Hero scroll transformation | Scroll | ScrollTrigger scrub | Orientation |
-| M-03 | Marquee | Document scroll | Bounded transform | Editorial |
+| M-03 | Marquee | Visibility and playback | Native Web Animation loop | Editorial |
 | M-04 | Editorial reveals | Scroll into view | ScrollTrigger once | Editorial |
 | M-05 | Horizontal work gallery | Scroll and controls | ScrollTrigger plus native scroll | Orientation |
 | M-06 | Shared-element project transition | Navigation | Flip | Narrative |
@@ -102,7 +133,7 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 | --- | --- |
 | M-01 | V1.1+ has a 1.31s field, glyph, and copy opening |
 | M-02 | V1.1+ maps 85% of the hero height to a reversible field and title transform |
-| M-03 | Original V1.1 is historical context; approved R2 uses bounded scroll-driven translation with no autonomous loop or control |
+| M-03 | V1.1 is historical context. R2 used bounded scroll-driven translation; UNF-008 replaced it with a pausable constant-speed loop (refined to 50 px/s in UNF-008R) |
 | M-04 | V1.1 reveals `.reveal` blocks from 25px below over 0.65s at threshold 0.12 |
 | M-05 | V1.1 uses a native horizontal snap track with 75%/87% cards and 75% button steps |
 | M-06 | No shared-element transition. Projects open in a modal |
@@ -159,9 +190,9 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 ### M-03 Marquee
 
 - **Narrative purpose:** Carry lateral momentum from the hero into the manifesto.
-- **Trigger:** Natural document scrolling across the section.
-- **Interaction model:** Passive. No control and no autonomous motion.
-- **Mechanism:** Bounded horizontal translation follows page scroll. Repeat the phrase to cover the viewport and expose duplicates as decorative.
+- **Trigger:** The strip is visible and playback is enabled.
+- **Interaction model:** The full strip toggles pause and resume with a pointer, Enter, or Space.
+- **Mechanism:** A linear animation translates exactly one measured repeat at 50 px/s. Decorative copies cover the viewport through the entire cycle.
 - **Animated properties:** `transform` only.
 - **Spatial behavior:** One full-width typographic strip with seamless visual repetition. No scroll interception.
 - **Reduced motion:** Static, readable approved text.
@@ -445,7 +476,7 @@ React StrictMode mounts, unmounts, and remounts effects in development. Therefor
 | --- | --- | --- | --- | --- |
 | Opening | Full 1.31s field, glyph, copy sequence | Full sequence | Same field and glyph count; distance may shorten after testing | Final state |
 | Hero scroll | Full field and title transform | Full range | Same mapping; verify performance | Static |
-| Marquee | Bounded document-scroll translation | Bounded document-scroll translation | Bounded document-scroll translation | Static |
+| Marquee | 50 px/s pausable loop | 50 px/s pausable loop | 50 px/s pausable loop | Static |
 | Gallery | Horizontal native snap | Horizontal native snap | Native swipe, 87% cards | Vertical list |
 | IN MOTION | 225svh reversible scroll canvas | 200svh at ≤700px; 180svh at ≤480px | Same, subject to usability verification | Static canvas |
 | Shared element | Full Flip | Short Flip | Crossfade | Instant |
@@ -484,7 +515,7 @@ A motion implementation is acceptable only when all of these hold:
 1. The opening completes within 1.8 seconds and never blocks input. The reference is 1.31s.
 2. Native scrolling works with Lenis disabled and with GSAP absent.
 3. Reduced-motion users receive the same content, navigation, and actions.
-4. The marquee follows natural document scroll, has bounded travel, and never runs autonomously.
+4. The marquee keeps its readable text, can be paused and resumed from the keyboard, and stops when offscreen, hidden, or under reduced motion.
 5. The gallery is fully operable by keyboard and has a non-horizontal fallback.
 6. The accordion exposes correct `aria-expanded` and region relationships.
 7. Route changes move focus to the destination heading and announce the change.

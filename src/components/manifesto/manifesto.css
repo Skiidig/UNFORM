@@ -38,6 +38,7 @@
  * 0.1em display word-spacing correction, and R2's 0.87 leading.
  */
 .manifest__statement {
+  width: max-content;
   font-family: var(--font-editorial);
   font-weight: 900;
   font-size: clamp(42px, 9.3cqw, 190px);
@@ -48,18 +49,23 @@
 
 /* Editorial line breaks are fixed: every line is its own block and never
  * wraps, at any width. */
-.manifest__statement > * {
+.manifest__line {
   display: block;
   white-space: nowrap;
+  clip-path: inset(-0.11em -0.15em -0.09em);
 }
 
-/* Third line: normal-style emphasis carrying the Nitro Orange underline. */
-.manifest__em {
+.manifest__line > * {
+  display: block;
   font-style: normal;
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.1em;
+}
+
+.manifest__rule {
+  display: block;
+  height: 0.06em;
+  margin-block: 0.09em -0.15em;
+  background: var(--color-accent);
+  transform-origin: left center;
 }
 
 .manifest__aside {

@@ -67,9 +67,9 @@ const setupReveal: MotionSetup<HTMLElement> = (_context, root) => {
     {
       y: 0,
       opacity: 1,
-      duration: 0.65,
+      duration: 0.86,
       stagger: 0.06,
-      ease: 'power3.out',
+      ease: 'sine.out',
       paused: true,
       clearProps: 'transform,opacity',
     },
@@ -144,6 +144,7 @@ export function Capabilities() {
                 id={panelId}
                 role="region"
                 aria-labelledby={triggerId}
+                aria-hidden={!open}
               >
                 <div className="capability__panel-inner">
                   <p>{capability.body}</p>

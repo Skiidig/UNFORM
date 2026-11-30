@@ -1,39 +1,52 @@
-/*
- * Kinetic marquee (M-03).
- *
- * Reference: approved V4.1-R2 prototype (`unform-v4.1-dev.html` and
- * `dev/prototype-v41/prototype.css`). Every measurement below is the R2 value;
- * the only substitutions are the production tokens for the three locked colors
- * and the shared .u-surface--orange context, which supplies Royal Blue ink
- * (4.55:1) and the Royal Blue focus ring on this field.
- *
- * The section moves through one measured repetition as it crosses the viewport.
- */
-
 .marquee {
-  position: relative;
-  /* Reference: 1px Royal Blue rule under the strip. The orange surface
-   * remaps --color-border-strong context-free to Royal Blue either way. */
   border-bottom: 1px solid var(--color-border-strong);
-  overflow: hidden;
+}
+
+.marquee__static,
+.marquee__viewport {
+  padding-block: 13px;
+}
+
+.marquee__static {
+  padding-inline: var(--gutter);
+}
+
+.marquee__button {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.marquee[data-kinetic] .marquee__button {
+  display: grid;
+}
+
+.marquee[data-kinetic] .marquee__static {
+  display: none;
+}
+
+.marquee__button:focus-visible {
+  position: relative;
+  outline-offset: -4px;
 }
 
 .marquee__viewport {
   overflow: hidden;
-  padding: 13px 0;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
-  transform: translateX(var(--marquee-x, 0px));
+  white-space: nowrap;
 }
 
 .marquee__group {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  white-space: nowrap;
+  flex: none;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(22px, 3.1cqw, 30px);
@@ -41,24 +54,26 @@
   letter-spacing: -0.04em;
 }
 
-.marquee__group > span {
-  padding-right: 0.32em;
+.marquee__track .marquee__group {
+  display: flex;
+  align-items: center;
 }
 
-/* SVG asterisk separator: eight-point star drawn as four crossed strokes. */
+.marquee__group > span {
+  margin-inline-end: 0.32em;
+}
+
 .marquee__star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 auto;
   width: 0.6em;
   height: 0.6em;
   transform: translateY(0.02em);
 }
 
-.marquee__group > .marquee__star {
-  padding-right: 0;
-  margin-right: 0.32em;
+.marquee__static .marquee__star:last-child {
+  display: none;
 }
 
 .marquee__star svg {
@@ -69,31 +84,36 @@
   stroke-width: 3.2;
 }
 
-/*
- * Reduced motion (MOTION.md M-03): the strip stops being a strip. One group
- * wraps as normal reading text at the section gutter, the decorative repeats
- * and the trailing separator drop out, and both approved phrases remain
- * readable: NOTHING STANDS STILL ✳ BEYOND CONVENTION.
- */
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    display: block;
-    width: auto;
-    transform: none;
-  }
+.marquee__transport {
+  display: grid;
+  grid-template-columns: 16px 6ch;
+  place-content: center;
+  align-items: center;
+  gap: clamp(4px, 0.85cqw, 12px);
+  padding-inline: clamp(9px, 1.8cqw, 26px);
+  border-inline-start: 1px solid currentColor;
+}
 
-  .marquee__group {
-    display: block;
-    white-space: normal;
-    padding: 0 var(--gutter);
-  }
+.marquee__transport svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
 
-  .marquee__group[aria-hidden],
-  .marquee__group > .marquee__star:last-child {
-    display: none;
-  }
+.marquee__button[aria-pressed='true'] .marquee__transport {
+  background: var(--unf-royal-blue);
+  color: var(--unf-nitro-orange);
+}
 
-  .marquee__viewport {
-    padding: 12px 0;
+.marquee__button:focus-visible .marquee__transport span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee__button:hover .marquee__transport span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 }

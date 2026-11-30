@@ -137,4 +137,6 @@
   --motion-fast: 150ms;
   --motion-base: 250ms;
   --motion-slow: 300ms;
+  --motion-decorative: 500ms;
+  --ease-decorative: cubic-bezier(0.32, 0.1, 0.24, 1);
 }

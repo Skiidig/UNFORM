@@ -1,22 +1,7 @@
 /*
- * IN MOTION geometry — the approved V4 full-bleed pose table.
- *
- * Authority: `references/UNFORM-v4-fullbleed-reference.html` (exact IN MOTION
- * geometry) as rendered by the approved V4.1-R2 prototype. The values below are
- * a direct transcription of that system:
- *
- *   - A 1000-unit wide art space whose height follows the stage aspect ratio,
- *     so one unit maps to the same length on both axes (no shear, no letterbox).
- *   - Exactly 24 persistent rectangles, identical across every palette plate.
- *   - Four poses: FORM (nested formation), expansion, horizontal fragmentation
- *     with sinusoidal vertical offsets, and the ordered 6x4 reconstruction.
- *   - Phase boundaries at 0-23%, 23-61%, and 61-91% with a smoothstep ease, and
- *     the module pose held from 91% to 100%.
- *   - The mobile branch (art space taller than about 1.18:1) switches the
- *     formation centre and the frame dimensions.
- *
- * The sticky canvas and static chapters use the same pose table. Stroke
- * styles and colors live in in-motion.css.
+ * The V4 nested FORM and 6×4 UNFORM poses bookend the UNF-008 choreography.
+ * Everything between them is derived from scroll progress and frame index.
+ * All three plates receive the same positions, proportions and angles.
  */
 
 /** Width of the art space in SVG units. Height derives from the stage ratio. */
@@ -24,13 +9,6 @@ export const ART_WIDTH = 1000
 
 /** The persistent rectangle count. Never add, remove, or reseed a frame. */
 export const FRAME_COUNT = 24
-
-/** Resolved state of one rectangle: box size plus its centre transform. */
-export type GeoState = {
-  readonly w: number
-  readonly h: number
-  readonly transform: string
-}
 
 /** A pose is [centreX, centreY, width, height, rotationDegrees]. */
 type Pose = readonly [number, number, number, number, number]
@@ -42,8 +20,13 @@ const lerp = (a: number, b: number, t: number): number => a + (b - a) * t
 
 export const smoothstep = (a: number, b: number, value: number): number => {
   const t = clamp((value - a) / (b - a), 0, 1)
-  return t * t * (3 - 2 * t)
+  // Quintic interpolation keeps both velocity and acceleration continuous
+  // as adjacent phases start, overlap, and settle.
+  return t * t * t * (t * (6 * t - 15) + 10)
 }
+
+export const impulse = (start: number, peak: number, end: number, progress: number): number =>
+  smoothstep(start, peak, progress) * (1 - smoothstep(peak, end, progress))
 
 /* Two decimals is the precision of the reference render; the unrounded float
  * expansion renders identically and only pollutes the DOM. */
@@ -64,54 +47,55 @@ const mixPose = (from: Pose, to: Pose, amount: number): Pose => [
  * mobile branch is derived from it exactly as the reference does, so the caller
  * never has to classify the viewport itself.
  */
-export function buildGeoStates(progress: number, height: number): GeoState[] {
+export function buildGeoStates(progress: number, height: number): string[] {
   const mobile = ART_WIDTH / height < 0.85
   const centerX = ART_WIDTH * (mobile ? 0.63 : 0.77)
   const centerY = height * (mobile ? 0.36 : 0.45)
+  const travelY = Math.min(height, 880)
+  const pressure = impulse(0.015, 0.17, 0.34, progress)
+  const recoil = 0.6 * impulse(0.31, 0.45, 0.59, progress)
+  const burst = impulse(0.415, 0.58, 0.744, progress)
 
-  const expanding = progress < 0.23
-  const fragmenting = progress < 0.61
-  const amount = expanding
-    ? smoothstep(0, 0.23, progress)
-    : fragmenting
-      ? smoothstep(0.23, 0.61, progress)
-      : smoothstep(0.61, 0.91, progress)
-
-  return Array.from({ length: FRAME_COUNT }, (_, index): GeoState => {
+  return Array.from({ length: FRAME_COUNT }, (_, index) => {
     const width = mobile ? 340 - index * 7 : 520 - index * 11
     const frameHeight = mobile ? 510 - index * 12 : 325 - index * 6
+    const lane = index - 11.5
+    const column = index % 6
+    const row = Math.floor(index / 6)
+    const direction = row % 2 === 0 ? 1 : -1
+    const wave = Math.sin(index * 0.94)
+    const wind = smoothstep(index * 0.0018, 0.31, progress)
 
-    const form: Pose = [centerX, centerY, width, frameHeight, -20 + index * 6.8]
-    const expansion: Pose = [
-      centerX,
-      centerY,
-      width * 1.15,
-      frameHeight * 1.15,
-      -20 + index * 9,
+    const form: Pose = [
+      centerX + wind * (-47 + lane * 1.6) + direction * 37 * pressure,
+      centerY - travelY * 0.08 * pressure + lane * 2.8 * wind,
+      width * (1 + 0.26 * wind - 0.26 * pressure),
+      frameHeight * (1 + 0.21 * wind - 0.21 * pressure),
+      -20 + index * 6.8 + wind * (17 + index * 2.5) + direction * 14 * pressure,
     ]
     const fragment: Pose = [
-      ART_WIDTH * 0.56 + (index - 11.5) * 40,
-      centerY + Math.sin(index * 0.94) * height * 0.17,
-      42 + index * 3,
-      Math.min(height * 0.76, 260 + index * 4),
-      20 + index * 13,
+      ART_WIDTH * 0.53 + lane * (40 - 15 * recoil + 10 * burst) + direction * 94 * burst,
+      centerY + wave * travelY * (0.22 - 0.1 * recoil + 0.18 * burst) + direction * travelY * 0.09 * burst,
+      (42 + index * 3) * (1 + 0.7 * recoil + direction * 0.32 * burst),
+      Math.min(height * 0.76, 242 + index * 4) * (1 - 0.38 * recoil + direction * 0.46 * burst),
+      30 + index * 13 + direction * (31 * recoil + 72 * burst),
     ]
     const module: Pose = [
-      ART_WIDTH * 0.38 + (index % 6) * ART_WIDTH * 0.105,
-      height * 0.14 + Math.floor(index / 6) * height * 0.16,
+      ART_WIDTH * 0.38 + column * ART_WIDTH * 0.105,
+      height * 0.14 + row * height * 0.16,
       ART_WIDTH * 0.085,
       Math.min(ART_WIDTH * 0.085, height * 0.12),
       0,
     ]
 
-    const from = expanding ? form : fragmenting ? expansion : fragment
-    const to = expanding ? expansion : fragmenting ? fragment : module
-    const [x, y, w, h, rotation] = mixPose(from, to, amount)
+    const splitStart = 0.22 + (column + (3 - row) * 0.4) * 0.012
+    const split = smoothstep(splitStart, splitStart + 0.22, progress)
+    const registerStart = 0.59 + (5 - column + row * 1.5) * 0.01
+    const register = smoothstep(registerStart, registerStart + 0.29, progress)
+    const settle = impulse(registerStart + 0.11, registerStart + 0.20, registerStart + 0.29, progress)
+    const [x, y, w, h, rotation] = mixPose(mixPose(form, fragment, split), module, register)
 
-    return {
-      w: round(w),
-      h: round(h),
-      transform: `translate(${round(x)} ${round(y)}) rotate(${round(rotation)})`,
-    }
+    return `translate(${round(x - 9 * settle)} ${round(y + 8 * settle)}) ` +
+      `rotate(${round(rotation + direction * 4 * settle)}) scale(${round(w)} ${round(h)})`
   })
 }

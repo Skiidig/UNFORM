@@ -1,11 +1,9 @@
-import { useCallback, useRef, type RefObject } from 'react'
-import { ScrollTrigger } from '../../motion/gsap'
+import { useCallback, useId, useRef, useState, type RefObject } from 'react'
 import { useMotionContext, type MotionSetup } from '../../motion/useMotionContext'
 import './marquee.css'
 
 const PHRASES = ['NOTHING STANDS STILL', 'BEYOND CONVENTION'] as const
-
-const GROUP_COUNT = 6
+const PIXELS_PER_SECOND = 50
 
 function Asterisk() {
   return (
@@ -17,90 +15,136 @@ function Asterisk() {
   )
 }
 
-function MarqueeGroup({ decorative }: { readonly decorative: boolean }) {
+function MarqueeGroup() {
   return (
-    <div className="marquee__group" aria-hidden={decorative ? 'true' : undefined}>
+    <span className="marquee__group" aria-hidden="true">
       <span>{PHRASES[0]}</span>
       <Asterisk />
       <span>{PHRASES[1]}</span>
       <Asterisk />
-    </div>
+    </span>
   )
 }
 
-export function KineticMarquee({ headerRef }: {
-  readonly headerRef: RefObject<HTMLElement | null>
-}) {
+export function KineticMarquee({ headerRef }: { readonly headerRef: RefObject<HTMLElement | null> }) {
   const rootRef = useRef<HTMLElement | null>(null)
-  const trackRef = useRef<HTMLDivElement | null>(null)
+  const syncPlayback = useRef<(() => void) | null>(null)
+  const userPaused = useRef(false)
+  const [paused, setPaused] = useState(false)
+  const statementId = useId()
 
   const setup = useCallback<MotionSetup<HTMLElement>>((context, root) => {
-    const track = trackRef.current
+    const viewport = root.querySelector<HTMLElement>('.marquee__viewport')
+    const track = root.querySelector<HTMLElement>('.marquee__track')
     const group = track?.firstElementChild
-    const header = headerRef.current
-    if (!track || !group || !header) return
+    if (!viewport || !track || !group || !track.animate || !window.IntersectionObserver) return
 
-    const extraGroups: Element[] = []
-    let repetitionWidth = 0
-    let observer: ResizeObserver | undefined
-    context.add(() => () => {
-      observer?.disconnect()
-      extraGroups.forEach((repeat) => repeat.remove())
-      track.style.removeProperty('--marquee-x')
-    })
+    const copies: Element[] = []
+    let duration = 0
+    let visible = false
+    let headerHeight = -1
+    let intersection: IntersectionObserver | undefined
+    let resize: ResizeObserver | undefined
+    const listeners = new AbortController()
+    const animation = track.animate([{ transform: 'translateX(0px)' }], { duration: 1 })
+    animation.pause()
 
-    const measure = () => {
-      repetitionWidth = group.getBoundingClientRect().width
-      if (!repetitionWidth) return
-
-      // One additional group covers the leftward travel of one full repeat.
-      const required = Math.ceil(root.clientWidth / repetitionWidth) + 1
-      while (GROUP_COUNT + extraGroups.length < required) {
-        const repeat = group.cloneNode(true) as Element
-        repeat.setAttribute('aria-hidden', 'true')
-        track.append(repeat)
-        extraGroups.push(repeat)
-      }
-      while (extraGroups.length && GROUP_COUNT + extraGroups.length > required) {
-        extraGroups.pop()?.remove()
-      }
+    const update = () => {
+      const play = visible && !document.hidden && !userPaused.current && duration > 0
+      if (play && animation.playState !== 'running') animation.play()
+      if (!play && animation.playState === 'running') animation.pause()
     }
 
-    const render = ({ progress }: ScrollTrigger) => {
-      track.style.setProperty('--marquee-x', `${-repetitionWidth * progress}px`)
+    context.add(() => () => {
+      animation.cancel()
+      intersection?.disconnect()
+      resize?.disconnect()
+      listeners.abort()
+      copies.forEach((copy) => copy.remove())
+      delete root.dataset.kinetic
+      syncPlayback.current = null
+    })
+
+    root.dataset.kinetic = 'true'
+    const measure = () => {
+      const nextHeader = headerRef.current?.offsetHeight ?? 0
+      if (nextHeader !== headerHeight) {
+        headerHeight = nextHeader
+        visible = false
+        intersection?.disconnect()
+        intersection = new IntersectionObserver(([entry], observer) => {
+          if (!entry || observer !== intersection) return
+          visible = entry.isIntersecting
+          update()
+        }, { rootMargin: '-' + headerHeight + 'px 0px 0px' })
+        intersection.observe(root)
+      }
+
+      const width = group.getBoundingClientRect().width
+      if (!width || !animation.effect) return
+
+      const required = Math.ceil(viewport.clientWidth / width)
+      while (copies.length < required) {
+        const copy = group.cloneNode(true) as Element
+        copies.push(copy)
+        track.append(copy)
+      }
+      while (copies.length > required) copies.pop()?.remove()
+
+      const nextDuration = 1000 * width / PIXELS_PER_SECOND
+      if (duration !== nextDuration) {
+        const offset = duration ? Number(animation.currentTime ?? 0) % duration : 0
+        duration = nextDuration
+        const effect = animation.effect as KeyframeEffect
+        effect.setKeyframes([{ transform: 'translateX(0px)' }, { transform: 'translateX(-' + width + 'px)' }])
+        effect.updateTiming({ duration, iterations: Infinity, easing: 'linear' })
+        animation.currentTime = offset % duration
+      }
+      update()
+    }
+
+    syncPlayback.current = update
+    document.addEventListener('visibilitychange', update, { signal: listeners.signal })
+    window.addEventListener('resize', measure, { signal: listeners.signal })
+    if (window.ResizeObserver) {
+      resize = new ResizeObserver(measure)
+      resize.observe(viewport)
+      resize.observe(group)
+      if (headerRef.current) resize.observe(headerRef.current)
     }
     measure()
-    const trigger = ScrollTrigger.create({
-      trigger: root,
-      start: 'top bottom',
-      end: () => `bottom ${header.getBoundingClientRect().height}px`,
-      onUpdate: render,
-      onRefresh: (self) => {
-        measure()
-        render(self)
-      },
-    })
-    render(trigger)
-
-    if (typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(() => trigger.refresh())
-      observer.observe(root)
-      observer.observe(group)
-      observer.observe(header)
-    }
   }, [headerRef])
 
   useMotionContext(rootRef, setup)
 
+  const togglePlayback = () => {
+    userPaused.current = !userPaused.current
+    setPaused(userPaused.current)
+    syncPlayback.current?.()
+  }
+
   return (
     <section className="marquee u-surface--orange" aria-label="Studio statement" ref={rootRef}>
-      <div className="marquee__viewport">
-        <div className="marquee__track" ref={trackRef}>
-          {Array.from({ length: GROUP_COUNT }, (_, index) => (
-            <MarqueeGroup key={index} decorative={index > 0} />
-          ))}
-        </div>
-      </div>
+      <p className="u-sr-only" id={statementId}>{PHRASES.join('. ')}.</p>
+      <p className="marquee__static" aria-hidden="true"><MarqueeGroup /></p>
+      <button
+        className="marquee__button"
+        type="button"
+        aria-label="Pause marquee"
+        aria-describedby={statementId}
+        aria-pressed={paused}
+        onClick={togglePlayback}
+      >
+        <span className="marquee__viewport">
+          <span className="marquee__track"><MarqueeGroup /></span>
+        </span>
+        <span className="marquee__transport u-micro" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false">
+            <path d={paused ? 'M5 2.5 13 8l-8 5.5z' : 'M5 3v10m6-10v10'} />
+          </svg>
+          <span>{paused ? 'RESUME' : 'PAUSE'}</span>
+        </span>
+      </button>
     </section>
   )
 }

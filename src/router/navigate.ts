@@ -28,6 +28,7 @@ export type RouteTransition = {
   readonly id: number
   readonly scroll: number
   readonly focus: boolean
+  readonly restoring: boolean
 }
 
 type ScrollState = { readonly unfScrollY?: unknown }
@@ -83,7 +84,7 @@ function handlePopState(event: PopStateEvent): void {
   const samePath = pathname === lastPathname
   lastPathname = pathname
 
-  latestTransition = { id: ++transitionId, scroll, focus: true }
+  latestTransition = { id: ++transitionId, scroll, focus: true, restoring: true }
   notify()
 
   /*
@@ -184,7 +185,7 @@ export function navigate(href: string, options: { readonly replace?: boolean } =
   }
 
   lastPathname = url.pathname
-  latestTransition = { id: ++transitionId, scroll: 0, focus: true }
+  latestTransition = { id: ++transitionId, scroll: 0, focus: true, restoring: false }
   notify()
 }
 

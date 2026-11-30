@@ -41,9 +41,21 @@
 }
 
 .project-page__back:hover,
-.project-page__return:hover {
+.project-page__return:hover,
+.project-page__back:focus-visible,
+.project-page__return:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.project-page__back, .project-page__return) svg {
+    transition: transform var(--motion-decorative) var(--ease-decorative);
+  }
+
+  :is(.project-page__back, .project-page__return):is(:hover, :focus-visible) svg {
+    transform: translateX(-4px);
+  }
 }
 
 .project-page__art {

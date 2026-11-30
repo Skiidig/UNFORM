@@ -346,7 +346,7 @@ The artwork, opening, scroll transformation, reduced-motion composition, and acc
 - Copy: **NOTHING STANDS STILL ✳ BEYOND CONVENTION**, repeated for a seamless loop.
 - Text must be Royal Blue. Whiteout on orange fails contrast.
 - The prototype uses a `26px`, weight 1000 line at `-0.04em` tracking, animated over 18 seconds with a linear `translateX(-50%)` loop.
-- The approved R2 treatment moves with natural document scroll over one bounded repetition. It has no autonomous animation and no pause/play control.
+- R2 records the earlier scroll-driven treatment. UNF-008 uses a constant-speed autonomous loop, with pause and resume integrated into the strip. See [`MOTION.md`](MOTION.md).
 - Under reduced motion, present both phrases as static, readable text.
 
 ### C. Studio Manifesto
@@ -498,7 +498,7 @@ Production workflow: brief, reference review, sketch, vector or photo production
 - Mobile navigation: the approved R2 prototype provides a disclosure menu for section links. Production must preserve its destinations, expanded state, and Escape-to-close behavior.
 - Accordion: one trigger per capability, `aria-expanded`, `aria-controls`, a region labelled by the trigger. Enter and Space toggle. Arrow keys are optional; if implemented, follow the disclosure pattern.
 - Gallery: native horizontal scrolling with visible previous and next buttons, keyboard arrow support, and a progress indicator. Dragging is optional and never the only method. Provide a vertical fallback under reduced motion or narrow viewports.
-- Marquee: bounded document-scroll movement. No autonomous playback or pause/play control.
+- Marquee: one constant-speed loop over the measured repeat, with the whole strip as a keyboard-operable pause/resume toggle. It suspends while offscreen or hidden. Reduced motion shows static readable text.
 - Project details: name each dialog from its heading, move focus in on open, close on Escape, and restore focus. Preserve their independent accessibility behavior.
 - IN MOTION: continuous homepage canvas with static reduced-motion equivalent. No Focus Mode or playback controls.
 - Contact: no form, inquiry modal, submission, or data collection. The closing CTA is the contact surface; the address remains unconfirmed.
@@ -535,7 +535,7 @@ Target **WCAG 2.2 AA** where applicable.
 
 - `prefers-reduced-motion: reduce` removes non-essential motion and provides static equivalents.
 - No content or functionality depends on animation completing.
-- No autonomous long-running motion. Scroll-linked movement follows natural document scroll.
+- No autonomous long-running motion beyond the pausable marquee loop, which suspends itself offscreen and when the document is hidden.
 - No content flashes more than three times per second (2.3.1).
 - IN MOTION stays on the homepage and has a static reduced-motion presentation.
 
@@ -596,7 +596,7 @@ Target **WCAG 2.2 AA** where applicable.
 | Grid columns, gutters, margins | Gutter and section container implemented; column counts still proposal | Layout comparison when the first sections ship |
 | Navigation labels and order | Recorded from V1.1+ | Implemented: WORK is the `/work` route, STUDIO, IN MOTION, and the closing contact section are section anchors |
 | Production mobile navigation integration | Implemented in UNF-007B | MENU disclosure below 700px with `aria-expanded`/`aria-controls`, Escape close, focus return, and close-on-activate; browser-verified in UNF-007V |
-| Marquee interaction | Approved and implemented | Bounded document-scroll translation |
+| Marquee interaction | Owner-approved in UNF-008/008R | 50 px/s seamless loop with an integrated keyboard pause/resume toggle |
 | Gallery interaction model | Implemented in UNF-007A | Native snap with prev/next, live index, Arrow/Home/End keys while the track is focused, and a vertical fallback that disables snap; browser-verified in UNF-007V |
 | Motion durations and easings | Partially extracted | Hero opening and scroll are specified; other sequences await UNF-003 |
 | Hero pinning | Not approved | Current direction is unpinned |

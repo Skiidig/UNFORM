@@ -295,8 +295,7 @@
  * Circular campaign action — reference `.arrow`. The only rounded element in
  * the system; it is a control, not a decorative card. The glyph is an inline
  * SVG (deterministic geometry, no platform arrow-fallback roulette) sized to
- * the reference glyph scale. Hover is the approved rotate-and-grow over
- * 250ms and is an enhancement: the button is fully usable without hover.
+ * the reference glyph scale. The arrow moves inside a fixed target.
  */
 .u-cta-circle {
   width: clamp(65px, 7.5cqw, 96px);
@@ -309,21 +308,33 @@
   background-color: var(--color-accent);
   color: var(--unf-royal-blue);
   cursor: pointer;
-  transition: transform var(--motion-base) ease;
-}
-
-.u-cta-circle:hover {
-  transform: rotate(35deg) scale(1.08);
-}
-
-.u-cta-circle:active {
-  transform: rotate(35deg) scale(1.02);
 }
 
 .u-cta-circle svg {
   width: clamp(38px, 4.4cqw, 57px);
   height: auto;
   display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u-cta-circle svg {
+    transition: transform var(--motion-decorative) var(--ease-decorative);
+  }
+
+  .u-cta-circle:focus-visible svg {
+    transform: translate(8%, 8%) scale(1.1);
+  }
+
+  .u-cta-circle:active svg {
+    transition-duration: var(--motion-fast);
+    transform: translate(13%, 13%) scale(0.91);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .u-cta-circle:hover:not(:active) svg {
+    transform: translate(8%, 8%) scale(1.1);
+  }
 }
 
 /* ------------------------------------------------------------------ rules */

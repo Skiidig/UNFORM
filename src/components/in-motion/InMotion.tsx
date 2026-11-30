@@ -11,14 +11,14 @@ function Artwork({ progress = 0 }: { readonly progress?: number }) {
   return (
     <svg className="motion__art" viewBox={`0 0 ${ART_WIDTH} ${FALLBACK_ART_HEIGHT}`} focusable="false">
       <g className="motion__pointer">
-        {frames.map(({ w, h, transform }, index) => (
+        {frames.map((transform, index) => (
           <rect
             key={index}
             className={index % 6 === 0 ? 'motion__geo motion__geo--accent' : 'motion__geo'}
-            x={-w / 2}
-            y={-h / 2}
-            width={w}
-            height={h}
+            x={-0.5}
+            y={-0.5}
+            width={1}
+            height={1}
             transform={transform}
           />
         ))}
@@ -55,7 +55,7 @@ export function InMotion({ headerRef }: {
 
         <div className="motion__sticky" aria-hidden="true">
           <div className="motion__stage">
-            {MOTION_CHAPTERS.map(({ kind, label }) => (
+            {MOTION_CHAPTERS.map(({ kind }) => (
               <div className={`motion__plate motion__plate--${kind}`} key={kind}>
                 <Artwork />
                 <div className="motion__type">
@@ -72,16 +72,18 @@ export function InMotion({ headerRef }: {
                     </span>
                   </div>
                 </div>
-                <span className="motion__label u-micro">THE ANATOMY OF CHANGE</span>
-                <div className="motion__chapter u-micro">
-                  <span>02 / IN MOTION</span>
-                  <span className="motion__chapter-name">{label}</span>
-                </div>
               </div>
             ))}
           </div>
 
           <div className="motion__hud">
+            <span className="motion__label u-micro">THE ANATOMY OF CHANGE</span>
+            <div className="motion__chapter u-micro">
+              <span>02 / IN MOTION</span>
+              {MOTION_CHAPTERS.map(({ kind, label }) => (
+                <span className="motion__chapter-name" data-chapter={kind} key={kind}>{label}</span>
+              ))}
+            </div>
             <div className="motion__progress"><span /></div>
           </div>
         </div>
