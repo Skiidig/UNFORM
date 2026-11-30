@@ -135,6 +135,7 @@ UNFORM/
     MOTION.md
     MOTION-VERIFICATION.md
     IN-MOTION-VERIFICATION.md
+    FUNCTIONAL-VERIFICATION.md
     ARCHITECTURE.md
     PROTOTYPE-REFERENCE.md
     HERO-SPEC.md
@@ -195,7 +196,7 @@ A component earns a shared location after its second real use. Do not build a pr
 
 ## 6. Route Architecture
 
-**Proposal.** No routing dependency is installed, and no production routes are implemented. The approved prototype is a single-page document. Project details will have direct routes; IN MOTION remains a continuous homepage canvas.
+**Implemented in UNF-007A.** No routing dependency is installed: production uses the native History API behind a small typed router in `src/router/`. No production route existed before UNF-007A; the approved R2 prototype is a single-page document whose project details opened in a dialog. Sections 6.1 through 6.6 are the contract that implementation follows; section 6.6 records where the prototype was intentionally not copied.
 
 | Route | Purpose | Rendering |
 | --- | --- | --- |
@@ -229,6 +230,8 @@ Canonical slugs:
 - Focus must be moved after the destination content exists, not before.
 - Scroll restoration is disabled at the browser level only if the manual implementation proves reliable. Do not disable it blindly.
 
+**Implemented in UNF-007A/V.** `history.scrollRestoration = 'manual'`; each entry stores `unfScrollY`. A pathname change is applied by `useRouteTransition` after the new route commits (instant offset, focus to `main`, live announcement, ScrollTrigger refresh). A same-path traversal — the homepage section entries `/#studio`, `/#in-motion`, `/#contact` — does not re-render a route, so `navigate.ts` restores it in the `popstate` handler: it cancels in-flight anchor smoothing, writes the offset, and calls the runtime's `syncOffset()` so the next gesture starts from the restored position. The UNF-007V browser record is [`FUNCTIONAL-VERIFICATION.md`](FUNCTIONAL-VERIFICATION.md).
+
 ### 6.3 Metadata
 
 - Each route sets a unique `document.title` and meta description.
@@ -251,13 +254,67 @@ Native History API with a small typed router is the default proposal because the
 The prototypes are not a route architecture:
 
 - The original V1.1 section navigation is button-driven and scrolls an internal container. R2 uses homepage anchors; neither prototype defines production route architecture.
-- Project details open in a modal. There is no `/work` or `/work/:slug`.
+- **Project details open in a modal in R2. Production deliberately does not reproduce that.** UNF-007A renders each detail as a dedicated page at `/work/:slug` on the native History API, so the URL is addressable, shareable, restorable on reload, and reachable with Back and Forward. The prototype's modal supplies the artwork, layout, content, and interaction style; `docs/ARCHITECTURE.md` §6 and the owner's UNF-007A instruction supply the routing. This is a new decision, not a reproduction of the reference.
+- There is no `/work` or `/work/:slug` in the prototype. The R2 gallery grid is reused as the `/work` index, and the modal's content model is reused as the detail page.
 - Historical prototypes represented IN MOTION as a modal sequence. Owner-approved R2 supersedes that interaction with the continuous homepage canvas.
 - The approved R2 prototype includes a mobile menu disclosure. Production must preserve its section destinations, expanded state, and Escape-to-close behavior.
-- Modal content is not addressable, shareable, or restorable on reload.
+- Modal content is not addressable, shareable, or restorable on reload. That limitation does not exist on the production routes.
 - No inquiry form or data-collection interface exists.
 
 Production preserves project routes. IN MOTION remains part of the homepage and has no standalone experience route.
+
+### 6.7 Implemented modules
+
+| Path | Responsibility |
+| --- | --- |
+| `src/router/routes.ts` | Typed route table, path matching, per-route key, title, and description |
+| `src/router/navigate.ts` | The only writer of history state: push/replace, `popstate`, per-entry scroll offsets, pending transition, route subscription |
+| `src/router/useRoute.ts` | `useSyncExternalStore` binding to the route store and the current `Route` |
+| `src/router/useRouteTransition.ts` | Post-commit effects: scroll offset, focus to `main`, live-region announcement, title and meta description, ScrollTrigger refresh |
+| `src/router/Link.tsx` | Real anchor that intercepts only unmodified left clicks on same-origin URLs |
+| `src/pages/` | `HomePage`, `WorkIndexPage`, `ProjectPage`, `NotFoundPage` |
+| `src/content/projects.ts` | The single typed project record shared by gallery, index, and detail |
+| `src/components/work/` | `SelectedWork` gallery and the declarative `ProjectArtwork` covers |
+| `src/router/anchor.ts` | The single queued section-anchor request: request, cancel, consume by id, subscribe |
+| `src/router/useAnchorScroll.ts` | Homepage resolver: applies at most one request after fonts and a ScrollTrigger refresh have settled |
+| `src/components/navigation/headerOffset.ts` | Measured sticky-header height, published as `--header-offset` |
+| `src/components/capabilities/` | The THINK. / MAKE. MOVE. accordion and its CSS |
+| `src/components/closing/` | The closing contact stage, non-interactive placeholder and footer |
+
+Route changes never mount a second motion runtime: component contexts are torn down by their own unmount cleanup, and `useRouteTransition` only re-measures ScrollTrigger for the new document height.
+
+### 6.8 Section anchors across routes (UNF-007B)
+
+Header destinations other than WORK are homepage sections: `/#studio`, `/#in-motion`, and `/#contact`. From `/work` or `/work/:slug` the target does not exist at click time, so the destination cannot be measured when the link is clicked.
+
+The hand-off is three modules and no new dependency:
+
+1. `navigate()` calls `requestAnchor(hash, pathname)` before it pushes or replaces the entry. The request carries an increasing id and the path it belongs to, and only one is ever queued, so a newer navigation structurally supersedes an older one.
+2. `HomePage` mounts `useAnchorScroll`. It resolves a request only when the request's path is the current pathname, `document.fonts.ready` has settled (webfonts change section heights), and `runtime.settle()` has run a `ScrollTrigger.refresh()` (the sections' scroll ranges change the document height). The offset is `target.top + scrollY - getHeaderHeight()`, applied through the scroll runtime with an immediate native path under reduced motion.
+3. `consumeAnchorRequest(id)` retires exactly that id, so a late resolver cannot retire a newer request. Focus moves to the section heading with `preventScroll`, which announces the destination and continues the Tab order from there.
+
+Cancellation rules: Back and Forward call `clearAnchorRequest()` in the `popstate` handler before the route store notifies, so a recorded offset is never overridden by a stale hash; subscribers are notified on every change so an in-flight job is dropped before a replacement starts; and a cold load of `/#studio` queues its anchor once from the first route subscription.
+
+A same-URL navigation (already on `/#contact`, clicking LET'S TALK) queues a new request rather than pushing an entry, so the reader is re-scrolled to the section.
+
+**Measured header height.** `SiteHeader` owns one `ResizeObserver` on its own element and writes the rounded height to `setHeaderHeight()`, which sets `--header-offset` on the document element. Both `scroll-padding-top` and the anchor resolver read that one number. `--nav-height` (58px) remains the approved hero and closing baseline and is never overwritten, and the header consumes neither variable, so the measurement cannot feed back into itself. `resetHeaderHeight()` removes the override on unmount, including the StrictMode test unmount, and the token fallback applies again.
+
+**Same-path restoration.** A homepage section entry keeps the pathname `/`, so a Back or Forward
+between `/#studio` and `/#contact` does not change the rendered route and the transition hook never
+runs. The `popstate` handler therefore compares the incoming pathname with the last one the app
+handled. When it is unchanged, it cancels any in-flight anchor smoothing (`scrollTo(0, immediate,
+force)`), writes the entry's recorded offset, and calls `syncOffset()` — the same contract the
+cross-route transition uses. Without this a Back left the reader at the section they had just left,
+and a smooth anchor animation still in flight could travel past the restored position. Verified in
+UNF-007V: Back from `/#studio` returns to offset 0, Forward returns to the section at the measured
+header height, and an immediate Back after a queued far anchor settles on the previous entry.
+
+**Selected Work end state.** Each card is 75% wide, so the final card's align-start position lies
+beyond the track's maximum offset. With mandatory snapping, Chrome discards a control-driven smooth
+scroll to that end and returns to the previous card. The last card therefore uses
+`scroll-snap-align: end`, which makes the track's real maximum a reachable snap position while
+preserving the R2 end state (card 3 flush to the trailing edge). The active index is still measured
+from the card nearest the track's leading edge.
 
 ---
 

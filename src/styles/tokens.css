@@ -115,7 +115,25 @@
   --gutter: 5%;
   --section-pad-block: 36px; /* .paper / .closing reference */
   --section-pad-block-tight: 35px; /* .work / .services reference */
-  --nav-height: 58px; /* sticky-header offset strategy, see global.css */
+  --nav-height: 58px; /* approved hero/closing baseline, see global.css */
+  /* Live sticky-header height, written by SiteHeader's ResizeObserver
+   * (UNF-007B). Falls back to the approved baseline before first measure and
+   * when JavaScript is unavailable. */
+  --header-offset: var(--nav-height);
+
+  /* UNF-007B — approved R2 composition for the capabilities and closing
+   * sections. Kept separate from the V1.1 display tokens so existing sections
+   * keep their approved baselines. */
+  --type-capabilities-size: clamp(50px, 12cqw, 240px);
+  --type-capabilities-tracking: -0.08em;
+  --type-capabilities-leading: 0.81;
+  --type-capability-trigger-size: clamp(26px, 5.6cqw, 100px);
+  --type-capability-trigger-tracking: -0.045em;
+  --type-closing-size: clamp(64px, 17cqw, 300px);
+  --type-closing-tracking: -0.09em;
+  --type-closing-leading: 0.78;
+  --type-footer-wordmark-size: clamp(28px, 3.2cqw, 44px);
+
   --motion-fast: 150ms;
   --motion-base: 250ms;
   --motion-slow: 300ms;

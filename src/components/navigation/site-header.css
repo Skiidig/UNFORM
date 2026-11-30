@@ -1,14 +1,16 @@
 /*
- * UNF-005A navigation shell.
+ * UNF-005A navigation shell, extended by UNF-007B.
  *
  * Reference values from the approved V1.1+ source: sticky Royal Blue bar,
  * 15px / 5% padding, 1px Whiteout rule at the reference 0x55 alpha, 22px
  * wordmark lockup, 13px label gap, and a filled Nitro Orange action. The
  * surface and its text/focus tokens come from .u-surface--blue.
  *
- * Pending destinations are inert placeholders (see SiteHeader.tsx). They keep
- * the approved appearance but never present a pointer affordance or a hover
- * state, because there is nothing to activate yet.
+ * UNF-007B makes every destination real and adds the approved R2 disclosure
+ * menu below 700px: the section labels collapse into a MENU control and the
+ * panel repeats every destination with its index. The panel is inert markup
+ * below the breakpoint only through the `hidden` attribute, never through
+ * visibility alone, so it stays out of the accessibility tree while closed.
  */
 
 .site-header {
@@ -42,7 +44,6 @@
   text-decoration: none;
 }
 
-/* .u-btn sets a pointer cursor for real controls; a pending action must not. */
 .site-header__contact {
   /*
    * The action is an anchor, so it needs an inline-block box for its 10px
@@ -50,37 +51,97 @@
    * does.
    */
   display: inline-block;
-  cursor: default;
-  /*
-   * The tethered .u-btn disabled state dims to 40%. This placeholder is not a
-   * disabled product control: it is the approved header action whose
-   * destination does not exist yet, so it keeps the reference fill and only
-   * withholds the interaction affordances.
-   */
-  opacity: 1;
 }
 
-.site-header__contact[aria-disabled='true'] {
-  opacity: 1;
-}
+/* --------------------------------------------------- R2 mobile disclosure */
 
-.site-header__contact[aria-disabled='true']:hover,
-.site-header__contact[aria-disabled='true']:active {
-  opacity: 1;
-  transform: none;
+.site-header__menu-toggle {
+  display: none;
+  position: relative;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
 
 /*
- * Reference behavior at 420px: the section labels are hidden and only the
- * action remains. The approved reference has no replacement menu, so this is a
- * documented gap that UNF-007 must close with an accessible mobile control.
+ * The reference control is 32px tall. The touch target is the 44px box the
+ * pseudo-element adds around it, so the approved header height does not grow.
  */
-@container (max-width: 420px) {
-  .site-header__links {
-    gap: 4px;
+.site-header__menu-toggle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.site-header__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  padding: 8px var(--gutter) 22px;
+  border-bottom: 1px solid var(--color-border-inverse);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.site-header__menu[hidden] {
+  display: none;
+}
+
+.site-header__menu ul {
+  border-top: 1px solid var(--color-border-inverse);
+}
+
+.site-header__menu a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border-inverse);
+  color: inherit;
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(24px, 7cqw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.site-header__menu a span {
+  width: 28px;
+  flex: 0 0 28px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--type-micro-size);
+  letter-spacing: var(--type-micro-tracking);
+  color: var(--color-accent);
+}
+
+/*
+ * Reference behavior at 700px: the section labels collapse and MENU takes
+ * their place. The panel refuses to render above the breakpoint as well, so a
+ * resize can never leave an open panel behind; SiteHeader also closes the
+ * disclosure on the same media query.
+ */
+@container (max-width: 700px) {
+  .site-header__nav {
+    display: none;
   }
 
-  .site-header__item--pending {
+  .site-header__menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@container (min-width: 701px) {
+  .site-header__menu {
     display: none;
   }
 }

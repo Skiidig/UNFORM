@@ -13,6 +13,19 @@ export type ScrollRuntime = {
     options?: ScrollToOptions,
   ) => void
   readonly refresh: () => void
+  /**
+   * Runs `after` once ScrollTrigger has re-measured the current document. Use
+   * for anchor scrolling, which must not measure a layout ScrollTrigger is
+   * about to refresh. If a refresh is already queued the callback joins it,
+   * so several callers share one measurement.
+   */
+  readonly settle: (after: () => void) => void
+  /**
+   * Adopts the wrapper's current native offset as the runtime's own, and
+   * re-measures the scroll limit. Use after writing `window.scrollY` directly
+   * (route transitions), so the next gesture does not start from a stale base.
+   */
+  readonly syncOffset: () => void
 }
 
 type ActiveRuntime = {
@@ -54,7 +67,20 @@ export function startScrollRuntime(): () => void {
   let lenis: Lenis | null = null
   let tickerCallback: ((time: number) => void) | null = null
   let refreshFrame = 0
+  let settleWaiters: Array<() => void> = []
   let disposed = false
+
+  const flushSettleWaiters = () => {
+    if (settleWaiters.length === 0) {
+      return
+    }
+
+    const waiters = settleWaiters
+    settleWaiters = []
+    for (const waiter of waiters) {
+      waiter()
+    }
+  }
 
   const onLenisScroll = () => {
     ScrollTrigger.update()
@@ -71,6 +97,9 @@ export function startScrollRuntime(): () => void {
       cancelAnimationFrame(refreshFrame)
       refreshFrame = 0
     }
+
+    // The document is going away; a queued anchor callback must not run.
+    settleWaiters = []
 
     if (tickerCallback) {
       gsap.ticker.remove(tickerCallback)
@@ -105,6 +134,7 @@ export function startScrollRuntime(): () => void {
 
       if (!disposed) {
         ScrollTrigger.refresh()
+        flushSettleWaiters()
       }
     })
   }
@@ -143,6 +173,23 @@ export function startScrollRuntime(): () => void {
           instance.scrollTo(target, options)
         },
         refresh: scheduleRefresh,
+        settle: (after) => {
+          if (disposed) {
+            after()
+
+            return
+          }
+
+          settleWaiters.push(after)
+          scheduleRefresh()
+        },
+        syncOffset: () => {
+          if (disposed) {
+            return
+          }
+
+          instance.resize()
+        },
       },
       dispose,
     }

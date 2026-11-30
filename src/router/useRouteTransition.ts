@@ -1,0 +1,105 @@
+import { useLayoutEffect, useRef, type RefObject } from 'react'
+import { getScrollRuntime } from '../motion/scrollRuntime'
+import {
+  getEntryScroll,
+  getPendingRouteTransition,
+  markRouteTransitionApplied,
+} from './navigate'
+import { routeDescription, routeKey, routeTitle, type Route } from './routes'
+
+/**
+ * Route-scoped transitions — UNF-007A.
+ *
+ * Runs once the incoming route has committed, which is the only point where the
+ * document has its final height. Four things happen here and nowhere else, and
+ * every one of them writes to an external system rather than to React state:
+ *
+ *   - The scroll offset for this history entry is applied instantly. A fresh
+ *     navigation lands at the top; Back and Forward restore the offset the
+ *     reader left. `behavior: 'instant'` is deliberate: route changes must not
+ *     animate a long scroll, and Lenis picks the native offset up through its
+ *     own scroll listener instead of being handed a stale scroll limit.
+ *   - Focus moves to the main landmark so keyboard and screen-reader users
+ *     continue from the new page instead of a stale tab position. Focus is
+ *     prevented from scrolling, so it cannot fight the offset above.
+ *   - The new page title is written to the polite live region, so an in-page
+ *     navigation is announced. The region is a bare node owned by the shell;
+ *     writing text into it is a DOM update, not a render.
+ *   - ScrollTrigger is refreshed for the new document height. Section contexts
+ *     are already torn down by their own unmount cleanup; this only re-measures.
+ *
+ * The applying effect is idempotent through the transition id, so StrictMode's
+ * double invocation cannot scroll twice or steal focus a second time.
+ */
+export function useRouteTransition(
+  route: Route,
+  mainRef: RefObject<HTMLElement | null>,
+  liveRef: RefObject<HTMLElement | null>,
+): void {
+  const title = routeTitle(route)
+  const description = routeDescription(route)
+  const key = routeKey(route)
+  const initial = useRef(true)
+
+  useLayoutEffect(() => {
+    document.title = title
+
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.name = 'description'
+      document.head.append(meta)
+    }
+
+    meta.content = description
+  }, [description, title])
+
+  useLayoutEffect(() => {
+    const transition = getPendingRouteTransition()
+
+    if (transition) {
+      markRouteTransitionApplied(transition.id)
+
+      /*
+       * Park the runtime at the top first. This cancels any in-flight smoothing
+       * so it cannot drag the new page back to the old offset. The landing
+       * offset is then written natively, because only the browser knows the new
+       * document's real scroll range, and the runtime is told to adopt it: the
+       * park suppresses the resulting native scroll event, so without that sync
+       * the next gesture would start from offset 0.
+       */
+      const runtime = getScrollRuntime()
+
+      runtime?.scrollTo(0, { immediate: true, force: true })
+      window.scrollTo({ top: transition.scroll, left: 0, behavior: 'instant' })
+      runtime?.syncOffset()
+
+      if (transition.focus) {
+        mainRef.current?.focus({ preventScroll: true })
+      }
+
+      if (liveRef.current) {
+        liveRef.current.textContent = title
+      }
+    } else if (initial.current) {
+      // A reload keeps the history entry, so honour any offset it recorded.
+      const saved = getEntryScroll()
+
+      if (saved !== null && saved > 0) {
+        window.scrollTo({ top: saved, left: 0, behavior: 'instant' })
+        getScrollRuntime()?.syncOffset()
+      }
+    }
+
+    initial.current = false
+
+    const frame = requestAnimationFrame(() => {
+      getScrollRuntime()?.refresh()
+    })
+
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [key, title, mainRef, liveRef])
+}

@@ -29,7 +29,10 @@ The production homepage contains the signature hero and navigation shell, kineti
 - Approved: UNF-006P, homepage prototype; UNF-006P-R1; UNF-006P-R2. Reference lock and verification are recorded in `docs/PROTOTYPE-V41-VERIFICATION.md`.
 - Completed: UNF-006A production composition and UNF-006B kinetic choreography.
 - Completed: UNF-006V independent static verification and UNF-006V-R1 targeted browser smoke test. See [the IN MOTION verification record](docs/IN-MOTION-VERIFICATION.md).
-- Next: UNF-007 remaining functional experience, pending explicit owner approval.
+- Implemented: UNF-007A, Selected Work section and `/work` + `/work/:slug` routes on the native History API. See `docs/ARCHITECTURE.md` §6.
+- Implemented: UNF-007B, capability accordion, closing contact stage and footer, production MENU disclosure, cross-route section anchors, and the measured sticky-header offset. See `docs/ARCHITECTURE.md` §6.8.
+- Completed: UNF-007V, browser-capable integration verification and local closure. Six defects (Selected Work controls and end snap, same-path history restoration, header arrow, project artwork width, mobile title break, `/work` heading order) were fixed and re-verified. See [the functional verification record](docs/FUNCTIONAL-VERIFICATION.md).
+- Next: UNF-008, Art Direction Polish, pending explicit owner approval.
 
 Checkpoint sequence:
 
@@ -43,9 +46,10 @@ Checkpoint sequence:
 8. UNF-006A, production composition.
 9. UNF-006B, kinetic choreography.
 10. UNF-006V, independent verification, with UNF-006V-R1 browser follow-up.
-11. UNF-007, remaining functional experience.
-12. UNF-008, Art Direction Polish.
-13. UNF-009, QA & Release.
+11. UNF-007, remaining functional experience (UNF-007A, UNF-007B).
+12. UNF-007V, functional verification and local closure.
+13. UNF-008, Art Direction Polish.
+14. UNF-009, QA & Release.
 
 ## 3. Authority and Precedence
 
@@ -304,7 +308,8 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - IN MOTION is one continuous full-bleed homepage canvas. No Focus Mode, playback surface, or mandatory entry exists.
 - IN MOTION uses 24 persistent rectangles: nested formation, expansion, fragmentation, and a responsive 6×4 reconstruction. All palette plates share geometry. Preserve sharp diagonal color wipes, monumental kinetic typography, desktop cropping with responsive protection, reversible scroll motion, and subtle pointer interaction.
 - IN MOTION scroll travel is 225svh desktop, 200svh at widths up to 700px, and 180svh at widths up to 480px, subject to production usability verification. Motion preference changes require live switching regression coverage.
-- No inquiry form, submission, validation, collection, or simulated success state may be introduced. Use a minimal closing contact CTA. Header LET'S TALK navigates to the closing section. Contact address remains unconfirmed.
+- No inquiry form, submission, validation, collection, or simulated success state may be introduced. The closing contact block is a non-interactive placeholder (`role="note"`, GET IN TOUCH over CONTACT ADDRESS TO BE CONFIRMED), not a link, button, or handler. Header LET'S TALK navigates to the closing section. Contact address remains unconfirmed; never invent one.
+- The sticky-header offset is measured from the header element and published as `--header-offset`. The header must not consume that variable, and `--nav-height` (58px) stays the approved hero and closing baseline. Section anchors subtract the measured height and resolve only after fonts and one ScrollTrigger refresh have settled.
 - The hero field is 19 sharp-corner rectangles with four Nitro Orange accents. Keep the geometry from `docs/HERO-SPEC.md`; do not round the corners or add idle rotation.
 - The hero scroll transformation is reversible and unpinned. Do not add a mid-hero horizontal mask, bounce, elastic easing, particles, or 3D effects.
 - The hero entrance start is guarded. A failure after the font wait restores the static composition, clears direct styles, and releases the paused timeline; do not remove that recovery path.
@@ -323,6 +328,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `docs/HERO-VERIFICATION.md`: UNF-005V verification record for the signature hero: source-review findings, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, remaining limitations.
 - `docs/PROTOTYPE-V41-VERIFICATION.md` records the approved V4.1-R2 prototype lock and verification.
 - `docs/IN-MOTION-VERIFICATION.md` records the UNF-006V static checks, UNF-006V-R1 browser smoke test, and remaining QA gaps.
+- `docs/FUNCTIONAL-VERIFICATION.md` records the UNF-007V browser verification: viewports, functional integration results, confirmed defects and fixes, static validation, and remaining release-level QA limitations.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
 - `src/motion/gsap.ts`: the only GSAP plugin registration point.
 - `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.
@@ -340,7 +346,11 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/styles/global.css`: reset, base typography, focus, selection, sticky-header offset, reduced-motion reset.
 - `src/styles/layout.css`: page container, section container, surface contexts, clipping boundary.
 - `src/styles/primitives.css`: micro label, wordmark, editorial display roles, body copy, links, buttons, CTA circle, rules, accent underline.
-- `src/components/navigation/SiteHeader.tsx`, `site-header.css`: the UNF-005A navigation shell. Pending destinations are inert placeholders (no href, no handler) until UNF-007.
+- `src/components/navigation/SiteHeader.tsx`, `site-header.css`: the navigation shell. WORK and the wordmark are route links (UNF-007A). STUDIO, IN MOTION, and LET'S TALK are section anchors resolved through the router from any route (UNF-007B). Below 700px a MENU disclosure exposes the same destinations with `aria-expanded`/`aria-controls`, Escape close, focus return, and close-on-activate.
+- `src/components/navigation/headerOffset.ts`: the measured sticky-header height, published as `--header-offset` for both `scroll-padding-top` and anchor offsets. `--nav-height` remains the approved baseline and is never overwritten.
+- `src/router/anchor.ts`, `src/router/useAnchorScroll.ts`: the queued cross-route section-anchor request and its homepage resolver. One request at a time; Back, Forward, and newer navigation cancel it.
+- `src/components/capabilities/`: the THINK. / MAKE. MOVE. accordion (one panel at a time, item 01 open, R2 wording and copy).
+- `src/components/closing/`: the closing contact stage, the non-interactive contact placeholder, and the footer with BACK TO TOP.
 - `src/components/hero/Hero.tsx`, `hero.css`: the hero composition, the owner-approved wordmark clearance, and the container-query breakpoints.
 - `src/components/hero/OpticalField.tsx`: the 19-frame rectilinear optical field as declarative SVG, with the scroll and opening transform groups.
 - `src/components/hero/heroMotion.ts`: approved timing constants and the pure transform/easing math shared by the opening and the scroll mapping.

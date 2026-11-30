@@ -324,11 +324,13 @@ Composition rules unchanged: full-bleed color fields with an inner grid, no cent
 - Scroll invitation and lower editorial divider: **SCROLL TO EXPERIENCE** and **01 / ∞.**
 - Solid Royal Blue navigation with the reference labels **WORK**, **STUDIO**, **IN MOTION**, and **LET'S TALK ↗**.
 
-Header section links are pending integration. LET'S TALK will navigate to the closing section. Project detail destinations remain part of UNF-007.
+Header destinations are implemented. WORK opens the `/work` route; STUDIO, IN MOTION, and LET'S TALK resolve to `#studio`, `#in-motion`, and `#contact` through the router, from any route. Project detail destinations are `/work/:slug` pages.
 
 **Wordmark mask correction (UNF-005A).** The reference wraps the wordmark in `.wordmask` with `overflow: hidden` for the opening reveal, and sizes that block to the h1 box (about 91.8% of the page) while the glyph run measures about 95.68%. The consequence in the reference source is that the trailing Nitro Orange period is clipped: at 1440 the period span occupies 1364.4–1436.4 and the mask ends at 1371.4, so roughly 7 px of a 72 px advance is painted. Production sizes the mask to the lockup (`width: max-content`), which keeps the vertical clip boundary that UNF-005B needs, restores the approved 95.68% run, and makes the period visible at every tested width — the property UNF-004V verified and HERO-SPEC acceptance criterion 1 requires. The run still ends inside the page edge (3.1 px at 1440, 0.6 px at 320), so the composition is otherwise unchanged.
 
-The approved R2 prototype includes a mobile navigation disclosure with section links, an expanded state, and Escape-to-close behavior. Production integration is pending; preserve the approved navigation and test its keyboard behavior.
+The approved R2 prototype includes a mobile navigation disclosure with section links, an expanded state, and Escape-to-close behavior. UNF-007B integrates it: below 700px the section labels collapse into a MENU control whose `aria-expanded`/`aria-controls` describe the panel, Escape closes it and returns focus to the toggle, activating a destination closes it, and crossing back above the breakpoint closes it. The panel repeats the same four destinations with their index. All four header destinations are live: WORK is the `/work` route link; STUDIO, IN MOTION and LET'S TALK are `/#section` links resolved by the router (see `ARCHITECTURE.md` §6.8).
+
+The header height is measured, not assumed. A ResizeObserver on the header writes the rendered height to `--header-offset`, which drives `scroll-padding-top` and every anchor offset; `--nav-height` (58px) stays the approved hero/closing baseline and is not overwritten.
 
 **Wordmark clearance refinement (owner-approved, UNF-005B).** The lockup now renders at `clamp(50px, 20.6cqw, 440px)` in the hero — a 1.9% reduction from the reference's 21cqw that moves the Nitro Orange period from about 0.2% to about 2% clearance at the right edge. Measured: 38.9px at 1920, 29.1px at 1440, 20.6px at 1024, 15.4px at 768, 7.6px at 390, 6.2px at 320. The glyph run holds 93.86% of the page at every width, the mask still clips nothing horizontally, and no width produces document overflow. Family, weight, tracking, leading, left alignment, and the −1% inline bleed are unchanged, as are the artwork geometry, navigation, and supporting layout. The `--type-wordmark-size` token keeps the 21cqw reference baseline so the foundation specimens continue to document the measured reference.
 
@@ -382,27 +384,29 @@ The artwork, opening, scroll transformation, reduced-motion composition, and acc
 ### F. Capabilities
 
 - Royal Blue background.
-- Heading: **THINK. / MAKE. MOVE.**
-- Items: **Visual identity**, **Digital experiences**, **Motion direction.**
-- Accessible interactive accordion with `aria-expanded`, `aria-controls`, a labelled region, and full keyboard support.
-- Whiteout text. Orange may mark the active item but cannot be the only state signal.
-- The prototype toggles the detail panel instantly and swaps `+` for `−`. Production may tween the measured height, but the semantics and the instant reduced-motion path are required.
+- Heading: **THINK. / MAKE. MOVE.** with the third line in Nitro Orange.
+- Items (R2): **Creative Direction**, **Digital Experiences**, **Visual Identity**, **Motion & Interaction**.
+- Item 01 is open on load; opening another closes it, and clicking the open item closes every panel (R2 behavior).
+- Accessible interactive accordion with `aria-expanded`, `aria-controls`, a labelled region, and native button activation.
+- Whiteout text. Orange marks the active affordance (name on hover, trigger sign, discipline list) but is never the only state signal: `aria-expanded`, the panel's visibility and the sign's rotation all carry the state.
+- The production panel uses the R2 `grid-template-rows: 0fr → 1fr` transition (320ms); the global reduced-motion reset makes it an instant state change. Panel content is real text in the DOM at all times.
 
 ### G. Contact and Closing
 
 - Nitro Orange background.
 - Royal Blue typography.
-- Copy: **LET'S UNFORM IT.**
-- Minimal closing contact CTA; no form or data collection interface. Header LET'S TALK navigates here. The contact address is unconfirmed.
-- Footer: **UNFORM. / INDEPENDENT CREATIVE CONCEPT.** and **BACK TO TOP ↑.**
-- No form, submission, validation, data collection, or simulated success state exists anywhere on the site.
-- Whiteout text on orange is prohibited. Focus rings on the orange field must use Royal Blue; the prototype's `currentColor` Whiteout ring can fall to 2.75:1.
+- Copy: **LET'S UNFORM IT.** with R2 line breaks; supporting copy **Have something in mind? Let's give it a different form.**
+- The section is a full-viewport stage under the sticky header (`calc(100svh - var(--nav-height))`) with the title centered in the stage.
+- The contact block is the approved non-interactive placeholder, reproduced exactly: `role="note"`, **GET IN TOUCH ↗** over **CONTACT ADDRESS TO BE CONFIRMED**. It is not a link, has no handler, and is not a button. No email address is invented; no form, submission, validation, collection, or simulated success state may be added.
+- Header LET'S TALK navigates to this section from any route.
+- Footer: **UNFORM.** wordmark, **INDEPENDENT CREATIVE CONCEPT.**, and a **BACK TO TOP** action that uses the shared scroll runtime with a native fallback and jumps instantly under reduced motion.
+- Whiteout text on orange is prohibited. The orange surface remaps text and borders to Royal Blue, so focus rings and the placeholder border stay at 4.55:1.
 
 ---
 
 ## 10. Project Art Direction
 
-**Owner-approved direction. Specific artwork is not yet produced.**
+**Owner-approved direction. Covers are implemented as declarative SVG in UNF-007A (`src/components/work/ProjectArtwork.tsx`); photography and motion assets are not produced.**
 
 Each project needs a distinct visual identity inside the UNFORM system. Do not reuse the same procedural geometry across sections.
 
@@ -585,21 +589,21 @@ Target **WCAG 2.2 AA** where applicable.
 | --- | --- | --- |
 | V1.1 and V1.1+ reference files | Resolved | Present in `references/`; checksums in `PROTOTYPE-REFERENCE.md` |
 | Revised hero composition | Approved and implemented | Existing production hero and V1.1+; unchanged by UNF-006P |
-| Non-hero composition, geometry, choreography, and interactions | Owner-approved prototype reference | Implemented through IN MOTION. Later sections await UNF-007 |
+| Non-hero composition, geometry, choreography, and interactions | Owner-approved prototype reference | Implemented through the closing section (UNF-006B, UNF-007A, UNF-007B) and browser-verified in UNF-007V (`FUNCTIONAL-VERIFICATION.md`) |
 | Final font families and weights | **Resolved in UNF-004A/004B** | Owner-approved specimen; implemented in `fonts.css` |
 | Display sizes, tracking, line heights | **Resolved in UNF-004B** | Approved baselines implemented as tokens in `tokens.css` |
 | Word-spacing correction on display roles | Implemented, owner review available | 0.1em; compensates Archivo's narrower space glyph against the reference rendering |
 | Grid columns, gutters, margins | Gutter and section container implemented; column counts still proposal | Layout comparison when the first sections ship |
-| Navigation labels and order | Recorded from V1.1+ | Route and section mapping pending |
-| Production mobile navigation integration | Pending | Preserve the owner-approved R2 disclosure menu and keyboard behavior |
+| Navigation labels and order | Recorded from V1.1+ | Implemented: WORK is the `/work` route, STUDIO, IN MOTION, and the closing contact section are section anchors |
+| Production mobile navigation integration | Implemented in UNF-007B | MENU disclosure below 700px with `aria-expanded`/`aria-controls`, Escape close, focus return, and close-on-activate; browser-verified in UNF-007V |
 | Marquee interaction | Approved and implemented | Bounded document-scroll translation |
-| Gallery interaction model | Proposal | Native snap is the reference; keyboard and fallback pending |
+| Gallery interaction model | Implemented in UNF-007A | Native snap with prev/next, live index, Arrow/Home/End keys while the track is focused, and a vertical fallback that disables snap; browser-verified in UNF-007V |
 | Motion durations and easings | Partially extracted | Hero opening and scroll are specified; other sequences await UNF-003 |
 | Hero pinning | Not approved | Current direction is unpinned |
 | IN MOTION homepage geometry and choreography | Approved reference implemented in UNF-006B | Independent verification in UNF-006V |
 | Photography sourcing and licensing | Pending | Budget, releases, usage rights |
 | Contact surface | Owner-approved | No form or data collection; minimal closing CTA; address remains unconfirmed |
-| Router dependency | Proposal | Justification in UNF-004 |
+| Router dependency | Resolved: none added | Native History API router in `src/router/` per `ARCHITECTURE.md` §6 |
 | Deployment target and URL | Pending | Owner decision |
 
 No pending item may be presented as resolved in a later checkpoint without evidence.

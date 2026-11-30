@@ -94,6 +94,7 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 | M-08 | Capability accordion | User action | Height and opacity tween | Feedback |
 | M-09 | Closing sequence | Scroll into view | Masked type reveal | Editorial |
 | M-10 | Route transitions | Navigation | Overlay or Flip | Orientation |
+| M-11 | Section anchors | Navigation to a section | Queued request, direct write | Orientation |
 
 ### 5.1 Reference coverage
 
@@ -259,6 +260,8 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 - **Performance risks:** Animating `height: auto`, measuring during scroll, and leaving fixed heights that clip content at 200% zoom.
 - **Fallback:** Native disclosure with instant state change.
 
+**Implemented (UNF-007B).** `src/components/capabilities/Capabilities.tsx` uses the R2 interaction exactly: one panel at a time, item 01 open on load, and clicking the open item closes every panel. The panel is a CSS `grid-template-rows: 0fr → 1fr` transition at 320ms, so no timeline, no measurement and no cleanup exists to leak; the global reduced-motion reset turns it into an instant state change. State is carried by `aria-expanded`, the rendered panel, and the trigger sign's rotation, not by colour alone. Native button activation means Enter and Space need no handler.
+
 ### M-09 Closing Sequence
 
 - **Narrative purpose:** End on the studio's invitation. The typography settles rather than performs.
@@ -277,6 +280,8 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 - **Performance risks:** Full-width rule scaling can repaint; use a transform on a pseudo-element.
 - **Fallback:** Static closing statement.
 
+**Implemented (UNF-007B).** `src/components/closing/Closing.tsx` reveals the title once — 24px rise plus opacity, 650ms, `power3.out` — matching the reference, where the closing title is the only `.reveal` element in the section. The tween is paused at construction and played by a scoped, once-only ScrollTrigger inside the section's own `useMotionContext`, so it is reverted on unmount and is not built at all under reduced motion. Nothing loops, nothing is timed, and the contact placeholder and footer are static HTML whose hit areas never move. `BACK TO TOP` scrolls through the runtime, which degrades to a native jump under reduced motion.
+
 ### M-10 Route Transitions
 
 - **Narrative purpose:** Maintain spatial continuity between the studio site, the work index, and a case study.
@@ -294,6 +299,19 @@ The marquee moves only with document scroll; no autonomous ambient loop is appro
 - **Lifecycle:** Cancel any running transition before starting another. Kill ScrollTriggers from the outgoing route. Refresh the incoming route after layout. Clear timers and listeners.
 - **Performance risks:** Double-rendering routes, leaked triggers, and focus landing before the destination exists.
 - **Fallback:** Normal browser navigation with full page load.
+
+**Implemented (UNF-007A, extended in UNF-007B).** Route transitions ship without an overlay or Flip: the approved direction favours immediacy, so the entry commits, focus moves to `main`, the live region announces the route, the recorded offset is written once, and only then is the incoming document refreshed. Anchor navigation follows the same ownership rule: `useAnchorScroll` on the homepage waits for `document.fonts.ready` and one `runtime.settle()` refresh, then scrolls through `scrollTo` with the measured header height subtracted. The offset is a single programmatic write, not a scroll animation, and reduced motion takes the native path. Any Back, Forward, or newer navigation cancels the pending request, so restoration never competes with an anchor.
+
+### M-11 Section Anchors
+
+- **Narrative purpose:** Move the reader to the section the header promised, without a full page load and without landing under the sticky bar.
+- **Trigger:** A header or in-page link to `#studio`, `#in-motion`, or `#contact`, from the homepage or from `/work` and `/work/:slug`.
+- **Mechanism:** A queued anchor request in `src/router/anchor.ts`, resolved on the homepage only after fonts and a ScrollTrigger refresh have settled; position is `target.top + scrollY - getHeaderHeight()`.
+- **Animated properties:** None. The position is written directly through the scroll runtime.
+- **Duration:** None. Reduced motion is identical because there is no animation to remove.
+- **Keyboard and focus:** Focus moves to the section heading with `preventScroll` so the announcement and the Tab order follow the scroll.
+- **Lifecycle:** One request at a time; consuming is id-based so a late resolver cannot retire a newer request; `popstate` clears pending requests before the store notifies.
+- **Failure mode:** If fonts never resolve or the runtime is disposed, the callback still runs, and a browser-native hash jump remains the fallback.
 
 ---
 
@@ -327,7 +345,9 @@ Registration is centralized and idempotent. `gsap.registerPlugin(ScrollTrigger)`
 - Initialization is transactional. If Lenis construction or ticker registration throws, every resource created so far is removed, GSAP lag smoothing is restored, the error is logged, native scrolling continues, and the shell stays mounted.
 - The runtime exists only under full motion. A preference change to reduced motion disposes it; changing back creates exactly one new instance without moving the document.
 - A second `startScrollRuntime()` call logs a duplicate-start error and returns a no-op teardown; it never steals or kills the active runtime.
-- A disposed API is inert: `scrollTo` returns early and `refresh` does nothing.
+- A disposed API is inert: `scrollTo` returns early, `refresh` and `syncOffset` do nothing.
+- `settle(after)` runs one callback after the next coalesced `ScrollTrigger.refresh()`, inside the same animation frame, so a measured position reflects the refreshed trigger ranges rather than the pre-refresh ones. Waiters are queued, not ordered, and are flushed once. If the runtime is disposed, the callback runs immediately instead of being dropped. Calling `settle` while a refresh is already scheduled does not schedule a second frame: the waiter joins the pending flush.
+- `syncOffset()` adopts the wrapper's current native offset as the runtime's own and re-measures the limit. Route transitions write the landing offset with `window.scrollTo` because only the browser knows the incoming document's real range; the immediate park that cancels in-flight smoothing suppresses the resulting native scroll event, so the runtime must be told to re-read the offset. Without it the next gesture would start from offset `0`.
 
 Reduced motion uses native document scrolling with no application-owned Lenis instance. If the Lenis module fails to load or is disabled, the page must scroll natively with no missing content.
 

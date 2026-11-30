@@ -12,7 +12,7 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
-**Checkpoint UNF-006V, independent verification and local closure (PARTIAL).** Production includes the signature hero, kinetic marquee, studio manifesto, and IN MOTION. Static validation passes and no defect was confirmed by review, but the targeted browser verification could not run in this environment; see [`docs/IN-MOTION-VERIFICATION.md`](docs/IN-MOTION-VERIFICATION.md) for the executed checks and the open rendering checks. The owner-approved R2 reference remains development-only. See [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md) for the reference lock and prototype verification.
+**Checkpoint UNF-007V, functional verification and local closure (PASS).** UNF-007A and UNF-007B are complete: Selected Work with the `/work` and `/work/:slug` routes on the native History API, the THINK. / MAKE. MOVE. capability accordion, the closing contact stage, the production MENU disclosure below 700px, cross-route section anchors, and the measured sticky-header offset. UNF-007V verified the whole experience in Chromium at 1440×900, 1280×800, 390×844, and 320×640, and fixed six confirmed defects (Selected Work controls and end snap, same-path history restoration, the header arrow, project artwork width, the mobile project title break, and the `/work` heading order). Static validation passes. Evidence and remaining QA limitations are in [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md). The owner-approved R2 reference remains development-only; see [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md) for the reference lock.
 
 Earlier checkpoints are complete: UNF-004A (typography direction, owner-approved), UNF-004B (production visual foundation), UNF-004V (final visual foundation verification, evidence in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md)), and UNF-005A/005B (static hero composition and choreography).
 
@@ -22,6 +22,9 @@ The repository currently contains:
 - The production visual foundation: approved `@font-face` declarations, design tokens, layout primitives, and interaction primitives.
 - The UNF-005 hero: `src/components/hero/` (composition, optical field, choreography, timing math) and `src/components/navigation/` (navigation shell).
 - Homepage choreography in `src/components/marquee/`, `src/components/manifesto/`, and `src/components/in-motion/`.
+- The UNF-007A Selected Work section (`src/components/work/`) with declarative SVG covers, plus the typed project model in `src/content/projects.ts`.
+- The UNF-007B capability accordion (`src/components/capabilities/`) and the closing contact stage and footer (`src/components/closing/`).
+- The native-History router (`src/router/`) and the page components in `src/pages/` for `/`, `/work`, `/work/:slug`, and the not-found route, including the queued cross-route anchor hand-off (`src/router/anchor.ts`, `useAnchorScroll.ts`) and the measured header offset (`src/components/navigation/headerOffset.ts`).
 - Nine self-hosted WOFF2 files with SIL OFL 1.1 license texts in `public/fonts/`.
 - The three-color token foundation.
 - The design, motion, and architecture specifications.
@@ -29,7 +32,7 @@ The repository currently contains:
 - Seven production motion modules under `src/motion/` (GSAP registration, scroll runtime, motion preferences, scroll abstraction, and two lifecycle hooks).
 - Development-only diagnostics: the motion harness at `/motion-dev.html`, the UNF-004A typography specimen at `/typography-dev.html`, and the UNF-004B visual foundation specimen at `/foundation-dev.html`.
 
-The approved homepage reference is available at `/unform-v4.1-dev.html` on the Vite dev server. UNF-006V closed the local code and documentation work but left the browser measurements open; UNF-007 Selected Work, capabilities, and closing contact still await owner approval. The contact address remains unconfirmed.
+The approved homepage reference is available at `/unform-v4.1-dev.html` on the Vite dev server. UNF-007A, UNF-007B, and UNF-007V complete and verify the remaining functional experience: Selected Work, project detail routes, the capability accordion, the mobile menu, the closing contact section, cross-route anchors, and scroll restoration are implemented and browser-tested. The contact address remains unconfirmed, and the closing contact block stays a non-interactive placeholder until it is supplied.
 
 The production hero and V1.1+ govern the hero. The V4 HTML governs exact IN MOTION geometry. The approved V4.1-R2 prototype governs the rest of the final homepage treatment; V1.1 supplies content not superseded by later decisions. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) and [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md).
 
@@ -123,6 +126,7 @@ The current production screen is the hero checkpoint. The approved V4.1-R2 devel
 | [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md) | UNF-005V verification record: source review, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, limitations |
 | [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md) | UNF-003V verification record: scenarios, resource counts, defects, production isolation, bundle sizes, NOT RUN checks |
 | [`docs/IN-MOTION-VERIFICATION.md`](docs/IN-MOTION-VERIFICATION.md) | UNF-006V verification record: source review, executed geometry invariants, static validation results, NOT RUN browser checks, carried-forward QA gaps |
+| [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md) | UNF-007V verification record: browser viewports, functional integration results, confirmed defects and fixes, validation, remaining release-level QA limitations |
 
 Read `AGENTS.md` before making changes.
 
@@ -154,8 +158,10 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | UNF-006P | Homepage prototype, including R1 and R2 | Approved |
 | UNF-006A | Production Composition | Implemented |
 | UNF-006B | Kinetic Choreography | Implemented |
-| UNF-006V | Independent Verification | Local verification PARTIAL: static validation passed, browser checks not run |
-| UNF-007 | Remaining Functional Experience | Awaiting approval; not started |
+| UNF-006V | Independent Verification | PASS: static validation and the UNF-006V-R1 browser smoke test recorded in `docs/IN-MOTION-VERIFICATION.md` |
+| UNF-007A | Selected Work & Project Details | Implemented and browser-verified in UNF-007V |
+| UNF-007B | Remaining Functional Experience | Implemented and browser-verified in UNF-007V |
+| UNF-007V | Functional Experience Verification | PASS: browser checks, defect fixes, and static validation recorded in `docs/FUNCTIONAL-VERIFICATION.md` |
 | UNF-008 | Art Direction Polish | Awaiting approval; not started |
 | UNF-009 | QA & Release | Awaiting approval; not started |
 

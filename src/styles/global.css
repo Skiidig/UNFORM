@@ -10,12 +10,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /*
-   * Sticky-header offset strategy. A future sticky navigation sets
-   * --nav-height (58px, the reference-derived header height) and every
-   * anchor or programmatic scroll that uses native hash navigation stops
-   * under the header instead of beneath it.
+   * Sticky-header offset strategy. --header-offset is written by the header's
+   * own ResizeObserver (UNF-007B) and falls back to the reference-derived
+   * --nav-height (58px) before the first measurement. Native fragment jumps,
+   * focus scrolling and programmatic anchor scrolls all stop under the real
+   * bar instead of beneath it.
    */
-  scroll-padding-top: var(--nav-height);
+  scroll-padding-top: var(--header-offset);
 }
 
 body {

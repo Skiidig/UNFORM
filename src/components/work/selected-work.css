@@ -1,0 +1,275 @@
+/*
+ * Selected Work — UNF-007A.
+ *
+ * Composition, spacing, type sizes, and the 4/3 cover all come from the
+ * approved V4.1-R2 reference (`.work`). Three production changes:
+ *
+ *   1. Cards are route links, not dialog triggers. The cover and the row are
+ *      one anchor, so the whole card is a single, large target with one name.
+ *   2. Contrast and surfaces use the semantic tokens, not raw hex. The section
+ *      is a Whiteout surface, so text, rules and focus resolve to Royal Blue.
+ *   3. Below 560px the track stops being horizontal. The reference scrolls a
+ *      87%-wide track on phones; DESIGN.md §E requires a non-horizontal
+ *      fallback, so narrow layouts stack the three projects as a vertical list
+ *      with every row visible and the scrub controls removed.
+ */
+
+.work {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: clamp(35px, 4cqw, 60px) var(--gutter) clamp(48px, 6cqw, 80px);
+  /* The sectiontop rule is currentColor; the section surface is Whiteout. */
+  --surface-bg: var(--color-bg);
+}
+
+.work__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 26%);
+  align-items: end;
+  gap: clamp(28px, 5cqw, 80px);
+  padding: clamp(32px, 5cqw, 70px) 0 clamp(32px, 4cqw, 54px);
+}
+
+.work__title {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(50px, 12cqw, 240px);
+  line-height: 0.81;
+  letter-spacing: -0.08em;
+  word-spacing: 0.1em;
+}
+
+.work__intro {
+  display: grid;
+  gap: 26px;
+  padding-bottom: 0.7em;
+}
+
+.work__intro p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 34ch;
+}
+
+.work__gallery {
+  position: relative;
+}
+
+.work__track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text) var(--color-bg);
+  padding-bottom: 12px;
+  overscroll-behavior-x: contain;
+}
+
+.work__track:focus-visible {
+  outline-offset: 6px;
+}
+
+/*
+ * The final card aligns to the end of the snapport. Without this, its
+ * align-start position would sit beyond the maximum offset (a 75%-wide card
+ * cannot be left-aligned at the end), so a control-driven smooth scroll to the
+ * end would be discarded and snap back to the previous card. Aligning the last
+ * card to the end makes the track's real maximum a reachable snap position.
+ */
+.project:last-child {
+  scroll-snap-align: end;
+}
+
+.project {
+  flex: 0 0 75%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.project__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project__cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: var(--unf-royal-blue);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.project__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.project__link:hover .project__art {
+  transform: scale(1.045);
+}
+
+.project__index {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 5px 7px;
+  background-color: var(--unf-nitro-orange);
+  color: var(--unf-royal-blue);
+  line-height: 1;
+}
+
+.project__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/*
+ * Only the active card's row is shown, as in the reference. The card link keeps
+ * its own accessible name, so the hidden row never leaves an unnamed link.
+ */
+.project:not([data-active='true']) .project__row {
+  visibility: hidden;
+}
+
+.project__title {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(24px, 2.7cqw, 38px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  word-spacing: 0.1em;
+}
+
+.project__meta {
+  display: block;
+  margin-top: 7px;
+}
+
+.project__open {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  background-color: var(--unf-royal-blue);
+  color: var(--unf-whiteout);
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.project__open svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.project__link:hover .project__open {
+  background-color: var(--unf-nitro-orange);
+  color: var(--unf-royal-blue);
+}
+
+.work__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.work__status {
+  font-size: 11px;
+}
+
+.work__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.work__arrow {
+  width: 46px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.work__arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.work__arrow:hover:not(:disabled) {
+  background-color: var(--unf-royal-blue);
+  color: var(--unf-whiteout);
+}
+
+.work__arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* Non-horizontal fallback: one column, every row visible, no scrub controls. */
+
+@container (max-width: 560px) {
+  .work__track {
+    display: grid;
+    gap: 28px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  .project {
+    flex: none;
+    scroll-snap-align: none;
+  }
+
+  .project:not([data-active='true']) .project__row {
+    visibility: visible;
+  }
+
+  .work__controls {
+    display: none;
+  }
+}
+
+@container (max-width: 760px) {
+  .work__head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .work__intro {
+    padding-bottom: 0;
+  }
+}

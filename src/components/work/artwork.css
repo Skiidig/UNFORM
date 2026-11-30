@@ -1,0 +1,72 @@
+/*
+ * Project artwork — UNF-007A.
+ *
+ * The three covers are declarative SVG. Every colour and type decision comes
+ * from the approved tokens, so the artwork cannot acquire a fourth palette
+ * value or an unapproved face: the reference's inline hex and font attributes
+ * are replaced by these classes.
+ *
+ * `font-size` and `letter-spacing` intentionally remain geometry attributes on
+ * the <text> nodes. They describe the artwork's internal 800x600 scale, not a
+ * running type role, and changing them would change the composition.
+ */
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Palette — the only three approved base colours. */
+
+.art__fill-ink {
+  fill: var(--unf-royal-blue);
+}
+
+.art__fill-paper {
+  fill: var(--unf-whiteout);
+}
+
+.art__fill-accent {
+  fill: var(--unf-nitro-orange);
+}
+
+.art__stroke-ink {
+  stroke: var(--unf-royal-blue);
+}
+
+.art__stroke-paper {
+  stroke: var(--unf-whiteout);
+}
+
+.art__stroke-accent {
+  stroke: var(--unf-nitro-orange);
+}
+
+/* Type — approved families, no synthetic weights. */
+
+.art__type {
+  font-family: var(--font-body);
+  font-weight: 900;
+}
+
+.art__type--display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.art__type--editorial {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+}
+
+.art__type--italic {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-style: italic;
+}
+
+.art__type--mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}

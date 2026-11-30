@@ -1,0 +1,208 @@
+/*
+ * Route page styles — UNF-007A.
+ *
+ * Only the two new page-level screens live here: the project detail route and
+ * the not-found route. The `/work` index reuses the Selected Work section, so it
+ * needs no extra rules.
+ *
+ * Surfaces, type families, tracking and spacing come from the approved tokens.
+ * Both screens sit on Whiteout, so all text resolves to Royal Blue; orange is
+ * used only as a rule or block behind Royal Blue, never as text.
+ */
+
+/* ------------------------------------------------------- Project detail */
+
+.project-page {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--section-pad-block-tight) var(--gutter) clamp(40px, 5cqw, 72px);
+}
+
+.project-page__back,
+.project-page__return {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  /* 44px minimum target without inflating the micro type. */
+  min-height: 44px;
+  padding: 0 2px;
+}
+
+.project-page__back svg,
+.project-page__return svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  flex: 0 0 14px;
+}
+
+.project-page__back:hover,
+.project-page__return:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-page__art {
+  margin: clamp(20px, 3cqw, 40px) 0 0;
+  background-color: var(--unf-royal-blue);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.project-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.95fr);
+  gap: clamp(28px, 5cqw, 88px);
+  align-items: start;
+  padding-top: clamp(26px, 3.5cqw, 48px);
+}
+
+.project-page__lede {
+  display: grid;
+  gap: 18px;
+}
+
+.project-page__title {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(44px, 8.4cqw, 148px);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  word-spacing: 0.1em;
+  overflow-wrap: anywhere;
+}
+
+.project-page__detail {
+  display: grid;
+  gap: clamp(22px, 3cqw, 34px);
+  padding-top: 8px;
+}
+
+.project-page__text {
+  display: grid;
+  gap: 14px;
+  max-width: 58ch;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.project-page__facts {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.project-page__facts > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-page__facts dt,
+.project-page__facts dd {
+  margin: 0;
+}
+
+.project-page__facts dd {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.project-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-page__tags li {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  line-height: 1;
+}
+
+.project-page__foot {
+  margin-top: clamp(32px, 4cqw, 56px);
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+/* ------------------------------------------------------------- Not found */
+
+.not-found {
+  display: grid;
+  gap: clamp(18px, 3cqw, 30px);
+  min-block-size: 62svh;
+  padding: clamp(40px, 7cqw, 96px) var(--gutter) clamp(48px, 7cqw, 96px);
+  align-content: center;
+}
+
+.not-found__title {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: clamp(64px, 15cqw, 240px);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  word-spacing: 0.1em;
+}
+
+.not-found__copy {
+  max-width: 42ch;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 8px;
+}
+
+.not-found__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-inverse);
+}
+
+.not-found__link:hover {
+  border-bottom-color: currentColor;
+}
+
+@container (max-width: 760px) {
+  .project-page__body {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page__facts > div {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+
+/*
+ * R2's own narrow-screen title baseline. The project titles are single long
+ * words ("COUNTERFORM.", "IN MOTION."), so the desktop clamp would otherwise
+ * force an arbitrary mid-word break below 420px.
+ */
+@container (max-width: 420px) {
+  .project-page__title {
+    font-size: clamp(32px, 9.5vw, 44px);
+  }
+}
