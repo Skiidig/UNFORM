@@ -120,3 +120,20 @@ Recommended next steps, in order:
 
 1. Run the section 5 checks in an environment with browser automation and append the measured results to this record.
 2. Only then treat UNF-006 as closed, and only then start UNF-007.
+
+## 8. UNF-006V-R1 browser follow-up
+
+**PASS.** The 2026-11-30 smoke test closes the browser gap recorded above. Tested commit `084a691` on `main` using the existing Vite server at `http://localhost:5173/`. The Codex in-app browser ran at 1280 × 720 and 390 × 844. Comet DevTools ran the live motion preference switches at 1920 × 1080.
+
+| Check | Observed result |
+| --- | --- |
+| Hero and CTA | The wordmark rendered at full opacity. **Explore campaign** landed at `#in-motion`, with the section top at 65.6 px and the header bottom at 66 px. |
+| Marquee reversal | Scroll Y moved 611 → 813 → 611 px. The track translated −664.81 → −813.56 → −664.81 px. |
+| Manifesto reveal | The heading spans started at opacity 0 and reached opacity 1 on passage through the section. They stayed revealed when scrolling back. |
+| IN MOTION at 0%, 50%, and 100% | At scroll Y 1601, 2411, and 3221 px, the stage showed the nested FORM pose, scattered SHIFT pose, and reconstructed UNFORM pose. The sampled plate held 24 rectangles throughout. At midpoint, the `IN` lettering translated about 35 px right and 15 px up. At the end, the frames occupied six columns on Whiteout. |
+| Diagonal wipes | At about 37%, the orange boundary ran from 47.61% at the top to 29.61% at the bottom. At about 70%, the white boundary ran from 60.77% at the top to 44.77% at the bottom. |
+| Live reduced-motion switching | Switching to `reduce` during SHIFT exposed the static reading view at the transition into **Break the Frame**. Returning to the default preference restored the same kinetic chapter and visible wipe without a reload. |
+| Mobile layout and overflow | At 390 × 844, the hero CTA reached the stage below the fixed header and the opening pose used tall artwork. Small-screen manifesto text was visible. At desktop and mobile sizes, document and body scroll widths matched the document client width (1265 and 375 px). |
+| Browser console | The in-app browser captured zero errors or warnings during the desktop and mobile run. |
+
+All six locked reference hashes matched. The previous source audit, 185-check suite, typecheck, lint, and build were outside this follow-up. Cross-browser, assistive-technology, physical-device, and performance checks remain open.

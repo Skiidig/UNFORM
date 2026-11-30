@@ -12,7 +12,7 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site contains the UNF-003 motion foundation, the UNF-004B production visual foundation, and the UNF-005 signature hero with its navigation shell. It has no other production sections or routes. The owner-approved UNF-006P-R2 homepage prototype is a frozen development-only visual and behavioral reference.
+The production homepage contains the signature hero and navigation shell, kinetic marquee, studio manifesto, and full-bleed IN MOTION. It uses the UNF-003 motion foundation and UNF-004B visual foundation. The owner-approved UNF-006P-R2 homepage prototype is a frozen development-only visual and behavioral reference.
 
 ## 2. Current Checkpoint
 
@@ -27,7 +27,9 @@ The production site contains the UNF-003 motion foundation, the UNF-004B product
 - Completed: UNF-005B, Signature Hero Choreography & Final Wordmark Refinement.
 - Completed: UNF-005V, Final Signature Hero Integration & Visual Verification (evidence in `docs/HERO-VERIFICATION.md`).
 - Approved: UNF-006P, homepage prototype; UNF-006P-R1; UNF-006P-R2. Reference lock and verification are recorded in `docs/PROTOTYPE-V41-VERIFICATION.md`.
-- Next: UNF-006A production composition, UNF-006B kinetic choreography, and UNF-006V independent verification, each requiring explicit owner approval before implementation.
+- Completed: UNF-006A production composition and UNF-006B kinetic choreography.
+- Completed: UNF-006V independent static verification and UNF-006V-R1 targeted browser smoke test. See [the IN MOTION verification record](docs/IN-MOTION-VERIFICATION.md).
+- Next: UNF-007 remaining functional experience, pending explicit owner approval.
 
 Checkpoint sequence:
 
@@ -40,7 +42,7 @@ Checkpoint sequence:
 7. UNF-006P, approved homepage prototype checkpoints.
 8. UNF-006A, production composition.
 9. UNF-006B, kinetic choreography.
-10. UNF-006V, independent verification.
+10. UNF-006V, independent verification, with UNF-006V-R1 browser follow-up.
 11. UNF-007, remaining functional experience.
 12. UNF-008, Art Direction Polish.
 13. UNF-009, QA & Release.
@@ -319,6 +321,8 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `docs/MOTION-VERIFICATION.md`: UNF-003V verification record, measured resource counts, production isolation evidence, bundle sizes, NOT RUN checks.
 - `docs/VISUAL-VERIFICATION.md`: UNF-004V verification record for the production visual foundation: font declarations and network payload, word-spacing and lockup measurements, responsive and accessibility results, production isolation, remaining limitations.
 - `docs/HERO-VERIFICATION.md`: UNF-005V verification record for the signature hero: source-review findings, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, remaining limitations.
+- `docs/PROTOTYPE-V41-VERIFICATION.md` records the approved V4.1-R2 prototype lock and verification.
+- `docs/IN-MOTION-VERIFICATION.md` records the UNF-006V static checks, UNF-006V-R1 browser smoke test, and remaining QA gaps.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
 - `src/motion/gsap.ts`: the only GSAP plugin registration point.
 - `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.
@@ -341,6 +345,9 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `src/components/hero/OpticalField.tsx`: the 19-frame rectilinear optical field as declarative SVG, with the scroll and opening transform groups.
 - `src/components/hero/heroMotion.ts`: approved timing constants and the pure transform/easing math shared by the opening and the scroll mapping.
 - `src/components/hero/useHeroMotion.ts`: the hero's scoped choreography (opening timeline, ScrollTrigger, replay policy, reduced-motion and teardown handling).
-- `src/App.tsx`: application shell (skip link, header, single main, checkpoint strip), not the full homepage.
+- `src/components/marquee/` contains the scroll-driven statement marquee and its static fallback.
+- `src/components/manifesto/` contains the studio statement and its one-time reveal.
+- `src/components/in-motion/` contains the full-bleed kinetic stage, static chapters, frame geometry, and reduced-motion switching.
+- `src/App.tsx` owns the skip link, header, single scroll runtime, and homepage section order.
 
 If a future change conflicts with this file, stop and ask the owner.
