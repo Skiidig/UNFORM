@@ -12,21 +12,22 @@ UNFORM is a fictional independent digital and creative studio.
 - Primary objective: a premium, immersive, motion-first studio website with meaningful functionality.
 - All portfolio projects are self-initiated concept works. Never fabricate clients, awards, testimonials, business statistics, or commercial achievements.
 
-The production site is not implemented beyond its first section. The current repository is a minimal scaffold plus the UNF-003 motion foundation, the UNF-004B production visual foundation, the UNF-005A static hero (navigation shell and signature hero), the specification documents, and the two approved prototype references. No other production section, route, or experience exists.
+The production site contains the UNF-003 motion foundation, the UNF-004B production visual foundation, and the UNF-005 signature hero with its navigation shell. It has no other production sections or routes. The owner-approved UNF-006P-R2 homepage prototype is a frozen development-only visual and behavioral reference.
 
 ## 2. Current Checkpoint
 
 - Completed: UNF-001, Creative Direction (conceptual).
 - Completed: UNF-002, Project Initialization & Design Specification.
-- Completed pending owner approval: UNF-002R, Approved Prototype Reconciliation & Hero Specification.
-- Completed pending owner approval: UNF-003, Motion Foundation (sub-checkpoints UNF-003A through UNF-003E, integration gate UNF-003V).
+- Completed: UNF-002R, Approved Prototype Reconciliation & Hero Specification.
+- Completed: UNF-003, Motion Foundation (sub-checkpoints UNF-003A through UNF-003E, integration gate UNF-003V).
 - Completed: UNF-004A, Typography Direction and Specimen Validation (owner approved the recommended typography direction).
-- Completed pending owner approval: UNF-004B, Production Visual Foundation & Design System.
-- Completed pending owner approval: UNF-004V, Final Visual Foundation Verification (evidence in `docs/VISUAL-VERIFICATION.md`).
-- Completed pending owner approval: UNF-005A, Production Signature Hero — Static Composition & Responsive Artwork.
-- Completed pending owner approval: UNF-005B, Signature Hero Choreography & Final Wordmark Refinement.
-- Completed pending owner approval: UNF-005V, Final Signature Hero Integration & Visual Verification (evidence in `docs/HERO-VERIFICATION.md`).
-- Next: owner approval of the hero verification and the UNF-005 local closure commit. Do not begin UNF-006 without explicit owner approval.
+- Completed: UNF-004B, Production Visual Foundation & Design System.
+- Completed: UNF-004V, Final Visual Foundation Verification (evidence in `docs/VISUAL-VERIFICATION.md`).
+- Completed: UNF-005A, Production Signature Hero — Static Composition & Responsive Artwork.
+- Completed: UNF-005B, Signature Hero Choreography & Final Wordmark Refinement.
+- Completed: UNF-005V, Final Signature Hero Integration & Visual Verification (evidence in `docs/HERO-VERIFICATION.md`).
+- Approved: UNF-006P, homepage prototype; UNF-006P-R1; UNF-006P-R2. Reference lock and verification are recorded in `docs/PROTOTYPE-V41-VERIFICATION.md`.
+- Next: UNF-006A production composition, UNF-006B kinetic choreography, and UNF-006V independent verification, each requiring explicit owner approval before implementation.
 
 Checkpoint sequence:
 
@@ -36,10 +37,13 @@ Checkpoint sequence:
 4. UNF-003, Motion Foundation.
 5. UNF-004, Visual Foundation (UNF-004A typography, UNF-004B production visual foundation, UNF-004V verification gate).
 6. UNF-005, Signature Hero.
-7. UNF-006, IN MOTION Experience.
-8. UNF-007, Functional Experience.
-9. UNF-008, Art Direction Polish.
-10. UNF-009, QA & Release.
+7. UNF-006P, approved homepage prototype checkpoints.
+8. UNF-006A, production composition.
+9. UNF-006B, kinetic choreography.
+10. UNF-006V, independent verification.
+11. UNF-007, remaining functional experience.
+12. UNF-008, Art Direction Polish.
+13. UNF-009, QA & Release.
 
 ## 3. Authority and Precedence
 
@@ -54,10 +58,11 @@ Project-specific owner decisions take precedence over every generic skill recomm
 Reference hierarchy for visual and interactive decisions:
 
 1. Explicit owner-approved requirements.
-2. `references/UNFORM-v1.1-plus-hero.html` for the revised hero.
-3. `references/UNFORM-prototype-v1.1.html` for every other homepage section.
-4. The production architecture in `docs/ARCHITECTURE.md`.
-5. Unapproved proposals.
+2. Existing production hero and `references/UNFORM-v1.1-plus-hero.html` govern the hero.
+3. `references/UNFORM-v4-fullbleed-reference.html` governs exact IN MOTION geometry.
+4. The approved UNF-006P-R2 prototype governs final homepage composition, typography, choreography, and interactions outside the production hero.
+5. `references/UNFORM-prototype-v1.1.html` governs remaining content and identity where later approved decisions do not supersede it.
+6. Production architecture in `docs/ARCHITECTURE.md` governs implementation boundaries, not prototype appearance or behavior.
 
 Do not use a skill to override a locked decision. Do not claim a skill was used if it is unavailable. Read a skill's instructions before applying it.
 
@@ -93,7 +98,7 @@ Avoid:
 - Condensed display typography.
 - Unapproved visual redesigns.
 
-The approved V1.1+ prototype is the authoritative hero reference. The original V1.1 remains authoritative for the marquee, manifesto, IN MOTION campaign, selected work, capabilities, and closing. Both files live in `references/` and must not be edited. Their checksums and extracted specifications are recorded in `docs/PROTOTYPE-REFERENCE.md`; the hero is specified in `docs/HERO-SPEC.md`.
+The V1.1+ prototype governs the hero, and the full-bleed reference governs IN MOTION geometry. The owner-approved V4.1-R2 prototype governs the final homepage treatment outside the hero. V1.1 supplies content and identity not superseded by later decisions. All three HTML references are locked and checksummed in `docs/PROTOTYPE-REFERENCE.md`. Prototype code is a visual and behavioral reference, not production architecture.
 
 Do not claim production visual fidelity until UNF-005 is implemented and compared against the reference. Google Stitch was rejected; do not use it.
 
@@ -272,7 +277,7 @@ Do not begin the next checkpoint in the report.
 - Fabricating clients, awards, testimonials, metrics, URLs, features, test coverage, or performance results.
 - Adding unauthorized colors, fonts, packages, analytics, or backend services.
 - Committing, pushing, merging, tagging, releasing, or deploying without approval.
-- Hiding an unresolved dependency or provisional decision, including the pending typography validation and the missing mobile navigation design.
+- Hiding an unresolved dependency or provisional decision, including production mobile-menu integration, the unconfirmed contact address, and responsive IN MOTION travel validation.
 - Presenting a proposal as an owner-approved decision.
 
 ## 14. Guidance for Future Motion Work
@@ -292,9 +297,12 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - No scroll hijacking, no artificial loading delay, no repeated entrance animations.
 - Reduced-motion users get the same content, navigation, and actions without the full animated experience.
 - The development harness (`/motion-dev.html`, `dev/motion/`) is diagnostic tooling. Do not import it from `src/` and do not turn it into a general test framework.
-- The marquee needs a pause control.
+- The homepage marquee moves only with natural document scroll, has no autonomous animation, and has no pause/play control.
 - The horizontal gallery needs keyboard controls and a vertical fallback.
-- The IN MOTION experience needs an exit, a skip, and static chapters.
+- IN MOTION is one continuous full-bleed homepage canvas. No Focus Mode, playback surface, or mandatory entry exists.
+- IN MOTION uses 24 persistent rectangles: nested formation, expansion, fragmentation, and a responsive 6×4 reconstruction. All palette plates share geometry. Preserve sharp diagonal color wipes, monumental kinetic typography, desktop cropping with responsive protection, reversible scroll motion, and subtle pointer interaction.
+- IN MOTION scroll travel is 225svh desktop, 200svh at widths up to 700px, and 180svh at widths up to 480px, subject to production usability verification. Motion preference changes require live switching regression coverage.
+- No inquiry form, submission, validation, collection, or simulated success state may be introduced. Use a minimal closing contact CTA. Header LET'S TALK navigates to the closing section. Contact address remains unconfirmed.
 - The hero field is 19 sharp-corner rectangles with four Nitro Orange accents. Keep the geometry from `docs/HERO-SPEC.md`; do not round the corners or add idle rotation.
 - The hero scroll transformation is reversible and unpinned. Do not add a mid-hero horizontal mask, bounce, elastic easing, particles, or 3D effects.
 - The hero entrance start is guarded. A failure after the font wait restores the static composition, clears direct styles, and releases the paused timeline; do not remove that recovery path.

@@ -272,7 +272,7 @@ Do not use Barlow Condensed, a narrow display face, synthetic bold, or a horizon
 - `LET'S TALK ↗` is a filled Nitro Orange control with Royal Blue text and `10px` padding.
 - The navigation is usable from the first frame of the opening. No loader blocks it.
 - The approved reference does not include adaptive section-based colors. Do not add them without approval.
-- At `max-width: 420px`, all links except `LET'S TALK ↗` are hidden. This is a reference behavior, not an approved final mobile navigation. A fullscreen mobile menu is a future proposal.
+- The V4.1-R2 homepage reference adds a mobile navigation disclosure with section links, an expanded state, and Escape-to-close behavior. Preserve this approved navigation treatment when production navigation is integrated; it does not change the hero composition or choreography.
 
 ### 7.2 CTA
 
@@ -609,4 +609,4 @@ The hero passes only when all of these hold:
 3. Does the hero opening replay after returning from `/work/:slug` or `/experience/in-motion`? The current documents say no repeated entrance animations.
 4. Should the production wordmark use explicit glyph spans or SplitText? Explicit spans preserve the approved mask and accessibility; SplitText adds wrappers and cleanup cost.
 5. ~~Which typographic candidate matches the prototype's Arial Bold cap height and stem width without synthetic bold?~~ Resolved in UNF-004A/004B: Archivo Black at the approved baseline matches the reference glyph-run proportion; the ~4.35% cap-height difference is documented and accepted.
-6. Does the mobile header need a full navigation treatment before UNF-007? The approved reference hides the section links at 420px or less.
+6. ~~Does the mobile header need a full navigation treatment before UNF-007?~~ Resolved in the approved V4.1-R2 prototype: preserve its mobile disclosure menu and keyboard behavior when production navigation is integrated.

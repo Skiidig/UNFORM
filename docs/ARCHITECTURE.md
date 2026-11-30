@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-005V, final signature hero integration and verification |
-| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation, the UNF-004B visual foundation, and the UNF-005 signature hero and navigation shell; no other production route or section |
+| Checkpoint | UNF-006P-C, final prototype reference lock |
+| Runtime state | React + Vite + TypeScript scaffold with the UNF-003 motion foundation, UNF-004B visual foundation, and UNF-005 hero; approved homepage prototype remains development-only |
 | Authority | Owner decisions override this document |
 
-This document records the verified environment, the approved technical boundary, and the architecture proposed for UNF-004V through UNF-009. UNF-003 installed GSAP 3.15.1 and Lenis 1.3.29 and added seven production motion modules under `src/motion/` plus a development-only harness. UNF-004B added the production font declarations in `src/styles/fonts.css`, the token, layout, and primitive stylesheets, self-hosted fonts in `public/fonts/`, and the development-only foundation specimen. UNF-005 added the signature hero, its scoped choreography, and the navigation shell; UNF-005V verified it and is recorded in [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md). No other production section or route exists.
+This document records the verified environment, approved technical boundary, and production architecture proposals. UNF-006P-R2 is approved as the final homepage visual and behavior reference outside the existing hero. Production implementation remains future work. The prototype is development-only and is not production architecture.
 
 ---
 
@@ -143,10 +143,12 @@ UNFORM/
   references/
     UNFORM-prototype-v1.1.html
     UNFORM-v1.1-plus-hero.html
+    UNFORM-v4-fullbleed-reference.html
+  unform-v4.1-dev.html  # approved R2 prototype; excluded from production build
   src/
     app/              # shell, router, providers, global motion setup
     routes/           # route-level components
-    sections/         # homepage and experience sections
+    sections/         # homepage sections, including IN MOTION
     components/       # shared primitives with at least two real uses
     content/          # typed static content modules
     lib/              # routing and accessibility helpers
@@ -172,7 +174,7 @@ Current production source files: `src/App.tsx`, `src/main.tsx`, `src/styles/toke
 
 The hero writes SVG transform attributes directly (`heroMotion.ts` produces the strings). That is deliberate: the resolved markup stays identical to the static hero, and the opening and the scroll own separate elements (`.hero__frame-open` versus `.hero__field-scroll`/`.hero__frame-motion`), so there is no GSAP/CSS/attribute collision on one transform. Attribute writes are not owned by `gsap.context()`, so `useHeroMotion` also restores them explicitly on every teardown path. Teardown is registered before the entrance is built; a partial setup failure restores the attributes and rethrows into the context, and a deferred start failure restores the static composition without an uncaught exception.
 
-The `references/` folder holds approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and the three `*-dev.html` entries are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only. `public/fonts/` is copied verbatim into `dist/fonts/`, which is how the build isolates the nine approved binaries and three license texts from the unselected candidates that remain in `dev/typography/fonts/`.
+The `references/` folder holds locked approved evidence only. It is not imported by the application and must not become a runtime asset directory. The `dev/` folder and development HTML entries, including `/unform-v4.1-dev.html`, are development-only and are not production build inputs; `vite.config.ts` declares no extra rollup input, so the production build consumes `index.html` only. `public/fonts/` is copied verbatim into `dist/fonts/`, which is how the build isolates approved binaries and license texts from development candidates.
 
 ### 5.1 Component responsibility boundaries
 
@@ -192,14 +194,13 @@ A component earns a shared location after its second real use. Do not build a pr
 
 ## 6. Route Architecture
 
-**Proposal.** No routing dependency is installed, and no production routes are implemented. The prototypes are single-page documents with section scrolling and modals; they do not implement the route set below.
+**Proposal.** No routing dependency is installed, and no production routes are implemented. The approved prototype is a single-page document. Project details will have direct routes; IN MOTION remains a continuous homepage canvas.
 
 | Route | Purpose | Rendering |
 | --- | --- | --- |
 | `/` | Main studio site | Homepage sections A through G |
 | `/work` | Work index | All three concept projects |
 | `/work/:slug` | Project case study | One project, 404 for unknown slugs |
-| `/experience/in-motion` | Signature immersive experience | Three chapters |
 | `*` | Not found | 404 with return navigation |
 
 Canonical slugs:
@@ -211,7 +212,7 @@ Canonical slugs:
 ### 6.1 Navigation behavior
 
 - Navigation uses real anchors with `href`. JavaScript intercepts only unmodified left clicks on same-origin links.
-- The prototype uses `<button>` elements with no URL and scrolls its internal `.site` container. Production must not copy that pattern.
+- The prototype uses `<button>` elements and document scrolling. Production navigation uses real anchors and natural document scroll.
 - Modified clicks, middle clicks, and external links use the browser default.
 - `pushState` for new entries, `popstate` for back and forward.
 - Unknown paths render the 404 route, not a silent redirect.
@@ -237,9 +238,8 @@ Canonical slugs:
 ### 6.4 Deep linking
 
 - Project URLs are shareable: `/work/counterform`.
-- Experience chapter deep links may use hash anchors such as `#break-the-frame`. Confirm the final scheme during UNF-006.
-- Direct entry to the experience starts at chapter one unless a valid chapter anchor is present.
-- Direct entry must not replay the homepage opening sequence.
+- IN MOTION is a continuous homepage canvas. There is no standalone playback route, Focus Mode, or mandatory experience entry.
+- Direct entry to the homepage does not replay the hero opening after route return.
 
 ### 6.5 Routing library decision
 
@@ -249,14 +249,14 @@ Native History API with a small typed router is the default proposal because the
 
 The prototypes are not a route architecture:
 
-- Section navigation is button-driven and scrolls an internal container. There are no URLs or history entries.
+- The original V1.1 section navigation is button-driven and scrolls an internal container. R2 uses homepage anchors; neither prototype defines production route architecture.
 - Project details open in a modal. There is no `/work` or `/work/:slug`.
-- The experience opens in a modal with a 6.5s sequence. There is no `/experience/in-motion`.
-- The mobile header hides section links at 420px or less and offers no replacement menu.
+- Historical prototypes represented IN MOTION as a modal sequence. Owner-approved R2 supersedes that interaction with the continuous homepage canvas.
+- The approved R2 prototype includes a mobile menu disclosure. Production must preserve its section destinations, expanded state, and Escape-to-close behavior.
 - Modal content is not addressable, shareable, or restorable on reload.
-- The inquiry form is local-only and has no route.
+- No inquiry form or data-collection interface exists.
 
-Production closes these gaps with the route set above. A modal may remain as a secondary presentation, but it cannot be the only way to reach a project or the experience.
+Production preserves project routes. IN MOTION remains part of the homepage and has no standalone experience route.
 
 ---
 
@@ -339,20 +339,6 @@ export interface Capability {
   readonly details: readonly string[]
 }
 
-export type ChapterId =
-  | 'nothing-stands-still'
-  | 'break-the-frame'
-  | 'beyond-form'
-
-export interface ExperienceChapter {
-  readonly id: ChapterId
-  readonly index: number
-  readonly title: string
-  readonly intent: string
-  readonly body: readonly string[]
-  readonly media: readonly MediaAsset[]
-  readonly transcript: string
-}
 ```
 
 Rules:
@@ -422,7 +408,7 @@ Rules in force:
 - Refresh after layout changes through the runtime API (`getScrollRuntime()?.refresh()`), which coalesces to one animation frame. Route transitions must kill outgoing triggers before initializing the incoming route.
 - The hero section owns its opening timeline and scroll transformation through `useHeroMotion`, which is built on `useMotionContext`. The field is 19 inline SVG rectangles with four accent frames; the open/scroll split, replay policy, and maths are documented in `MOTION.md` M-01/M-02 and `HERO-SPEC.md`.
 - Route-level components own route transitions and cleanup.
-- The IN MOTION route owns its chapter timelines and media preloading.
+- The homepage IN MOTION canvas owns its scoped scroll-linked geometry and type choreography.
 - Shared motion helpers stay in `src/motion` only after a second real use.
 - No global event bus, no animation registry singleton, no cross-section selectors.
 - No animation state in a global store.
@@ -433,12 +419,12 @@ This model keeps cleanup local and prevents one section from killing another sec
 
 ## 11. State Management Strategy
 
-- Local component state for disclosure, form input, and transient UI.
-- URL state for route, project slug, and experience chapter.
+- Local component state for disclosure and transient UI.
+- URL state for route and project slug.
 - Static imports for content.
 - No Redux, Zustand, Jotai, MobX, or Context-based global store unless a real cross-route requirement appears.
 - No persistence. No cookies, `localStorage`, or `sessionStorage` for personal data.
-- The conceptual inquiry flow keeps values in memory only and discards them on reset or unmount.
+- No form input, submission, validation, or data collection is part of the product.
 - No analytics or tracking of any kind.
 
 ---
@@ -448,20 +434,20 @@ This model keeps cleanup local and prevents one section from killing another sec
 - Landmarks: header, nav, main, footer, with labels where repeated.
 - Skip link as the first focusable element.
 - One `h1` per route. Heading order is structural, not visual.
-- Focus management on route change and on experience chapter change.
+- Focus management on route change and project details.
 - Polite live region for route announcements.
 - Accordion follows the disclosure pattern with `aria-expanded` and `aria-controls`.
 - Gallery uses real links, visible controls, and a non-horizontal fallback.
-- Reduced-motion path is a first-class route state, not a CSS afterthought.
+- Reduced motion is a first-class state, not a CSS afterthought.
 - Target size at least 24×24 CSS pixels; 44×44 preferred.
 - Focus indicators meet 3:1 and are never obscured by sticky content.
 - Text supports 200% zoom and 400% reflow at 320px.
-- Forms have visible labels and local error messages.
-- Motion-intensive experience provides exit, skip, and static chapters.
+- No forms or data collection interfaces exist.
+- The continuous IN MOTION homepage canvas has a static reduced-motion equivalent and no launcher or playback controls.
 - The hero SVG is decorative and `aria-hidden`; the h1 exposes `UNFORM.` once.
-- The approved mobile header hides section links at 420px or less. Production must expose those destinations through an accessible control.
+- The approved R2 mobile header exposes section destinations through a disclosure menu. Production must preserve its accessible toggle and Escape-to-close behavior.
 - Focus rings on the Nitro Orange closing field use Royal Blue. A Whiteout ring on orange falls to 2.75:1.
-- The prototype's modal reuses one accessible name for project, inquiry, and experience content. Production names each dialog from its heading.
+- Project detail dialogs are named from their heading.
 - The prototype's SVG IDs are global. Production namespaces them or uses refs to avoid duplicate IDs across routes.
 
 Manual accessibility testing is required because the compatible jsx-a11y lint plugin is not available for ESLint 10.
@@ -574,13 +560,13 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Hero wordmark overflow at high zoom | Content clipping at 200% zoom or 400% reflow | Test the `nowrap` lockup; document a fallback |
 | Hero field/tagline overlap at 320px | Crowded corner | Adjust in UNF-005 and keep text above the field |
 | Prototype artwork is JS-generated | No artwork if scripting fails | Render frames in markup; animate only transforms |
-| Mobile navigation missing at 420px or less | Destinations unreachable from the header | Design an accessible mobile navigation before UNF-007 |
-| Marquee has no pause control | WCAG 2.2.2 failure | Add a visible pause/play control and a static reduced-motion block |
+| Mobile navigation integration | Preserve the R2 disclosure menu and its section destinations | Implement and test the approved toggle and Escape-to-close behavior |
+| Marquee motion | Scroll-linked bounded translation in approved R2 | No autonomous animation or pause/play control; static under reduced motion |
 | Focus ring on orange | 2.75:1 with Whiteout `currentColor` | Use Royal Blue focus on orange fields |
 | SVG IDs are global | Duplicate IDs and wrong targets across routes | Namespace IDs or use refs; no document-wide selectors |
 | Prototype inner scroll container | `100dvh` scroller, iOS chrome shifts, nested scroll | Use document scroll and a sticky header |
 | Prototype scroll handler | Layout reads and writes every scroll event | ScrollTrigger progress, batched transforms, no layout reads |
-| Auto-playing experience | 6.5s sequence without pause | Add pause, skip, exit, and static chapters |
+| Reduced-motion switching in prototype | Live switch back to full motion was intermittent under Edge mobile emulation | Mandatory live-switch regression in UNF-006B and UNF-006V |
 | TypeScript 5.9 instead of 7 | Older compiler than current | Required by type-aware lint; revisit when supported |
 | No jsx-a11y lint plugin | Accessibility regressions may slip | Manual review, Playwright/axe later |
 | GSAP plus Lenis complexity | Duplicate triggers, jank, cleanup leaks | Implemented: one shell runtime, scoped contexts, strict lifecycle rules; harness verifies five cycles and StrictMode |
@@ -588,9 +574,9 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | HMR of a motion module | Module state could reset while a live runtime survives | Verified: component edits use Fast Refresh and keep one runtime; edits to non-component motion modules trigger a full document reload. Do not add custom module `accept` handlers for `src/motion` |
 | Reduced-motion media emulation | OS-level preference flips cannot be scripted from the design tools | CDP media emulation used on the production build; OS setting left untouched. Real-device OS switching remains untested |
 | Pinned horizontal gallery | Keyboard, reflow, and mobile problems | Native scroll first; pin only with approval and fallbacks |
-| Heavy IN MOTION sequences | Poor mobile performance | Route-level split, media budgets, reduced path, device testing |
+| IN MOTION canvas complexity | Poor mobile performance | Measure the 24-form synchronized canvas on a mid-range device and retain a static reduced path |
 | SPA deep links | 404 on static hosts | Host rewrite and direct-entry tests |
-| No backend inquiry flow | Cannot send real inquiries | Intentional; conceptual demo only |
+| Contact address | Unconfirmed | Use minimal closing contact surface; do not invent an address |
 | Font licensing | Legal exposure | Resolved for fonts: OFL-1.1 texts ship in `public/fonts/`, source and date recorded in `public/fonts/README.md`; no untrusted binaries |
 | Contrast limits | Orange combinations fail | Royal Blue text on orange; no orange text on Whiteout |
 
@@ -606,14 +592,14 @@ The prototype findings are recorded with evidence and priority in `PROTOTYPE-REF
 4. ~~GSAP and Lenis installation in UNF-003.~~ Resolved in UNF-003 (GSAP 3.15.1, Lenis 1.3.29).
 5. MorphSVG use, only with a specific justified transition.
 6. Pinned horizontal gallery versus native horizontal scroll.
-7. Inquiry fields and confirmation behavior.
+7. Contact address and final closing CTA destination, preserving the no-form decision.
 8. Asset sourcing, licensing budget, and photography usage.
 9. Deployment target, domain, and hosting configuration.
 10. Any additional runtime dependency.
-11. Mobile navigation design, including whether a fullscreen menu is approved.
+11. Production integration and keyboard verification of the approved R2 mobile navigation disclosure.
 12. Whether the hero needs a stronger static top crop and how to resolve the 320px tagline/field overlap.
-13. How the four prototype experience states map into the three production chapters.
-14. Whether the hero opening replays after returning from a project or the experience.
+13. Production usability validation for the approved responsive IN MOTION scroll travel.
+14. Whether the hero opening replays after returning from a project.
 15. Production navigation labels and their route or section targets.
 
 Until approval, the architecture stays within the current scaffold and the approved boundary.

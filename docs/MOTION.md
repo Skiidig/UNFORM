@@ -3,13 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM |
-| Checkpoint | UNF-003V, motion foundation integration verification |
-| Motion status | Foundation implemented and verified; production sequences not implemented |
+| Checkpoint | UNF-006P-C, prototype reference lock |
+| Motion status | Hero foundation implemented; R2 homepage motion approved as the production direction, not yet implemented |
 | Installed runtime | GSAP 3.15.1 with ScrollTrigger; Lenis 1.3.29. SplitText and Flip deferred. |
-| References | `references/UNFORM-v1.1-plus-hero.html` for the hero; `references/UNFORM-prototype-v1.1.html` for other sections |
+| References | Existing production hero and V1.1+ for the hero; V4 full-bleed HTML for IN MOTION geometry; V4.1-R2 for remaining homepage motion |
 | Authority | Owner decisions override this document |
 
-The motion foundation exists in `src/motion/`: central plugin registration, one shell-owned Lenis runtime, a shared motion-preference store, a scoped context hook, and a scroll helper with a native fallback. M-01 (hero opening) and M-02 (hero scroll transformation) are implemented in `src/components/hero/` and verified in [`HERO-VERIFICATION.md`](HERO-VERIFICATION.md). Every other sequence in section 6 remains a provisional engineering proposal pending implementation and owner approval. The full reference record is in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md); the hero is specified in [`HERO-SPEC.md`](HERO-SPEC.md); foundation verification evidence is in [`MOTION-VERIFICATION.md`](MOTION-VERIFICATION.md).
+The motion foundation and hero exist in production. The approved R2 homepage prototype is frozen and development-only. Production composition and choreography have not started. The reference record is in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md), verification in [`PROTOTYPE-V41-VERIFICATION.md`](PROTOTYPE-V41-VERIFICATION.md), and hero detail in [`HERO-SPEC.md`](HERO-SPEC.md).
 
 ---
 
@@ -37,14 +37,14 @@ The homepage alternates pressure and release:
 | Phase | Section | Rhythm |
 | --- | --- | --- |
 | Arrival | Hero | Fast assembly, then stillness |
-| Interruption | Marquee | Continuous lateral pressure |
+| Interruption | Marquee | Bounded lateral movement tied to document scroll |
 | Statement | Manifesto | Slow, weighted reveals |
 | Portal | IN MOTION | Build, then a deliberate threshold |
 | Evidence | Selected Work | Lateral, browsing rhythm |
 | Structure | Capabilities | Compact, functional disclosure |
 | Release | Contact | Large, calm closing statement |
 
-The IN MOTION experience is the climax. It gets the most spatial ambition and the strictest performance budget. Everything before it prepares the transition; everything after it returns to composure.
+The continuous IN MOTION homepage canvas is the climax. It gets the most spatial ambition and the strictest performance budget. The surrounding sections prepare for it and return to composure afterward.
 
 ---
 
@@ -52,13 +52,13 @@ The IN MOTION experience is the climax. It gets the most spatial ambition and th
 
 | Tier | Purpose | Examples | Budget |
 | --- | --- | --- | --- |
-| Narrative | Carries the signature story | IN MOTION chapters, opening assembly | Largest, still bounded |
+| Narrative | Carries the signature story | IN MOTION canvas, opening assembly | Largest, still bounded |
 | Orientation | Explains structure and location | Hero scroll, route transitions, gallery progress | Moderate |
 | Editorial | Controls reading rhythm | Manifesto line reveals, closing statement | Small, repeated sparingly |
 | Feedback | Confirms interaction | Links, accordion, buttons, focus | Immediate, under 200ms perceived |
-| Ambient | Optional continuous motion | Marquee only | Requires pause control |
+| Editorial | Scroll-linked section motion | Marquee | Bounded by document scroll |
 
-Ambient motion is limited to the marquee. No looping background animation, floating shapes, or perpetual cursor effects.
+The marquee moves only with document scroll; no autonomous ambient loop is approved. No looping background animation, floating shapes, or perpetual cursor effects.
 
 ---
 
@@ -86,11 +86,11 @@ Ambient motion is limited to the marquee. No looping background animation, float
 | --- | --- | --- | --- | --- |
 | M-01 | Opening assembly | First load | Timeline | Narrative |
 | M-02 | Hero scroll transformation | Scroll | ScrollTrigger scrub | Orientation |
-| M-03 | Marquee | Time | GSAP loop or CSS | Ambient |
+| M-03 | Marquee | Document scroll | Bounded transform | Editorial |
 | M-04 | Editorial reveals | Scroll into view | ScrollTrigger once | Editorial |
 | M-05 | Horizontal work gallery | Scroll and controls | ScrollTrigger plus native scroll | Orientation |
 | M-06 | Shared-element project transition | Navigation | Flip | Narrative |
-| M-07 | IN MOTION chapters | Scroll and chapter controls | Pinned scrub sequence | Narrative |
+| M-07 | IN MOTION canvas | Continuous document scroll | Reversible interpolation | Narrative |
 | M-08 | Capability accordion | User action | Height and opacity tween | Feedback |
 | M-09 | Closing sequence | Scroll into view | Masked type reveal | Editorial |
 | M-10 | Route transitions | Navigation | Overlay or Flip | Orientation |
@@ -101,14 +101,13 @@ Ambient motion is limited to the marquee. No looping background animation, float
 | --- | --- |
 | M-01 | V1.1+ has a 1.31s field, glyph, and copy opening |
 | M-02 | V1.1+ maps 85% of the hero height to a reversible field and title transform |
-| M-03 | V1.1 has an 18s linear CSS marquee with no pause control |
+| M-03 | Original V1.1 is historical context; approved R2 uses bounded scroll-driven translation with no autonomous loop or control |
 | M-04 | V1.1 reveals `.reveal` blocks from 25px below over 0.65s at threshold 0.12 |
 | M-05 | V1.1 uses a native horizontal snap track with 75%/87% cards and 75% button steps |
 | M-06 | No shared-element transition. Projects open in a modal |
-| M-07 | A 6.5s four-state modal sequence: FORM, SHIFT, MOVE, UNFORM |
 | M-08 | Instant `display` toggle with `aria-expanded`; no height tween |
 | M-09 | Only the shared `.reveal` transition |
-| M-10 | No route transitions. The prototype has one page and modals |
+| M-10 | R2 is a single-page prototype with project detail dialogs; it defines no production route transitions |
 
 ---
 
@@ -158,21 +157,15 @@ Ambient motion is limited to the marquee. No looping background animation, float
 
 ### M-03 Marquee
 
-- **Narrative purpose:** Apply lateral pressure between the hero and the manifesto. The studio does not stand still.
-- **Trigger:** Time-based, only while the marquee is in view.
-- **Interaction model:** Continuous movement with a visible pause and play control. Pause on hover and focus as a courtesy. The prototype has no pause control; production must add one.
-- **Mechanism:** CSS animation or a GSAP `xPercent` loop. Duplicate the track and mark the duplicate `aria-hidden="true"`. Pause with `animation-play-state` or timeline pause.
-- **Animated properties:** `transform: translate3d()` only.
-- **Spatial behavior:** One horizontal track, seamless wrap. No vertical drift.
-- **Duration:** The reference runs 18 seconds per loop. Production may keep 18–28 seconds pending readability. The 18s reference speed is the current evidence, not a locked value.
-- **Easing:** Linear.
-- **Desktop:** Full-width track.
-- **Mobile:** Same copy, slower loop, or static stack if width makes reading hostile.
-- **Reduced motion:** Static block containing both phrases. No control needed because nothing moves.
-- **Keyboard and focus:** Pause control is a real button with an accessible name and visible focus. It must not steal focus on load. Duplicated text is hidden from assistive technology.
-- **Lifecycle:** Stop the loop when the section leaves the viewport. Remove listeners and kill the tween on unmount.
-- **Performance risks:** Repainting a long text track, layout thrash from measuring width, and duplicate content read twice by screen readers.
-- **Fallback:** Static two-line statement.
+- **Narrative purpose:** Carry lateral momentum from the hero into the manifesto.
+- **Trigger:** Natural document scrolling across the section.
+- **Interaction model:** Passive. No control and no autonomous motion.
+- **Mechanism:** Bounded horizontal translation follows page scroll. Repeat the phrase to cover the viewport and expose duplicates as decorative.
+- **Animated properties:** `transform` only.
+- **Spatial behavior:** One full-width typographic strip with seamless visual repetition. No scroll interception.
+- **Reduced motion:** Static, readable approved text.
+- **Performance risks:** Measure the track on layout changes and avoid layout reads in a hot scroll callback.
+- **Fallback:** Static strip.
 
 ### M-04 Editorial Reveals
 
@@ -228,32 +221,24 @@ Ambient motion is limited to the marquee. No looping background animation, float
 - **Performance risks:** Large image decode during the flight, layout reads at the wrong time, and route content mounting late.
 - **Fallback:** Normal route change with no shared element.
 
-### M-07 IN MOTION Chapters
+### M-07 IN MOTION Canvas
 
-- **Narrative purpose:** Deliver the signature experience as a three-part argument about instability, rupture, and form beyond form.
-- **Reference versus production:** The prototype runs a 6.5s four-state sequence inside a modal: FORM, SHIFT, MOVE, UNFORM. It is not the production experience. Production uses three chapters: Nothing Stands Still, Break the Frame, and Beyond Form. The four prototype states may inform kinetic motifs inside those chapters. Final choreography belongs to UNF-006.
-- **Trigger:** Entry from `/experience/in-motion`, then scroll and chapter navigation.
-- **Interaction model:** Native scroll drives progress. Chapter controls jump between chapters. An exit is always available. No wheel interception.
-- **Mechanism:** ScrollTrigger with pinned stages and scrubbed timelines. One master timeline per chapter, scoped to that chapter. Chapter transitions use a shared moving element or a color-field cut.
-- **Animated properties:** `transform`, `opacity`, `clip-path`, and limited `filter` on small media. No layout properties.
-- **Spatial behavior:** Full-viewport stages, type crossing frame edges, duotone imagery scaling and blurring, then resolving into negative space.
-- **Duration:** Each chapter maps to roughly 120 to 180vh of scroll. Total experience provisional at 4 to 6 viewport heights. Validate before locking.
-- **Easing:** Linear scroll mapping with `power2.out` accents. No bounce.
-- **Desktop:** Full pinned sequence with chapter progress.
-- **Mobile:** Shorter chapters, fewer pinned stages, reduced media resolution. If pinning is unstable, fall back to stacked full-viewport scenes.
-- **Reduced motion:** Three static chapters with all narrative copy, key images, and chapter navigation. No scrub, no pin, no blur.
-- **Keyboard and focus:** Chapter navigation is a set of real buttons or links with current state exposed. Focus moves into each chapter heading on navigation. Provide a skip-to-end control. Do not trap focus in the experience.
-- **Lifecycle:** Build each chapter in its own context. Kill triggers on route exit. Pause continuous timelines when the tab is hidden. Cancel image preloads that are no longer needed.
-- **Performance risks:** Multiple pinned sections, large duotone images, blur filters, and long scrubbed timelines. This is the highest-risk surface in the project.
-- **Fallback:** Static chapter pages with the same copy and imagery. The experience route must remain usable if Lenis or GSAP fails.
+- **Narrative purpose:** Make IN MOTION the continuous full-bleed signature section of the homepage.
+- **Trigger:** Natural document scroll across the canvas, continuously reversible.
+- **Interaction model:** Subtle pointer-responsive artwork. No entry action, Focus Mode, timed playback, playback surface, or chapter jump control.
+- **Geometry:** Exactly 24 persistent rectangles following the V4 reference. Preserve identity through nested formation, optical expansion, horizontal fragmentation with sinusoidal vertical offsets, and the ordered 6-column by 4-row reconstruction. All palette plates share identical geometry.
+- **Choreography:** Reference interpolation at 0–23%, 23–61%, 61–91%, and 91–100%, with sharp diagonal color wipes, monumental kinetic typography, and intentional desktop cropping with responsive protections.
+- **Scroll travel:** 225svh desktop, 200svh at widths ≤700px, 180svh at widths ≤480px, pending production usability verification.
+- **Implementation:** UNF-006A composes the static canvas. UNF-006B integrates reversible geometry and type motion with existing GSAP, ScrollTrigger, and Lenis. No scroll hijacking.
+- **Reduced motion:** Static readable composition. Live reduced/full preference switching is mandatory regression coverage in UNF-006B and UNF-006V.
+- **Performance risks:** 24 synchronized forms across palette plates and mobile rendering. Measure on the agreed device before making performance claims.
+- **Fallback:** Static full-bleed canvas with all content available.
 
 #### Chapter intents
 
 1. **Nothing Stands Still.** Establish instability. A figure or type block refuses to settle. The visitor feels movement before understanding it.
 2. **Break the Frame.** Rupture the container. Type and image cross the frame edge. Scale jumps and negative space open. The grid is stressed, not abandoned.
 3. **Beyond Form.** Resolve. Motion slows, the palette settles into Royal Blue and Whiteout, and the wordmark returns as a provisional mark. The ending is calm, not a mic drop.
-
-Transition principle: each chapter ends on a state the next chapter can physically continue. Use one carried element or a hard color cut. Do not use unrelated wipes between chapters.
 
 ### M-08 Capability Accordion
 
@@ -277,23 +262,23 @@ Transition principle: each chapter ends on a state the next chapter can physical
 
 - **Narrative purpose:** End on the studio's invitation. The typography settles rather than performs.
 - **Trigger:** Contact section enters the viewport, once.
-- **Interaction model:** Passive, with the inquiry action available immediately.
+- **Interaction model:** Passive, with a minimal closing contact CTA immediately available.
 - **Mechanism:** Masked line reveal on the closing statement, plus a rule that draws across the grid. No looping motion. The reference uses only the shared `.reveal` transition; the masked line reveal is a production proposal.
 - **Animated properties:** `transform`, `opacity`, `scaleX` on rules.
-- **Spatial behavior:** Lines rise into place. The rule extends from the left edge. The inquiry control appears with the final line.
+- **Spatial behavior:** Lines rise into place. The rule extends from the left edge. The contact CTA appears with the final line.
 - **Duration:** 0.6 to 1.0 seconds total.
 - **Easing:** `power3.out`.
 - **Desktop:** Full reveal.
 - **Mobile:** Shorter distance, no rule animation.
 - **Reduced motion:** Final state immediately.
-- **Keyboard and focus:** The inquiry control is focusable before the animation completes. Do not animate the control's hit area.
+- **Keyboard and focus:** The contact CTA is focusable before the animation completes. Do not animate its hit area.
 - **Lifecycle:** Trigger once, then kill. Revert wrappers on unmount.
 - **Performance risks:** Full-width rule scaling can repaint; use a transform on a pseudo-element.
 - **Fallback:** Static closing statement.
 
 ### M-10 Route Transitions
 
-- **Narrative purpose:** Maintain spatial continuity between the studio site, the work index, a case study, and the experience.
+- **Narrative purpose:** Maintain spatial continuity between the studio site, the work index, and a case study.
 - **Trigger:** Internal navigation.
 - **Interaction model:** Standard links. Modified clicks, middle clicks, and direct URLs behave normally.
 - **Mechanism:** A short overlay or a shared-element Flip where M-06 applies. Content mounts immediately beneath the transition. The reference has no router or route transition; this is a production proposal.
@@ -349,16 +334,16 @@ Reduced motion uses native document scrolling with no application-owned Lenis in
 
 ## 9. Reduced Motion
 
-**Owner requirement.** Reduced motion is not an afterthought.
+**Owner requirement.** Reduced motion is not an afterthought. Fresh-load Edge desktop and mobile emulation passed in the reported R2 verification. Live switching back to full motion was intermittent under Edge mobile emulation. UNF-006B and UNF-006V must test live preference changes both ways.
 
 - CSS resets animation and transition durations under `prefers-reduced-motion: reduce`.
 - The shared preference store (`motionPreferences.ts`) owns the only media-query listener. `useMotionPreference` re-renders on a runtime change without a reload. Initial reads happen during render, so a reduced-motion load never creates Lenis.
 - `useMotionContext` does not call decorative setup at all under reduced motion; no timeline, ScrollTrigger, pin, or inline transform is created. Reverting the previous context restores the static DOM and CSS.
 - The shell disposes Lenis and its ticker callback on a change to reduced motion, leaving native document scrolling, and restores one runtime when the preference returns.
 - The hero opening renders its final state. The reference sets `heroOpening = 1`, cancels the opening frame and Web Animations, and draws the resolved field. The hero scroll transform is disabled.
-- The marquee becomes a static two-line statement. The reference only stops the animation, leaving one clipped line; production must show both phrases.
+- The marquee is a static readable strip.
 - The gallery becomes a vertical list.
-- IN MOTION becomes three static chapters with all copy, imagery, and navigation.
+- IN MOTION becomes a static full-bleed canvas with its content available.
 - Accordions open and close instantly.
 - Route transitions are instant.
 - No content, action, or narrative detail is available only through motion.
@@ -439,9 +424,9 @@ React StrictMode mounts, unmounts, and remounts effects in development. Therefor
 | --- | --- | --- | --- | --- |
 | Opening | Full 1.31s field, glyph, copy sequence | Full sequence | Same field and glyph count; distance may shorten after testing | Final state |
 | Hero scroll | Full field and title transform | Full range | Same mapping; verify performance | Static |
-| Marquee | Continuous, 18s reference | Continuous | Slower loop or static stack | Static two-line block |
+| Marquee | Bounded document-scroll translation | Bounded document-scroll translation | Bounded document-scroll translation | Static |
 | Gallery | Horizontal native snap | Horizontal native snap | Native swipe, 87% cards | Vertical list |
-| IN MOTION | Pinned chapters | Shortened pins | Stacked scenes | Static chapters |
+| IN MOTION | 225svh reversible scroll canvas | 200svh at ≤700px; 180svh at ≤480px | Same, subject to usability verification | Static canvas |
 | Shared element | Full Flip | Short Flip | Crossfade | Instant |
 | Accordion | Height tween | Height tween | Height tween | Instant |
 
@@ -458,7 +443,7 @@ Mobile is not a smaller desktop. Remove spatial effects that cost more than they
 - Avoid large `filter: blur()` surfaces and full-screen backdrop filters.
 - Decode images before scrubbed sequences. Use `img.decode()` and preload only the first chapter.
 - Use responsive media. Do not ship desktop-resolution frames to mobile.
-- Split motion code into a route-level chunk. The initial route should not download the IN MOTION engine.
+- Split motion code into an appropriate section chunk where this improves the initial route without delaying content.
 - Avoid promoting every section with `will-change` or `translateZ(0)`.
 - Measure long tasks during scroll. Target no sustained task over 50ms on the reference device.
 - The prototype's scroll handler reads `getBoundingClientRect` for the campaign art and writes SVG attributes synchronously. Production must use ScrollTrigger progress and batched transforms instead.
@@ -478,7 +463,7 @@ A motion implementation is acceptable only when all of these hold:
 1. The opening completes within 1.8 seconds and never blocks input. The reference is 1.31s.
 2. Native scrolling works with Lenis disabled and with GSAP absent.
 3. Reduced-motion users receive the same content, navigation, and actions.
-4. The marquee has a working pause control.
+4. The marquee follows natural document scroll, has bounded travel, and never runs autonomously.
 5. The gallery is fully operable by keyboard and has a non-horizontal fallback.
 6. The accordion exposes correct `aria-expanded` and region relationships.
 7. Route changes move focus to the destination heading and announce the change.

@@ -3,10 +3,10 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM, fictional independent digital and creative studio |
-| Checkpoint | UNF-004B, Production Visual Foundation & Design System |
-| Document status | Working specification for UNF-004V onward; typography approved and implemented |
+| Checkpoint | UNF-006P-C, final prototype reference lock |
+| Document status | Owner-approved design direction; production sections remain unimplemented |
 | Authority | Owner decisions override this document; this document overrides generic skill advice |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-11-30 |
 
 This document separates three kinds of statement:
 
@@ -14,7 +14,7 @@ This document separates three kinds of statement:
 - **Proposal**: an engineering or design recommendation that still needs visual validation or owner sign-off.
 - **Pending**: cannot be resolved without evidence or an owner decision.
 
-The V1.1+ prototype is the approved hero reference. The original V1.1 remains the reference for the other homepage sections. Exact production fidelity, glyph matching, spacing, and artwork equivalence have not been verified. Nothing in this document should be read as a claim that the prototype has been matched.
+The existing production hero and V1.1+ HTML govern the hero. The V4 full-bleed reference governs IN MOTION geometry. The approved V4.1-R2 prototype governs final homepage composition, typography, choreography, and interactions outside the hero. Original V1.1 governs content and identity where later approved decisions do not supersede it. This prototype approval does not claim production implementation. See `PROTOTYPE-REFERENCE.md` and `PROTOTYPE-V41-VERIFICATION.md`.
 
 ---
 
@@ -57,17 +57,18 @@ The wordmark is the primary brand asset. It must remain recognizable at large sc
 
 ## 3. Reference Hierarchy
 
-1. Explicit owner decisions and the approved prototype references.
-2. `references/UNFORM-v1.1-plus-hero.html` for the revised hero composition, artwork, and hero motion.
-3. `references/UNFORM-prototype-v1.1.html` for the marquee, manifesto, IN MOTION campaign, selected work, capabilities, and closing.
-4. This document and the production architecture in `docs/ARCHITECTURE.md`.
-5. Generic skill recommendations, which never override 1 through 4.
+1. Explicit owner decisions and the approved V4.1-R2 prototype for the final homepage outside the existing production hero.
+2. The existing production hero and `references/UNFORM-v1.1-plus-hero.html` govern the hero.
+3. `references/UNFORM-v4-fullbleed-reference.html` governs exact IN MOTION geometry.
+4. Original V1.1 supplies content and identity where later approved decisions do not supersede it.
+5. This document and the production architecture in `docs/ARCHITECTURE.md` govern visual and technical proposals.
+6. Generic skill recommendations never override 1 through 5.
 
 The reference files are recorded with checksums and extracted specifications in [`PROTOTYPE-REFERENCE.md`](PROTOTYPE-REFERENCE.md). The hero is specified in [`HERO-SPEC.md`](HERO-SPEC.md). The prototypes are visual and behavioral evidence, not production architecture. They must not be edited.
 
 Google Stitch was evaluated and rejected. Do not use it, recreate the design through it, or substitute an unrelated direction.
 
-**Pending:** production visual fidelity, glyph matching, and typography have not been validated. The reference dependency is resolved; the comparison work remains.
+**Pending:** production visual fidelity remains unverified because the approved homepage sections have not been implemented in production. Prototype geometry and typography comparisons are recorded in `PROTOTYPE-V41-VERIFICATION.md`; the approved production type system is recorded below.
 
 ---
 
@@ -323,11 +324,11 @@ Composition rules unchanged: full-bleed color fields with an inner grid, no cent
 - Scroll invitation and lower editorial divider: **SCROLL TO EXPERIENCE** and **01 / ∞.**
 - Solid Royal Blue navigation with the reference labels **WORK**, **STUDIO**, **IN MOTION**, and **LET'S TALK ↗**.
 
-Pending destinations are inert placeholders: the header labels and the hero CTA are not links and have no handler until UNF-007 ships real routes and UNF-006 ships the experience. They keep the approved appearance and carry no hover affordance.
+Header section links are pending integration. LET'S TALK will navigate to the closing section. Project detail destinations remain part of UNF-007.
 
 **Wordmark mask correction (UNF-005A).** The reference wraps the wordmark in `.wordmask` with `overflow: hidden` for the opening reveal, and sizes that block to the h1 box (about 91.8% of the page) while the glyph run measures about 95.68%. The consequence in the reference source is that the trailing Nitro Orange period is clipped: at 1440 the period span occupies 1364.4–1436.4 and the mask ends at 1371.4, so roughly 7 px of a 72 px advance is painted. Production sizes the mask to the lockup (`width: max-content`), which keeps the vertical clip boundary that UNF-005B needs, restores the approved 95.68% run, and makes the period visible at every tested width — the property UNF-004V verified and HERO-SPEC acceptance criterion 1 requires. The run still ends inside the page edge (3.1 px at 1440, 0.6 px at 320), so the composition is otherwise unchanged.
 
-The approved reference does not contain adaptive section-based navigation colors or a fullscreen mobile menu. Those remain future proposals and must not be presented as implemented. The reference hides the section links at 420px or less; production reproduces that behavior and must supply an accessible mobile navigation before UNF-007.
+The approved R2 prototype includes a mobile navigation disclosure with section links, an expanded state, and Escape-to-close behavior. Production integration is pending; preserve the approved navigation and test its keyboard behavior.
 
 **Wordmark clearance refinement (owner-approved, UNF-005B).** The lockup now renders at `clamp(50px, 20.6cqw, 440px)` in the hero — a 1.9% reduction from the reference's 21cqw that moves the Nitro Orange period from about 0.2% to about 2% clearance at the right edge. Measured: 38.9px at 1920, 29.1px at 1440, 20.6px at 1024, 15.4px at 768, 7.6px at 390, 6.2px at 320. The glyph run holds 93.86% of the page at every width, the mask still clips nothing horizontally, and no width produces document overflow. Family, weight, tracking, leading, left alignment, and the −1% inline bleed are unchanged, as are the artwork geometry, navigation, and supporting layout. The `--type-wordmark-size` token keeps the 21cqw reference baseline so the foundation specimens continue to document the measured reference.
 
@@ -343,8 +344,8 @@ The artwork, opening, scroll transformation, reduced-motion composition, and acc
 - Copy: **NOTHING STANDS STILL ✳ BEYOND CONVENTION**, repeated for a seamless loop.
 - Text must be Royal Blue. Whiteout on orange fails contrast.
 - The prototype uses a `26px`, weight 1000 line at `-0.04em` tracking, animated over 18 seconds with a linear `translateX(-50%)` loop.
-- Provide a visible pause control for the moving text. A continuously moving marquee that runs longer than five seconds triggers WCAG 2.2.2. The prototype does not include one; production must.
-- Under reduced motion, present both phrases as a static typographic block. The prototype stops the animation but leaves a single clipped line; production must show both phrases.
+- The approved R2 treatment moves with natural document scroll over one bounded repetition. It has no autonomous animation and no pause/play control.
+- Under reduced motion, present both phrases as static, readable text.
 
 ### C. Studio Manifesto
 
@@ -360,11 +361,11 @@ The artwork, opening, scroll transformation, reduced-motion composition, and acc
 - Royal Blue and Nitro Orange composition.
 - Display: **IN / MOTION.** with the second line in italic Nitro Orange.
 - Campaign copy: **NOTHING STANDS STILL.** plus the caption **FORM / ENERGY / TRANSFORMATION.**
-- Interaction: **ENTER EXPERIENCE ↗.**
-- Dedicated route: `/experience/in-motion`.
 - Orange may be a field or a large graphic. Any text on orange is Royal Blue.
-- The prototype opens a modal with a 6.5s four-state sequence. Production uses the route and the three-chapter narrative in `MOTION.md`; the modal is not the production experience.
-- The section must be complete and legible before entering the experience. It is a doorway, not a loading screen.
+- A single continuous full-bleed canvas is the experience. No entry control, separate Focus Mode, or playback route exists.
+- The V4 reference governs 24 persistent rectangles and their responsive nested formation, expansion, horizontal fragmentation, and ordered 6×4 reconstruction. Palette plates share geometry. Preserve sharp diagonal wipes and monumental kinetic typography.
+- Scroll travel is 225svh desktop, 200svh at widths ≤700px, and 180svh at widths ≤480px, subject to production usability verification. Pointer response is subtle and scroll choreography reversible.
+- Desktop type cropping is intentional; responsive protections prevent document overflow. Production uses existing motion infrastructure.
 
 ### E. Selected Work
 
@@ -392,10 +393,9 @@ The artwork, opening, scroll transformation, reduced-motion composition, and acc
 - Nitro Orange background.
 - Royal Blue typography.
 - Copy: **LET'S UNFORM IT.**
-- Button: **START A CONVERSATION ↗.**
+- Minimal closing contact CTA; no form or data collection interface. Header LET'S TALK navigates here. The contact address is unconfirmed.
 - Footer: **UNFORM. / INDEPENDENT CREATIVE CONCEPT.** and **BACK TO TOP ↑.**
-- Conceptual project inquiry flow. The prototype fields are name, email, and idea, all required. Submission validates locally and discards the values.
-- The flow must not transmit, store, persist, or collect personal information beyond transient local interaction. No analytics, no external form provider, no hidden network submission.
+- No form, submission, validation, data collection, or simulated success state exists anywhere on the site.
 - Whiteout text on orange is prohibited. Focus rings on the orange field must use Royal Blue; the prototype's `currentColor` Whiteout ring can fall to 2.75:1.
 
 ---
@@ -488,16 +488,16 @@ Production workflow: brief, reference review, sketch, vector or photo production
 
 **Proposal.**
 
-- Links are real anchors. Buttons are real buttons. Do not attach click handlers to `div` elements. The prototype uses buttons for section navigation; production routes and anchors must be real links with URLs.
+- Links are real anchors. Buttons are real buttons. Do not attach click handlers to `div` elements. R2 uses anchors for section navigation and buttons for disclosures; production routes and anchors must retain meaningful URLs.
 - Hover is never the only way to discover or operate something.
 - Focus is always visible and never obscured by sticky navigation, overlays, or pinned sections. Use `scroll-padding-top` equal to the header height.
-- Mobile navigation: the approved reference hides `WORK`, `STUDIO`, and `IN MOTION` at 420px or less. Production must restore access to those destinations with an accessible mobile control. A fullscreen menu is a future proposal, not an approved design.
+- Mobile navigation: the approved R2 prototype provides a disclosure menu for section links. Production must preserve its destinations, expanded state, and Escape-to-close behavior.
 - Accordion: one trigger per capability, `aria-expanded`, `aria-controls`, a region labelled by the trigger. Enter and Space toggle. Arrow keys are optional; if implemented, follow the disclosure pattern.
 - Gallery: native horizontal scrolling with visible previous and next buttons, keyboard arrow support, and a progress indicator. Dragging is optional and never the only method. Provide a vertical fallback under reduced motion or narrow viewports.
-- Marquee: visible pause and play control. Pause on hover and focus as an additional courtesy, not a replacement for the control. The prototype has no pause control; production must add one.
-- Dialog: name each dialog from its heading, move focus in on open, trap focus only while open, close on Escape, restore focus, and make the background inert. The prototype reuses the label "UNFORM experience" for project details and inquiry; production must not.
-- Experience: provide pause, exit, skip, and static chapters. The prototype's 6.5s sequence has replay and close but no pause.
-- Inquiry flow: transient local state only. A clear notice states that nothing is sent or stored. Submission shows a local confirmation and discards the values. No `localStorage`, no cookies, no network request, no analytics, no third-party form service.
+- Marquee: bounded document-scroll movement. No autonomous playback or pause/play control.
+- Project details: name each dialog from its heading, move focus in on open, close on Escape, and restore focus. Preserve their independent accessibility behavior.
+- IN MOTION: continuous homepage canvas with static reduced-motion equivalent. No Focus Mode or playback controls.
+- Contact: no form, inquiry modal, submission, or data collection. The closing CTA is the contact surface; the address remains unconfirmed.
 - Custom cursors, sound, and theme switching are not approved.
 - Route transitions never block access to content. If motion fails, navigation still works.
 
@@ -525,15 +525,15 @@ Target **WCAG 2.2 AA** where applicable.
 - Target size is at least 24×24 CSS pixels, with 44×44 preferred for primary controls (2.5.8).
 - Any drag interaction has a single-pointer alternative (2.5.7).
 - Route changes move focus to the new page heading or main region and announce the change politely.
-- The approved mobile header hides section links at 420px or less. Production must expose those destinations through an accessible control; do not treat the hidden links as sufficient navigation.
+- The approved R2 mobile header exposes section destinations through a disclosure menu. Production must retain its accessible toggle and Escape-to-close behavior.
 
 ### Motion and media
 
 - `prefers-reduced-motion: reduce` removes non-essential motion and provides static equivalents.
 - No content or functionality depends on animation completing.
-- Auto-playing motion longer than five seconds has a pause, stop, or hide control (2.2.2).
+- No autonomous long-running motion. Scroll-linked movement follows natural document scroll.
 - No content flashes more than three times per second (2.3.1).
-- The IN MOTION experience offers an exit, a skip, and a reduced-motion path with all narrative text available.
+- IN MOTION stays on the homepage and has a static reduced-motion presentation.
 
 ### Text and reflow
 
@@ -544,19 +544,12 @@ Target **WCAG 2.2 AA** where applicable.
 - Color is never the only carrier of meaning.
 - The hero wordmark is a fixed `nowrap` lockup. Test it at 200% zoom and 400% reflow; provide a documented fallback if it cannot fit.
 
-### Forms
-
-- Every field has a persistent visible label.
-- Errors appear next to the field and are announced.
-- The conceptual inquiry form explains its non-transmitting behavior before the user types.
-- Autocomplete tokens are used only where they help; nothing is persisted.
-
 ### Known constraints
 
 - Nitro Orange on Whiteout fails contrast and is limited to non-essential graphics.
 - Whiteout on Nitro Orange fails contrast and is prohibited for text.
 - Royal Blue on Nitro Orange passes at 4.55:1 with little margin, so small text on orange needs generous size and weight.
-- The marquee requires a pause control, not just a reduced-motion alternative.
+- Live reduced/full-motion preference switching is a mandatory production regression check in UNF-006B and UNF-006V.
 - A Whiteout focus ring around a Royal Blue control on the Nitro Orange closing field falls to 2.75:1. Use Royal Blue for focus on orange fields.
 - The hero's decorative SVG must be hidden from assistive technology; the h1 must expose `UNFORM.` once.
 - The hero field can overlap the tagline corner at 320px. The text is stacked above the field, but the corner needs a visual check in UNF-005.
@@ -591,21 +584,21 @@ Target **WCAG 2.2 AA** where applicable.
 | Decision | Status | Needed |
 | --- | --- | --- |
 | V1.1 and V1.1+ reference files | Resolved | Present in `references/`; checksums in `PROTOTYPE-REFERENCE.md` |
-| Revised hero composition | Approved reference | V1.1+; production implementation pending UNF-005 |
-| Non-hero section fidelity | Approved reference | Original V1.1; production comparison pending |
+| Revised hero composition | Approved and implemented | Existing production hero and V1.1+; unchanged by UNF-006P |
+| Non-hero composition, geometry, choreography, and interactions | Owner-approved prototype reference | UNF-006P-R2; production work remains ahead |
 | Final font families and weights | **Resolved in UNF-004A/004B** | Owner-approved specimen; implemented in `fonts.css` |
 | Display sizes, tracking, line heights | **Resolved in UNF-004B** | Approved baselines implemented as tokens in `tokens.css` |
 | Word-spacing correction on display roles | Implemented, owner review available | 0.1em; compensates Archivo's narrower space glyph against the reference rendering |
 | Grid columns, gutters, margins | Gutter and section container implemented; column counts still proposal | Layout comparison when the first sections ship |
 | Navigation labels and order | Recorded from V1.1+ | Route and section mapping pending |
-| Mobile navigation design | Pending | Reference hides section links at 420px or less |
-| Marquee speed, direction, pause UI | Pending | Prototype is 18s with no pause; production pause required |
+| Production mobile navigation integration | Pending | Preserve the owner-approved R2 disclosure menu and keyboard behavior |
+| Marquee interaction | Owner-approved | Bounded document-scroll translation, no control or autonomous animation |
 | Gallery interaction model | Proposal | Native snap is the reference; keyboard and fallback pending |
 | Motion durations and easings | Partially extracted | Hero opening and scroll are specified; other sequences await UNF-003 |
 | Hero pinning | Not approved | Current direction is unpinned |
-| Four-state prototype experience versus three chapters | Both documented | UNF-006 mapping |
+| IN MOTION homepage geometry and choreography | Owner-approved prototype reference | UNF-006P-R2; production work remains ahead |
 | Photography sourcing and licensing | Pending | Budget, releases, usage rights |
-| Inquiry fields and confirmation copy | Proposal | Prototype fields recorded; owner approval pending |
+| Contact surface | Owner-approved | No form or data collection; minimal closing CTA; address remains unconfirmed |
 | Router dependency | Proposal | Justification in UNF-004 |
 | Deployment target and URL | Pending | Owner decision |
 

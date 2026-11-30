@@ -3,26 +3,27 @@
 | Field | Value |
 | --- | --- |
 | Project | UNFORM, fictional independent digital and creative studio |
-| Checkpoint | UNF-002R, Approved Prototype Reconciliation & Hero Specification |
-| Document status | Source-derived reference record, 2026-11-29 |
+| Checkpoint | UNF-006P-C, final prototype reference lock |
+| Document status | Source-derived and owner-approved reference record |
 | Authority | Owner decisions override this document; this document overrides generic skill advice |
 | Related | [`HERO-SPEC.md`](HERO-SPEC.md), [`DESIGN.md`](DESIGN.md), [`MOTION.md`](MOTION.md), [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 
-This document records what the two approved prototype files actually contain. It separates source inspection from browser observation, and it does not claim that the production site has been built or that visual fidelity has been matched.
+This document records the three locked HTML references, the approved V4.1-R2 prototype, and their authority. Historical source observations remain descriptive. Active requirements follow the owner's latest approved decisions. Production implementation remains pending.
 
 ---
 
 ## 1. Reference hierarchy
 
 1. Explicit owner-approved requirements.
-2. `references/UNFORM-v1.1-plus-hero.html` for the revised hero composition, artwork, and hero motion.
-3. `references/UNFORM-prototype-v1.1.html` for every other homepage section and its interactions.
-4. The production architecture in `docs/ARCHITECTURE.md` and the specifications in `docs/DESIGN.md` and `docs/MOTION.md`.
-5. Unapproved proposals, including earlier adaptive navigation colors and a fullscreen mobile menu.
+2. Existing production hero and `references/UNFORM-v1.1-plus-hero.html` govern the hero.
+3. `references/UNFORM-v4-fullbleed-reference.html` governs exact IN MOTION geometry.
+4. Approved V4.1-R2 prototype governs final homepage composition, typography, choreography, and interactions outside the hero.
+5. Original V1.1 governs remaining content and identity wherever later approved decisions do not supersede it.
+6. Production architecture governs implementation boundaries, not prototype behavior.
 
 The prototypes are visual and behavioral references, not production architecture. Their inline CSS, vanilla JavaScript, generated SVG, and single-page scroll container are evidence of intent, not an implementation plan.
 
-Do not edit either reference file. Do not regenerate the artwork from a written description. Do not use Google Stitch.
+Do not edit the three reference files or frozen R2 prototype. Prototype implementation is visual and behavioral evidence, not production architecture. Do not use Google Stitch.
 
 ---
 
@@ -32,10 +33,18 @@ Do not edit either reference file. Do not regenerate the artwork from a written 
 | --- | --- | --- | --- |
 | `references/UNFORM-prototype-v1.1.html` | 21,437 | `D55E4986CD489CB2EEBD9B14B0E4DF20FD195C8F6631063176B3E24416EE240A` | Untracked |
 | `references/UNFORM-v1.1-plus-hero.html` | 26,044 | `5F06A808F8F66CD9E53DEE1DFF990B0672F1FEB2EA54678B85314BA474FE5E2F` | Untracked |
+| `references/UNFORM-v4-fullbleed-reference.html` | 30,582 | `BEF4FA27A99CA52DACD1769FC2FF69708E8B349B602927DC9FC0DB164FE73AE0` | Untracked |
+| `unform-v4.1-dev.html` | 22,925 | `7170CD3D089E49D0DEBF5C9A23630E6808006E5B723C41635BCDDDDF54E8E689` | Frozen, untracked |
+| `dev/prototype-v41/prototype.css` | 36,719 | `01B3E85306216E9E1944869D1F02725DE508DC5C0B13AB0FF51B216B938207EA` | Frozen, untracked |
+| `dev/prototype-v41/prototype.js` | 29,804 | `37B6F78C8A9B960DC6F5302303DC7A5A8E09CDB2AC33A852AB23C9AF15AE544F` | Frozen, untracked |
 
 Both files are standalone HTML documents with inline CSS, inline SVG, and inline JavaScript. They load no external fonts, images, scripts, or network resources. The V1.1+ document identifies itself as "V1.1+ / Extended Optical Field". The original identifies itself as "Creative Direction V1.1".
 
 The files were verified present, read in full, and checksummed before this document was written. No file in `references/` was modified.
+
+### 2.1 Approved V4.1-R2 prototype checksums
+
+SHA-256 is computed over the exact frozen file bytes. The three hashes above identify the approved owner-reviewed R2 HTML, stylesheet, and script.
 
 ---
 
@@ -48,7 +57,7 @@ These values are identical in both files unless stated otherwise.
 | Role | Value | Use in prototypes |
 | --- | --- | --- |
 | Royal Blue | `#191970` | Page background, hero, navigation, campaign, services, modal |
-| Nitro Orange | `#FB5607` | Marquee, closing section, CTA circles, accent strokes, wordmark period |
+| Nitro Orange | `#FB5607` | Scroll-driven marquee, closing section, CTA circles, accent strokes, wordmark period |
 | Whiteout | `#E9ECEF` | Wordmark, body text, manifesto and work fields, inverse text |
 
 Opacity variants appear as `#e9ecef55`, `#e9ecef60`, `#e9ecef88`, and `#191970` rules. These remain variants of the three base colors. No fourth color is present.
@@ -104,9 +113,8 @@ The V1.1+ hero is the approved revised hero. The original hero remains part of t
 - Nitro Orange field, Royal Blue text, 1px Royal Blue top and bottom rules.
 - Copy: `NOTHING STANDS STILL ✳ BEYOND CONVENTION`, repeated twice inside one inline element.
 - Type: `26px`, `font-weight: 1000`, letter spacing `-0.04em`.
-- Motion: `animation: marquee 18s linear infinite`, translating the track by `-50%`.
-- No pause or play control.
-- Under reduced motion the animation stops, but the copy remains a single clipped line rather than a two-line static block.
+- Historical V1.1 motion uses an 18-second autonomous loop and has no controls.
+- Owner-approved R2 supersedes that behavior with bounded document-scroll translation, no autonomous animation, and no pause/play control. Reduced motion leaves static readable text.
 
 ### C. Studio manifesto
 
@@ -124,9 +132,9 @@ The V1.1+ hero is the approved revised hero. The original hero remains part of t
 - Art stage: Nitro Orange, `height: 350px` (`285px` at `max-width: 420px`), inline SVG `viewBox="0 0 500 350"` with `preserveAspectRatio="xMidYMid slice"`.
 - Artwork: 23 whiteout bars, `330 × 84`, corner radius `i * 1.5`, rotation `i * 8deg`, scale `1 - i * 0.012`, stroke width `2.1`.
 - Campaign type inside the SVG: italic `NOTHING` and `STANDS STILL.` in Royal Blue.
-- Caption row: `FORM / ENERGY / TRANSFORMATION` and `ENTER EXPERIENCE ↗`.
-- Scroll response: the bar group rotates to `p * 170deg` and scales from `0.65` to `1.35`; the type group translates vertically by `(p - 0.5) * 55`. `p` is calculated from the art stage position against the `.site` viewport.
-- `ENTER EXPERIENCE ↗` opens the experience modal. It is not a route in the prototype.
+- Historical caption and modal behavior are superseded by the owner-approved continuous full-bleed homepage canvas. There is no mandatory entry interaction or standalone playback route.
+- The V4 reference defines exactly 24 persistent rectangles, responsive nested formation and expansion, horizontal fragmentation with sinusoidal offsets, and a 6×4 reconstruction. All palette plates share geometry. Preserve diagonal wipes, monumental kinetic type, responsive cropping, reversible scroll motion, and subtle pointer response.
+- Scroll travel is 225svh desktop, 200svh at widths ≤700px, and 180svh at widths ≤480px, pending production usability validation.
 
 ### E. Selected work
 
@@ -156,10 +164,10 @@ The V1.1+ hero is the approved revised hero. The original hero remains part of t
 
 - Nitro Orange field, Royal Blue text.
 - Heading `LET'S / UNFORM / IT.`
-- Button `START A CONVERSATION ↗` opens the inquiry modal.
+- Minimal closing contact CTA. Header LET'S TALK navigates here.
+- The address is unconfirmed. No inquiry form or data collection is approved.
 - Footer: `UNFORM. / INDEPENDENT CREATIVE CONCEPT.` and `BACK TO TOP ↑`.
-- Inquiry modal fields: name, email, idea. All are required. Submission is intercepted. The status line reads: "Inquiry validated. This concept does not send or store your information." The initial notice reads: "Prototype only. No data will be transmitted."
-- No request is made. Browser network inspection after submitting the form showed only the document request.
+- Historical inquiry modal fields and local validation describe V1.1 only. Owner-approved R2 supersedes this behavior. No form, submission, validation, or simulated success state is allowed.
 
 ### Interaction shell
 
@@ -167,7 +175,7 @@ The V1.1+ hero is the approved revised hero. The original hero remains part of t
 - The modal is a fixed, full-viewport Royal Blue `role="dialog"` with `aria-modal="true"` and `aria-label="UNFORM experience"`.
 - Opening the modal stores the previously focused element, sets `#site.inert = true`, shows the modal, scrolls it to the top, and focuses the close button.
 - Escape closes the modal. Tab is trapped between the first and last focusable elements. Closing restores focus to the stored element and clears `inert`.
-- The modal label is reused for project details, inquiry, and the experience, so the accessible name does not describe the current content.
+- Historical V1.1 reuses a modal label for project details, inquiry, and its timed sequence. R2 retains only project details, with its independent accessibility behavior.
 
 ---
 
@@ -176,21 +184,21 @@ The V1.1+ hero is the approved revised hero. The original hero remains part of t
 | ID | Interaction | Trigger | Observed behavior | Production owner |
 | --- | --- | --- | --- | --- |
 | I-01 | Section navigation | `WORK`, `STUDIO`, `IN MOTION` buttons | Scrolls `.site` to the target offset minus 55px, smooth unless reduced motion | UNF-004 / UNF-007 |
-| I-02 | Contact | `LET'S TALK ↗`, `START A CONVERSATION ↗` | Opens the inquiry modal | UNF-007 |
-| I-03 | Campaign CTA | Hero arrow, `ENTER EXPERIENCE ↗` | Scrolls to campaign; opens the experience modal | UNF-005 / UNF-006 |
-| I-04 | Marquee | Time | 18s linear loop, no pause control | UNF-004 |
+| I-02 | Contact | `LET'S TALK ↗` | Navigates to the closing section; no form; address unconfirmed | UNF-007 |
+| I-03 | Campaign canvas | Natural document scroll | Continuous reversible full-bleed IN MOTION experience; no launcher | UNF-006A / UNF-006B |
+| I-04 | Marquee | Natural document scroll | Bounded translation, no autonomous loop or pause control | UNF-006A / UNF-006B |
 | I-05 | Editorial reveal | IntersectionObserver | `.reveal` elements transition from 25px below and transparent | UNF-004 |
 | I-06 | Horizontal gallery | Scroll, previous, next | Native snap track; buttons move 75% of the visible width | UNF-007 |
 | I-07 | Project details | Cover, arrow | Opens a project modal; no route or URL | UNF-007 |
 | I-08 | Capability accordion | Click, Enter, Space | Instant disclosure, `aria-expanded` updated, `+`/`−` swapped | UNF-007 |
-| I-09 | Concept inquiry | Submit | Local validation only; no transmission or storage | UNF-007 |
-| I-10 | Experience sequence | `ENTER EXPERIENCE ↗` | 6.5s four-state sequence inside the modal, with replay | UNF-006 |
-| I-11 | Experience replay | `REPLAY SEQUENCE` | Restarts the sequence; reduced motion shows the static final state | UNF-006 |
+| I-09 | Forms and inquiry collection | Any entry or submit control | Prohibited by owner decision | None |
+| I-10 | Timed experience playback | Historical V1.1 interaction | Superseded by continuous homepage canvas | None |
+| I-11 | Focus Mode and playback controls | Historical proposal | Removed by owner decision | None |
 | I-12 | Modal close | Close button, Escape | Restores focus, removes `inert`, hides modal | UNF-005 / UNF-007 |
 | I-13 | Progress | Scroll | Sticky 3px bar tracks document progress | UNF-004 |
 | I-14 | Back to top | Footer control | Scrolls to the top of `.site` | UNF-004 |
 
-### 5.1 Experience sequence detail
+### 5.1 Historical V1.1 sequence detail
 
 The experience modal creates 24 whiteout/orange frames inside a `400 × 350` viewBox. It runs for 6500ms and divides progress into four equal states:
 
@@ -203,7 +211,7 @@ The experience modal creates 24 whiteout/orange frames inside a `400 × 350` vie
 
 The frame group rotates through `360deg` and scales with `0.65 + 0.55 * sin(p * PI)`. The status line reads `01 / FORM` through `04 / UNFORM` with a percentage. The status label for the third state uses `MOTION` while the display text uses `MOVE.`. That mismatch exists in both reference files.
 
-These four visual states are not the production experience narrative. The production narrative has three chapters: **Nothing Stands Still**, **Break the Frame**, and **Beyond Form**. The four prototype states can inform kinetic motifs inside those chapters. Final choreography belongs to UNF-006.
+These four timed modal states are historical V1.1 behavior, not the approved experience. R2 replaces them with one continuous full-bleed homepage canvas using the V4 reference geometry. Production composition and choreography belong to UNF-006A and UNF-006B.
 
 ---
 
@@ -275,7 +283,7 @@ The original V1.1 also hides non-contact navigation links at `max-width: 420px`,
 - At 390px the field ends 62px above the tagline, so there is no collision.
 - At 1024px and 1440px the field and copy occupy separate columns.
 - The hero wordmark uses `white-space: nowrap`. At the supported 320px minimum it fits with 13px to spare. At 200% zoom or 400% reflow the effective layout width can fall below 320px and the wordmark may overflow. This needs explicit testing in UNF-005.
-- Non-contact navigation disappears at 420px or less with no replacement menu. Content remains scrollable, but `WORK`, `STUDIO`, and `IN MOTION` are unreachable from the header on small screens.
+- Historical V1.1 and V1.1+ hide non-contact navigation at 420px or less. The approved R2 prototype adds a mobile disclosure menu with all section destinations.
 
 ---
 
@@ -324,8 +332,8 @@ Declared values, computed values, and visually measured proportions are differen
 | Native horizontal snap gallery | Native scroll with visible controls, keyboard support, vertical fallback | No pinned horizontal track on narrow or reduced-motion paths |
 | Project modal | `/work/:slug` route with optional Flip transition | Real links, direct URLs, focus restoration, abort in-flight Flip |
 | Accordion `display` toggle | Disclosure with `aria-expanded`, `aria-controls`, labelled region, measured height tween | Instant under reduced motion; content reflows at 200% zoom |
-| Inquiry modal | Conceptual local form | No network, storage, cookies, analytics, or third-party provider |
-| Experience modal and 6.5s sequence | `/experience/in-motion` with three chapters | Exit, skip, static chapters, pause control, no trap |
+| Inquiry modal | No form or data collection | Minimal closing contact CTA; address remains unconfirmed |
+| Historical experience modal | Continuous homepage canvas | No Focus Mode, timed playback, mandatory entry, or standalone playback route |
 | Sticky progress bar | Route-level progress indicator | Decorative, not focusable, does not cover content |
 | Modal focus trap | Native `<dialog>` or a managed dialog | Correct accessible name per content, focus return, background inert |
 
@@ -334,9 +342,8 @@ Declared values, computed values, and visually measured proportions are differen
 - `/`
 - `/work`
 - `/work/:slug`
-- `/experience/in-motion`
 
-The prototype does not implement these routes. Project details and the experience are modals on a single page.
+The original V1.1 prototype does not implement these routes. R2 retains project detail dialogs; its IN MOTION experience is a continuous homepage canvas, with no playback modal or standalone route.
 
 ---
 
@@ -346,30 +353,30 @@ Priority: **P1** blocks acceptance or accessibility, **P2** needs a production d
 
 | Priority | Finding | Evidence | Production requirement |
 | --- | --- | --- | --- |
-| P1 | No mobile navigation at 420px or less | Non-contact links set to `display: none` | Provide an accessible mobile navigation; a fullscreen menu is not approved yet |
-| P1 | Marquee has no pause control | 18s infinite CSS animation | Visible pause/play control and a static two-line reduced-motion state |
-| P1 | Scroll handler reads layout and writes attributes on every event | `getBoundingClientRect` plus `setAttribute` in `onscroll` | Move to rAF/ScrollTrigger; batch reads and writes; measure long tasks |
-| P1 | Artwork is generated at runtime | Both hero SVGs are empty until JavaScript runs | Render frames in markup so the static composition survives script failure |
+| P1 | Mobile navigation gap in V1.1/V1.1+ | Historical references hide section links at 420px or less | R2 adds a menu disclosure; production must preserve and verify its keyboard behavior |
+| P1 | Marquee behavior | Historical V1.1 has an 18s autonomous CSS loop | Approved R2 uses bounded document-scroll movement, no control, static under reduced motion |
+| P1 | Scroll handler in V1.1/V1.1+ reads layout and writes attributes on every event | Historical `getBoundingClientRect` plus `setAttribute` in `onscroll` | R2 batches scroll work; production uses ScrollTrigger progress and measures long tasks |
+| P1 | Hero artwork generated at runtime in V1.1/V1.1+ | Historical hero SVGs are empty until JavaScript runs | R2 keeps its hero artwork in markup; production must preserve a static render |
 | P1 | ~~Typography is unvalidated~~ Resolved in UNF-004A/004B | Arial Black metrics in the tested environment; approved system implemented | Closed: specimen validation, owner approval, production `fonts.css` |
 | P1 | Focus ring can fail 3:1 on orange | `currentColor` whiteout outline on the closing section's orange field | Use Royal Blue focus on orange fields; never whiteout on orange |
-| P1 | Experience auto-plays for 6.5s without a pause control | Modal sequence | Add pause, skip, exit, and static chapters in production |
-| P2 | Accordion lacks `aria-controls` and a region | Plain `div` detail | Implement the disclosure pattern with labelled region |
-| P2 | Gallery lacks arrow-key handling and a vertical fallback | Native track and buttons only | Keyboard support, visible progress, vertical fallback |
-| P2 | SVG IDs are global | `heroobject`, `camshape`, `coverlines`, `fullshape` | Namespace or use refs; avoid duplicate IDs across routes |
-| P2 | Modal accessible name is reused | `aria-label="UNFORM experience"` for all content | Name each dialog from its heading |
-| P2 | Reduced-motion handling is partial at runtime | `red` is captured once; only the hero listens for changes | Use `gsap.matchMedia()` and re-evaluate all motion |
+| P1 | Live preference switching | R2 fresh-load reduced motion passed; switching back to full motion was intermittent in Edge mobile emulation | Mandatory live-switch regression in UNF-006B and UNF-006V |
+| P2 | Accordion semantics in V1.1/V1.1+ | Historical plain `div` detail | R2 provides labelled disclosure controls; production must retain the pattern |
+| P2 | Gallery behavior | Historical track needs arrow-key handling and a vertical fallback | R2 adds keyboard controls; production keeps keyboard access and a narrow-screen fallback |
+| P2 | SVG IDs in V1.1/V1.1+ | Historical IDs include `heroobject`, `camshape`, `coverlines`, `fullshape` | R2 namespaces generated artwork; production must avoid duplicate IDs |
+| P2 | Modal accessible name reused in V1.1/V1.1+ | Historical references use `aria-label="UNFORM experience"` for different content | R2 names the project dialog from its heading; production must retain that behavior |
+| P2 | Reduced-motion handling in the original references | V1.1 captures `red` once; only the hero listens for changes | R2 fresh-load reduced motion passed; live switching remains a production regression check |
 | P2 | 320px tagline/field overlap | Measured 15.6px vertical overlap | Adjust the field or copy in UNF-005; keep text above the field |
 | P2 | Wordmark `nowrap` at high zoom | Fixed lockup | Test 200% zoom and 400% reflow; allow a documented fallback |
-| P2 | Prototype uses an inner scroll container | `.site` at `100dvh` | Use document scroll; preserve sticky header and scroll restoration |
-| P2 | No route or URL state | Buttons and modals only | Real routes, deep links, history, focus management |
-| P2 | No skip link or route focus management | Single page | Skip link; move focus to the new heading |
-| P3 | Experience label says `MOTION` while text says `MOVE.` | Inline state arrays | Correct in UNF-006 |
-| P3 | Marquee copy is exposed twice to assistive technology | One track with two repetitions | Mark the duplicate `aria-hidden="true"` |
-| P3 | Campaign SVG text may be announced twice | SVG `<text>` plus heading | Provide a deliberate accessible name or hide decorative text |
-| P3 | Font weight 1000 is synthetic on Arial | System font stack | Use a real black weight; never synthesize bold |
-| P3 | Fixed art-stage height crops at narrow widths | `350px` / `285px` | Validate the composition at each breakpoint |
+| P2 | Inner scroll container in V1.1/V1.1+ | Historical `.site` uses `100dvh` | R2 uses document scroll; production must retain native document scrolling |
+| P2 | No project route or URL state | R2 uses homepage anchors and project detail dialogs | Production routes, deep links, history, and route focus management |
+| P2 | Route focus management | Prototype has no production route transitions | Move focus to the destination heading when production routes change |
+| P3 | Experience label says `MOTION` while text says `MOVE.` | Historical V1.1/V1.1+ inline state arrays | Superseded by the approved R2 chapter labels |
+| P3 | Marquee duplicate exposure | Historical V1.1/V1.1+ repeats copy without hiding the duplicate | R2 marks the repeated group `aria-hidden`; preserve that behavior |
+| P3 | Campaign artwork text exposure | Historical reference SVGs contain text alongside a heading | R2 marks generated artwork decorative; retain a deliberate accessible name in production |
+| P3 | Font weight 1000 synthetic on Arial | Historical V1.1/V1.1+ system font stack | R2 preserves the approved production font assets; do not synthesize weight |
+| P3 | Fixed art-stage height in V1.1/V1.1+ | Historical `350px` / `285px` stage | R2 has separate responsive canvas sizing; validate the production composition at each breakpoint |
 
-Prototype limitations are not defects in the React scaffold. The scaffold is a checkpoint screen with no production sections, so these findings describe the reference implementation and future production work.
+These findings distinguish historical V1.1/V1.1+ limitations from R2 verification gaps and production follow-up. They do not describe implemented production sections, which remain out of scope.
 
 ---
 
@@ -387,27 +394,27 @@ Prototype limitations are not defects in the React scaffold. The scaffold is a c
 | No hero pinning | Current direction | Brief; no pin in the source |
 | Solid Royal Blue navigation | Approved reference treatment | Both prototypes |
 | Adaptive section-based navigation colors | Not approved, future proposal | Not in either reference |
-| Fullscreen mobile navigation | Not approved, future proposal | Not in either reference |
+| Mobile navigation pattern | Owner-approved prototype treatment | R2 disclosure menu with section destinations and keyboard dismissal |
 | Production font families | **Approved and shipped** | UNF-004A specimen validation and owner approval; implemented in UNF-004B |
 | Grid measurements and breakpoints | Provisional | Extracted evidence, not production locks |
-| Mobile navigation design | Pending | Gap in the reference |
-| Three production experience chapters | Approved narrative | `MOTION.md`; not implemented |
-| Four prototype experience states | Reference motif | Experience modal; not the final narrative |
-| Project and experience routes | Proposed production architecture | `ARCHITECTURE.md` |
+| Production mobile navigation integration | Pending | Preserve the R2 disclosure menu and test its keyboard behavior |
+| Continuous homepage IN MOTION canvas | Owner-approved | V4.1-R2 prototype |
+| Exact IN MOTION geometry | Owner-approved reference | 24 persistent rectangles from V4 full-bleed HTML |
+| Project detail routes | Proposed production architecture, retained | `/work/:slug`; independent of removed playback |
+| Standalone experience route or Focus Mode | Removed | Latest owner decision |
 | Pinned horizontal gallery | Not approved | Native scroll is the current proposal |
-| Inquiry flow transmits data | Rejected | Conceptual only; no transmission |
+| Any inquiry form or data collection | Prohibited | Latest owner decision |
 
 ---
 
 ## 12. Open questions
 
 1. The approved direction names a top-edge crop, but the resolved static source leaves a 61–224px gap below the hero top at the tested widths. UNF-005 needs an owner decision if a stronger static crop is required.
-2. The mobile header hides `WORK`, `STUDIO`, and `IN MOTION`. What replaces them, and does the owner approve a fullscreen menu for UNF-007?
+2. Production must preserve the R2 mobile menu toggle, section destinations, and Escape-to-close behavior.
 3. ~~The prototype's Arial Bold look is the visual target. UNF-004 must decide whether Archivo Black at 400 matches its cap height, stem width, and counters without synthetic bold.~~ Resolved in UNF-004A/004B: Archivo Black 400 is approved on the lockup-width direction; the ~4.35% cap-height difference from the measured reference face is documented and accepted.
 4. Do the prototype navigation labels (`WORK`, `STUDIO`, `IN MOTION`, `LET'S TALK ↗`) remain the production labels, or do they map to the route set and section names?
-5. Should the hero opening replay after returning from a project or the experience? The reference has no router; the production documents currently say no repeated entrance animations.
-6. Should the four-state experience motif survive inside the three-chapter narrative, and in what form? UNF-006 owns this.
-7. Should the 320px tagline/field overlap be resolved by changing the field box, the tagline width, or both?
+5. Production usability verification of the approved responsive scroll travel belongs to UNF-006B.
+6. Should the 320px tagline/field overlap be resolved by changing the field box, tagline width, or both?
 
 ---
 
@@ -427,8 +434,8 @@ Browser observation:
 - Hero composition, wordmark fit, field bounds, right crop, top gap, copy positions, and navigation visibility measured from layout boxes.
 - Opening animation durations, delays, and easing read from the running animations.
 - Scroll transformation sampled at 0, 25, 50, and 100 percent, then returned to 0. The initial transform was restored exactly.
-- Accordion, gallery next, inquiry modal, form submission, focus trap, Escape close, focus restoration, and experience sequence exercised.
-- Network inspection after inquiry submission showed only the document request.
+- Historical V1.1 accordion, gallery, inquiry modal, local form submission, focus trap, Escape close, focus restoration, and timed sequence were exercised during the original reference review. These observations are historical and do not authorize those superseded experiences.
+- The approved R2 prototype removes forms, Focus Mode, timed playback, and marquee controls.
 - Console errors: none from the reference pages.
 
 Not performed:
@@ -436,7 +443,8 @@ Not performed:
 - Cross-browser rendering (Firefox, Safari, iOS Safari).
 - Real device testing.
 - Screen reader testing.
-- Reduced-motion rendering through an emulated media preference. The reduced-motion behavior recorded here is source-derived.
+- Reduced-motion rendering through an emulated media preference for these original V1.1 files. The reduced-motion behavior recorded here is source-derived.
+- This log documents the historical V1.1/V1.1+ comparison only. R2 browser verification and its limitations are recorded in `PROTOTYPE-V41-VERIFICATION.md`.
 - Performance traces, frame-rate measurement, Lighthouse, or Core Web Vitals.
 - Visual glyph comparison against the production candidates.
 - Any production implementation.

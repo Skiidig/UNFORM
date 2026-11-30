@@ -12,7 +12,7 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
-**Checkpoint UNF-005V, Final Signature Hero Integration & Visual Verification.** Verified locally and pending owner approval; evidence is recorded in [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md). The root route renders the production hero with the approved 1.31-second opening sequence and the reversible FORM / DEFORM / REFORM scroll transformation, plus the owner-approved wordmark clearance refinement that keeps the Nitro Orange period about 2% from the right edge.
+**Checkpoint UNF-006P-C, final prototype reference lock.** UNF-006P, R1, and R2 are owner-approved. The prototype remains development-only. Verification scope and limitations are in [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md). Production still contains only the existing UNF-005 hero and navigation shell beyond its motion and visual foundations.
 
 Earlier checkpoints are complete: UNF-004A (typography direction, owner-approved), UNF-004B (production visual foundation), UNF-004V (final visual foundation verification, evidence in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md)), and UNF-005A/005B (static hero composition and choreography).
 
@@ -28,9 +28,9 @@ The repository currently contains:
 - Seven production motion modules under `src/motion/` (GSAP registration, scroll runtime, motion preferences, scroll abstraction, and two lifecycle hooks).
 - Development-only diagnostics: the motion harness at `/motion-dev.html`, the UNF-004A typography specimen at `/typography-dev.html`, and the UNF-004B visual foundation specimen at `/foundation-dev.html`.
 
-The rest of the homepage is **not** implemented. There is no marquee, manifesto, IN MOTION campaign, selected work gallery, capability accordion, inquiry flow, immersive experience, or production route tree. Navigation destinations are inert placeholders: the header labels and the hero CTA carry no href and no action until UNF-007 ships real routes and the UNF-006 experience exists. Because nothing follows the hero yet, the document is shorter than the scroll transformation's full range; the `p = 1` state is reachable only through a test fixture.
+The rest of the homepage is **not** implemented in production. The approved development prototype is available at [`unform-v4.1-dev.html`](http://127.0.0.1:5176/unform-v4.1-dev.html). It defines the homepage composition as a visual and behavioral reference. It has no Focus Mode or form. The contact address remains unconfirmed. Production work awaits UNF-006A, UNF-006B, UNF-006V, and UNF-007 approval.
 
-The V1.1+ prototype is the authoritative hero reference and was compared against the production hero at 1920, 1440, 1024, 768, 390, and 320 CSS pixels. The original V1.1 remains authoritative for the other homepage sections. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md), [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md), [`docs/DESIGN.md`](docs/DESIGN.md), and [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md).
+The production hero and V1.1+ govern the hero. The V4 HTML governs exact IN MOTION geometry. The approved V4.1-R2 prototype governs the rest of the final homepage treatment; V1.1 supplies content not superseded by later decisions. See [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) and [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md).
 
 ---
 
@@ -103,7 +103,7 @@ The development server defaults to `http://localhost:5173`.
 
 The diagnostics are development tooling. They are excluded from the production build and must not be treated as product pages.
 
-The current screen is the hero checkpoint: one hero section with its choreography, a navigation shell with pending destinations, and a labelled checkpoint strip that stands in for the missing sections. It is not the homepage.
+The current production screen is the hero checkpoint. The approved V4.1-R2 development prototype presents the planned homepage for reference; it is not wired into production.
 
 ---
 
@@ -116,6 +116,7 @@ The current screen is the hero checkpoint: one hero section with its choreograph
 | [`docs/MOTION.md`](docs/MOTION.md) | Motion philosophy, sequence specifications, GSAP and Lenis plans, reduced motion, lifecycle, performance |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Verified environment, stack, dependency boundaries, routes, content models, testing, risks |
 | [`docs/PROTOTYPE-REFERENCE.md`](docs/PROTOTYPE-REFERENCE.md) | Reference hierarchy, checksums, section and interaction inventory, V1.1 versus V1.1+ comparison, prototype-to-production mapping, risks |
+| [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md) | Approved R2 reference lock, browser verification scope, checksums, and limitations |
 | [`docs/HERO-SPEC.md`](docs/HERO-SPEC.md) | Approved revised hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria |
 | [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md) | UNF-004V verification record: font payload, lockup measurements, responsive and accessibility results, production isolation |
 | [`docs/HERO-VERIFICATION.md`](docs/HERO-VERIFICATION.md) | UNF-005V verification record: source review, opening and scroll measurements, lifecycle and failure tests, font loading, responsive comparison, build sizes, limitations |
@@ -129,6 +130,10 @@ Read `AGENTS.md` before making changes.
 | --- | --- | --- |
 | `references/UNFORM-prototype-v1.1.html` | Authoritative reference for the marquee, manifesto, IN MOTION campaign, selected work, capabilities, and closing | `D55E4986CD489CB2EEBD9B14B0E4DF20FD195C8F6631063176B3E24416EE240A` |
 | `references/UNFORM-v1.1-plus-hero.html` | Authoritative reference for the revised hero | `5F06A808F8F66CD9E53DEE1DFF990B0672F1FEB2EA54678B85314BA474FE5E2F` |
+| `references/UNFORM-v4-fullbleed-reference.html` | Authoritative IN MOTION geometry | `BEF4FA27A99CA52DACD1769FC2FF69708E8B349B602927DC9FC0DB164FE73AE0` |
+| `unform-v4.1-dev.html` | Approved R2 homepage prototype | SHA-256 in `docs/PROTOTYPE-REFERENCE.md` |
+| `dev/prototype-v41/prototype.css` | Approved R2 prototype styles | SHA-256 in `docs/PROTOTYPE-REFERENCE.md` |
+| `dev/prototype-v41/prototype.js` | Approved R2 prototype behavior | SHA-256 in `docs/PROTOTYPE-REFERENCE.md` |
 
 The reference files are visual and behavioral evidence. Do not edit them, and do not treat their inline JavaScript as production architecture.
 
@@ -140,14 +145,17 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | --- | --- | --- |
 | UNF-001 | Creative Direction | Conceptually complete |
 | UNF-002 | Project Initialization & Design Specification | Complete |
-| UNF-002R | Approved Prototype Reconciliation & Hero Specification | Complete pending owner approval |
-| UNF-003 | Motion Foundation | Complete pending owner approval |
-| UNF-004 | Visual Foundation | UNF-004A complete (typography approved); UNF-004B implemented; UNF-004V verification complete pending owner approval |
-| UNF-005 | Signature Hero | UNF-005A/005B implemented; UNF-005V verification complete pending owner approval |
-| UNF-006 | IN MOTION Experience | Not started |
-| UNF-007 | Functional Experience | Not started |
-| UNF-008 | Art Direction Polish | Not started |
-| UNF-009 | QA & Release | Not started |
+| UNF-002R | Approved Prototype Reconciliation & Hero Specification | Complete |
+| UNF-003 | Motion Foundation | Complete |
+| UNF-004 | Visual Foundation | UNF-004A approved; UNF-004B implemented; UNF-004V approved |
+| UNF-005 | Signature Hero | UNF-005A/005B implemented; UNF-005V approved |
+| UNF-006P | Homepage prototype, including R1 and R2 | Approved |
+| UNF-006A | Production Composition | Awaiting approval; not started |
+| UNF-006B | Kinetic Choreography | Awaiting approval; not started |
+| UNF-006V | Independent Verification | Awaiting approval; not started |
+| UNF-007 | Remaining Functional Experience | Awaiting approval; not started |
+| UNF-008 | Art Direction Polish | Awaiting approval; not started |
+| UNF-009 | QA & Release | Awaiting approval; not started |
 
 Do not begin a checkpoint without explicit owner approval.
 
