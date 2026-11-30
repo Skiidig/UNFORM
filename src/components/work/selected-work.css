@@ -88,12 +88,22 @@
 }
 
 .project {
+  position: relative;
   flex: 0 0 75%;
   min-width: 0;
   scroll-snap-align: start;
 }
 
+/*
+ * One empty overlay anchor per card — UNF-009. The cover lettering is visible
+ * but decorative, so keeping it outside the link lets the accessible name name
+ * the project instead of reading the artwork. The overlay still covers the
+ * whole card, so pointer, keyboard, and focus behaviour are unchanged.
+ */
 .project__link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   display: block;
   color: inherit;
   text-decoration: none;
@@ -182,8 +192,8 @@
   stroke-width: 1.4;
 }
 
-.project__link:focus-visible .project__open,
-.project__link:active .project__open {
+.project:has(.project__link:focus-visible) .project__open,
+.project:has(.project__link:active) .project__open {
   background-color: var(--unf-nitro-orange);
   color: var(--unf-royal-blue);
 }
@@ -239,7 +249,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project__link:hover .project__open {
+  .project:has(.project__link:hover) .project__open {
     background-color: var(--unf-nitro-orange);
     color: var(--unf-royal-blue);
   }
@@ -266,11 +276,11 @@
     transform-origin: 58% 42%;
   }
 
-  .project__link:focus-visible .project__title {
+  .project:has(.project__link:focus-visible) .project__title {
     transform: translateX(5px);
   }
 
-  .project__link:is(:focus-visible, :active) .project__open svg {
+  .project:has(.project__link:is(:focus-visible, :active)) .project__open svg {
     transform: translate(3px, -3px);
   }
 
@@ -294,15 +304,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .project__link:hover .project__art {
+  .project:has(.project__link:hover) .project__art {
     transform: translate(-1.6%, 1%) scale(1.075);
   }
 
-  .project__link:hover .project__title {
+  .project:has(.project__link:hover) .project__title {
     transform: translateX(5px);
   }
 
-  .project__link:hover .project__open svg {
+  .project:has(.project__link:hover) .project__open svg {
     transform: translate(3px, -3px);
   }
 

@@ -33,7 +33,8 @@ The production homepage contains the signature hero and navigation shell, kineti
 - Implemented: UNF-007B, capability accordion, closing contact stage and footer, production MENU disclosure, cross-route section anchors, and the measured sticky-header offset. See `docs/ARCHITECTURE.md` §6.8.
 - Completed: UNF-007V, browser-capable integration verification and local closure. Six defects (Selected Work controls and end snap, same-path history restoration, header arrow, project artwork width, mobile title break, `/work` heading order) were fixed and re-verified. See [the functional verification record](docs/FUNCTIONAL-VERIFICATION.md).
 - Approved: UNF-008 and UNF-008R, cinematic motion refinement (hero assembly, pausable marquee loop, masked manifesto and closing type, refined IN MOTION curves and wipes, editorial and route entrances, and control timings). Implementation committed locally; timing and easing are recorded in `docs/MOTION.md`.
-- Next: UNF-009, QA & Release, pending explicit owner approval.
+- Prepared: UNF-009, release candidate. Static metadata, `robots.txt`, favicon, SPA deep-link behavior, static-asset access, and the gallery/marquee label-in-name fixes are verified on the production build. Release configuration still requires the host, domain, canonical/social preview assets, and the contact address. See `docs/RELEASE-VERIFICATION.md`.
+- Next: owner release authorization, production host configuration, and deployment. UNF-009 does not deploy.
 
 Checkpoint sequence:
 
@@ -50,7 +51,7 @@ Checkpoint sequence:
 11. UNF-007, remaining functional experience (UNF-007A, UNF-007B).
 12. UNF-007V, functional verification and local closure.
 13. UNF-008 and UNF-008R, cinematic motion refinement (owner-approved).
-14. UNF-009, QA & Release.
+14. UNF-009, release readiness (local release candidate prepared; no deployment).
 
 ## 3. Authority and Precedence
 
@@ -305,6 +306,7 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - Reduced-motion users get the same content, navigation, and actions without the full animated experience.
 - The development harness (`/motion-dev.html`, `dev/motion/`) is diagnostic tooling. Do not import it from `src/` and do not turn it into a general test framework.
 - The homepage marquee is a seamless constant-speed loop (50 px/s in UNF-008R) over one measured repeat. The whole strip is a keyboard-operable pause/resume control; the loop stops while paused, offscreen, or while the document is hidden, and reduced motion shows the static readable statement. No other autonomous ambient loop is approved.
+- The marquee and Selected Work cards use empty overlay controls: the visible strip/cover text stays outside the control so the accessible name names the action or project, not decorative lettering. Keep their card/strip states on `:has(.marquee__button…)` / `:has(.project__link…)` rather than moving the overlay.
 - The horizontal gallery needs keyboard controls and a vertical fallback.
 - IN MOTION is one continuous full-bleed homepage canvas. No Focus Mode, playback surface, or mandatory entry exists.
 - IN MOTION uses 24 persistent rectangles: nested formation, expansion, fragmentation, and a responsive 6×4 reconstruction. All palette plates share geometry. Preserve sharp diagonal color wipes, monumental kinetic typography, desktop cropping with responsive protection, reversible scroll motion, and subtle pointer interaction.
@@ -330,6 +332,9 @@ UNF-003 is implemented. These rules remain mandatory for all motion work:
 - `docs/PROTOTYPE-V41-VERIFICATION.md` records the approved V4.1-R2 prototype lock and verification.
 - `docs/IN-MOTION-VERIFICATION.md` records the UNF-006V static checks, UNF-006V-R1 browser smoke test, and remaining QA gaps.
 - `docs/FUNCTIONAL-VERIFICATION.md` records the UNF-007V browser verification: viewports, functional integration results, confirmed defects and fixes, static validation, and remaining release-level QA limitations.
+- `docs/RELEASE-VERIFICATION.md` records the UNF-009 release readiness review: metadata and crawl files, deep links and SPA fallback behavior, accessibility fixes, production-build browser measurements, and remaining deployment requirements.
+- `public/robots.txt`, `public/favicon.svg`: static crawl policy and browser icon, copied unchanged into the production build.
+- `src/router/useRouteTransition.ts` also keeps `og:title`, `og:description`, and their Twitter counterparts in step with each route.
 - `docs/HERO-SPEC.md`: approved V1.1+ hero composition, artwork geometry, opening and scroll choreography, reduced motion, production strategy, UNF-005 acceptance criteria.
 - `src/motion/gsap.ts`: the only GSAP plugin registration point.
 - `src/motion/motionPreferences.ts`, `src/motion/useMotionPreference.ts`: shared `prefers-reduced-motion` store and React binding.

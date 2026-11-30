@@ -90,7 +90,7 @@ export function routeTitle(route: Route): string {
 export function routeDescription(route: Route): string {
   switch (route.kind) {
     case 'home':
-      return 'UNFORM is an independent digital and creative studio: kinetic brutalism, Swiss editorial and digital avant-garde. Form is temporary.'
+      return 'UNFORM is a fictional independent digital and creative studio: kinetic brutalism, Swiss editorial and digital avant-garde. Form is temporary.'
     case 'work':
       return 'Selected work from UNFORM: three self-initiated concept studies in form, signal and transformation.'
     case 'project': {

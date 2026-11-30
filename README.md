@@ -12,6 +12,8 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ## Current Status
 
+**UNF-009, release readiness: a production release candidate is prepared, verified on the production build, and committed locally. It is not deployed.** Metadata, `robots.txt`, the favicon, deep links, SPA fallback behavior, static-asset access, and the gallery/marquee label-in-name fixes were verified in Chromium at 1440×900 and 390×844. Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0 with no failing audits on `/` and `/work`. The owner must still supply the production host, canonical domain, social preview image, and contact address; see [`docs/RELEASE-VERIFICATION.md`](docs/RELEASE-VERIFICATION.md).
+
 **UNF-008 and UNF-008R cinematic motion refinement are implemented, owner-approved, and committed locally.** See the [current timing and easing](docs/MOTION.md#unf-008r-timing-and-easing) and [UNF-008 choreography record](docs/MOTION.md#unf-008-production-choreography).
 
 **Checkpoint UNF-007V, functional verification and local closure (PASS).** UNF-007A and UNF-007B are complete: Selected Work with the `/work` and `/work/:slug` routes on the native History API, the THINK. / MAKE. MOVE. capability accordion, the closing contact stage, the production MENU disclosure below 700px, cross-route section anchors, and the measured sticky-header offset. UNF-007V verified the whole experience in Chromium at 1440×900, 1280×800, 390×844, and 320×640, and fixed six confirmed defects (Selected Work controls and end snap, same-path history restoration, the header arrow, project artwork width, the mobile project title break, and the `/work` heading order). Static validation passes. Evidence and remaining QA limitations are in [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md). The owner-approved R2 reference remains development-only; see [`docs/PROTOTYPE-V41-VERIFICATION.md`](docs/PROTOTYPE-V41-VERIFICATION.md) for the reference lock.
@@ -29,6 +31,7 @@ The repository currently contains:
 - The native-History router (`src/router/`) and the page components in `src/pages/` for `/`, `/work`, `/work/:slug`, and the not-found route, including the queued cross-route anchor hand-off (`src/router/anchor.ts`, `useAnchorScroll.ts`) and the measured header offset (`src/components/navigation/headerOffset.ts`).
 - Nine self-hosted WOFF2 files with SIL OFL 1.1 license texts in `public/fonts/`.
 - The three-color token foundation.
+- `public/robots.txt` and `public/favicon.svg`, copied unchanged into the production build.
 - The design, motion, and architecture specifications.
 - The approved V1.1 and V1.1+ prototype references.
 - Production motion modules under `src/motion/` for registration, scroll, motion preferences, lifecycle, and scoped editorial reveals.
@@ -109,7 +112,7 @@ The development server defaults to `http://localhost:5173`.
 
 The diagnostics are development tooling. They are excluded from the production build and must not be treated as product pages.
 
-The current production screen is the hero checkpoint. The approved V4.1-R2 development prototype presents the planned homepage for reference; it is not wired into production.
+The production build serves the homepage at `/`, the work index at `/work`, the three project routes at `/work/:slug`, and the NOT FOUND route for anything else. The approved V4.1-R2 development prototype remains a reference; it is not part of the production build.
 
 ---
 
@@ -129,6 +132,7 @@ The current production screen is the hero checkpoint. The approved V4.1-R2 devel
 | [`docs/MOTION-VERIFICATION.md`](docs/MOTION-VERIFICATION.md) | UNF-003V verification record: scenarios, resource counts, defects, production isolation, bundle sizes, NOT RUN checks |
 | [`docs/IN-MOTION-VERIFICATION.md`](docs/IN-MOTION-VERIFICATION.md) | UNF-006V verification record: source review, executed geometry invariants, static validation results, NOT RUN browser checks, carried-forward QA gaps |
 | [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md) | UNF-007V verification record: browser viewports, functional integration results, confirmed defects and fixes, validation, remaining release-level QA limitations |
+| [`docs/RELEASE-VERIFICATION.md`](docs/RELEASE-VERIFICATION.md) | UNF-009 release record: metadata and crawl files, deep links and SPA fallback, accessibility fixes, production-build measurements, deployment requirements, and NOT RUN checks |
 
 Read `AGENTS.md` before making changes.
 
@@ -165,7 +169,7 @@ The reference files are visual and behavioral evidence. Do not edit them, and do
 | UNF-007B | Remaining Functional Experience | Implemented and browser-verified in UNF-007V |
 | UNF-007V | Functional Experience Verification | PASS: browser checks, defect fixes, and static validation recorded in `docs/FUNCTIONAL-VERIFICATION.md` |
 | UNF-008 | Motion & Art Direction | Owner-approved; UNF-008 and UNF-008R implemented and committed |
-| UNF-009 | QA & Release | Awaiting approval; not started |
+| UNF-009 | QA & Release | Release candidate prepared and verified on the production build; awaiting owner host/domain configuration and deployment authorization |
 
 Do not begin a checkpoint without explicit owner approval.
 
@@ -207,9 +211,9 @@ UNF-005V motion verification, measured in the browser on the application root:
 - Wordmark clearance: 2.04% at 1920, 1440, 1024, 768, and 390, 2.02% at 320; 93.86% glyph run; no clipping and no horizontal overflow at any width.
 - Performance: on the local production preview at 1440 × 900, FCP 148ms, LCP 932ms, CLS 0, and no long tasks during the opening or a full document scroll; a 4× CPU-throttled run measured FCP 100ms, LCP 956ms, CLS 0. These are lab measurements on one machine, not field data.
 
-The current document is shorter than the hero's scroll range (the remaining homepage sections do not exist), so the production page reaches p ≈ 0.263. The full range was verified with a temporary runtime spacer that was removed afterward; nothing was added to the repository. Real keyboard traversal was exercised with CDP key events (skip link → logo → CTA), and focus outlines were measured. Whole-hero remount, real browser zoom, real-device rendering, and a physical OS reduced-motion change remain documented limitations.
+UNF-005V measured the hero in a hero-only document; the full homepage now exercises the complete scroll range, and the whole-document behavior is recorded in [`docs/IN-MOTION-VERIFICATION.md`](docs/IN-MOTION-VERIFICATION.md) and [`docs/FUNCTIONAL-VERIFICATION.md`](docs/FUNCTIONAL-VERIFICATION.md). Real keyboard traversal was exercised with CDP key events (skip link → logo → CTA), and focus outlines were measured. Whole-hero remount, real browser zoom, real-device rendering, and a physical OS reduced-motion change remain documented limitations.
 
-Lighthouse on the application root reports accessibility 1.0 and best practices 1.0 (SEO 0.8 because `robots.txt` does not exist). These are not performance or real-device claims.
+UNF-009 ran Lighthouse on the production preview: `/` and `/work` each report Accessibility 1.0, Best Practices 1.0, and SEO 1.0 with no failing audits. `robots.txt` is served as `text/plain`, the text social metadata matches each route, and unknown paths render the in-app NOT FOUND route. UNF-009 browser measurements at 1440×900 and 390×844 are in [`docs/RELEASE-VERIFICATION.md`](docs/RELEASE-VERIFICATION.md). These are lab measurements on one machine, not performance or real-device claims.
 
 ---
 

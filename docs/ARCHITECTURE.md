@@ -235,9 +235,9 @@ Canonical slugs:
 ### 6.3 Metadata
 
 - Each route sets a unique `document.title` and meta description.
-- Open Graph and social metadata are added when final artwork exists.
-- The canonical URL depends on the deployment target, which is not decided.
-- No fabricated canonical domain.
+- UNF-009 ships text social metadata in `index.html` (`og:type`, `og:site_name`, `og:title`, `og:description`, `twitter:card`, `twitter:title`, `twitter:description`). `useRouteTransition` keeps the title and both descriptions in step with the active route.
+- The canonical URL, `og:url`, and a social preview image depend on the deployment target and final artwork, which are not decided. No fabricated canonical domain or preview image is shipped.
+- `public/robots.txt` and `public/favicon.svg` are static files, copied to the root of the production build. `robots.txt` deliberately declares no Sitemap because the origin is unknown.
 
 ### 6.4 Deep linking
 
@@ -596,15 +596,22 @@ No test framework is installed as of UNF-003V. Do not claim test coverage.
 
 ## 16. Static Deployment Considerations
 
-- The site is a static SPA. The host must rewrite unknown paths to `index.html`.
+- The site is a static SPA. The host must rewrite extensionless paths to `index.html` and must keep real files (`/assets/*`, `/fonts/*`, `/robots.txt`, `/favicon.svg`) served directly.
 - Hashed assets can be cached long-term. `index.html` must not be cached aggressively.
 - Fonts are served same-origin to avoid CORS and privacy dependencies.
 - No server runtime, API routes, or environment secrets are required.
 - A strict Content Security Policy is desirable once asset origins are final.
 - Deployment target, domain, and URL are undecided. Do not invent them.
-- No deployment is performed in UNF-002R.
+- No deployment is performed as part of UNF-009.
 
-If search visibility becomes a requirement, prerendering or static generation needs a separate decision. A client-rendered SPA with route metadata is the current proposal.
+Release configuration still required from the owner:
+
+1. The host and production origin (domain), which also determines the canonical URL, `og:url`, and the `Sitemap:` line in `robots.txt`.
+2. A host rewrite rule for client routes (`/work`, `/work/:slug`) that does not shadow real static files. Typical equivalents: a `/* → /index.html 200` rewrite (Netlify/Vercel-style), `try_files $uri /index.html` (nginx), or an SPA fallback rule (Apache).
+3. A decision on true 404 status. A generic SPA rewrite returns `200` for unknown paths and renders the in-app NOT FOUND page. A real `404` needs host-level route mapping or prerendering, which has not been approved.
+4. A social preview image and, if supplied, the confirmed contact address. The closing contact block stays a non-interactive placeholder until then.
+
+If search visibility becomes a requirement, prerendering or static generation needs a separate decision. A client-rendered SPA with route metadata is the current proposal. The UNF-009 record is [`RELEASE-VERIFICATION.md`](RELEASE-VERIFICATION.md).
 
 ---
 
@@ -633,7 +640,7 @@ If search visibility becomes a requirement, prerendering or static generation ne
 | Reduced-motion media emulation | OS-level preference flips cannot be scripted from the design tools | CDP media emulation used on the production build; OS setting left untouched. Real-device OS switching remains untested |
 | Pinned horizontal gallery | Keyboard, reflow, and mobile problems | Native scroll first; pin only with approval and fallbacks |
 | IN MOTION canvas complexity | Poor mobile performance | Measure the 24-form synchronized canvas on a mid-range device and retain a static reduced path |
-| SPA deep links | 404 on static hosts | Host rewrite and direct-entry tests |
+| SPA deep links | Unknown paths return the app shell with a `200` status on a generic rewrite | Host rewrite and direct-entry tests pass on the preview build; true `404` status remains a host decision |
 | Contact address | Unconfirmed | Use minimal closing contact surface; do not invent an address |
 | Font licensing | Legal exposure | Resolved for fonts: OFL-1.1 texts ship in `public/fonts/`, source and date recorded in `public/fonts/README.md`; no untrusted binaries |
 | Contrast limits | Orange combinations fail | Royal Blue text on orange; no orange text on Whiteout |

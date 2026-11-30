@@ -9,6 +9,23 @@ import {
 } from './navigate'
 import { routeDescription, routeKey, routeTitle, type Route } from './routes'
 
+type MetaAttribute = 'name' | 'property'
+
+/** Creates or updates one head meta tag. Head writes stay outside React state. */
+function setMeta(attribute: MetaAttribute, key: string, content: string): void {
+  let meta = document.head.querySelector<HTMLMetaElement>(
+    `meta[${attribute}="${key}"]`,
+  )
+
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.setAttribute(attribute, key)
+    document.head.append(meta)
+  }
+
+  meta.content = content
+}
+
 /**
  * Route-scoped transitions — UNF-007A.
  *
@@ -26,7 +43,11 @@ import { routeDescription, routeKey, routeTitle, type Route } from './routes'
  *     prevented from scrolling, so it cannot fight the offset above.
  *   - The new page title is written to the polite live region, so an in-page
  *     navigation is announced. The region is a bare node owned by the shell;
- *     writing text into it is a DOM update, not a render.
+ *     writing text into it is a DOM update, not a render. The document title,
+ *     meta description, and text social metadata are updated in the same pass
+ *     so a shared link and a browser tab describe the route that is showing.
+ *     There is no canonical URL or preview image until the host and final
+ *     artwork exist.
  *   - ScrollTrigger is refreshed for the new document height. Section contexts
  *     are already torn down by their own unmount cleanup; this only re-measures.
  *
@@ -73,16 +94,11 @@ export function useRouteTransition(
 
   useLayoutEffect(() => {
     document.title = title
-
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.name = 'description'
-      document.head.append(meta)
-    }
-
-    meta.content = description
+    setMeta('name', 'description', description)
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', description)
+    setMeta('name', 'twitter:title', title)
+    setMeta('name', 'twitter:description', description)
   }, [description, title])
 
   useLayoutEffect(() => {

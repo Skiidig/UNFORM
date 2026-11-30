@@ -124,17 +124,15 @@ export function KineticMarquee({ headerRef }: { readonly headerRef: RefObject<HT
   }
 
   return (
-    <section className="marquee u-surface--orange" aria-label="Studio statement" ref={rootRef}>
+    <section
+      className="marquee u-surface--orange"
+      aria-label="Studio statement"
+      data-paused={paused}
+      ref={rootRef}
+    >
       <p className="u-sr-only" id={statementId}>{PHRASES.join('. ')}.</p>
       <p className="marquee__static" aria-hidden="true"><MarqueeGroup /></p>
-      <button
-        className="marquee__button"
-        type="button"
-        aria-label="Pause marquee"
-        aria-describedby={statementId}
-        aria-pressed={paused}
-        onClick={togglePlayback}
-      >
+      <div className="marquee__row">
         <span className="marquee__viewport">
           <span className="marquee__track"><MarqueeGroup /></span>
         </span>
@@ -144,7 +142,21 @@ export function KineticMarquee({ headerRef }: { readonly headerRef: RefObject<HT
           </svg>
           <span>{paused ? 'RESUME' : 'PAUSE'}</span>
         </span>
-      </button>
+      </div>
+      {/*
+        * The visible statement stays outside the control so the button's
+        * accessible name is the action, not the repeated strip copy. The empty
+        * overlay keeps the whole strip clickable and keyboard-operable,
+        * matching the approved behaviour (UNF-009).
+        */}
+      <button
+        className="marquee__button"
+        type="button"
+        aria-label={paused ? 'Resume marquee' : 'Pause marquee'}
+        aria-describedby={statementId}
+        aria-pressed={paused}
+        onClick={togglePlayback}
+      />
     </section>
   )
 }

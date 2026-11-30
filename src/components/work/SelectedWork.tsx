@@ -249,33 +249,42 @@ export function SelectedWork({
                 cardRefs.current[index] = element
               }}
             >
+              {/*
+                * The whole card is one route link. The anchor itself is an
+                * empty overlay so the cover artwork and its visible lettering
+                * stay outside the control: WCAG 2.5.3 asks a control's
+                * accessible name to contain the text visible inside it, and
+                * naming the decorative cover copy makes the link unreadable.
+                * The overlay keeps the full card clickable and focusable; the
+                * name stays short and includes the project title. Card
+                * interaction styles key off `:has(.project__link…)` in CSS.
+                */}
+              <div className="project__cover">
+                <div className="project__art">
+                  <ProjectArtwork slug={project.slug} />
+                </div>
+                <span className="project__index u-micro" aria-hidden="true">
+                  {project.index}
+                </span>
+              </div>
+              <div className="project__row">
+                <div>
+                  <CardTitle className="project__title">{project.title}</CardTitle>
+                  <span className="project__meta u-micro">
+                    {project.discipline} / {project.index}
+                  </span>
+                </div>
+                <span className="project__open" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
               <Link
                 className="project__link"
                 href={`/work/${project.slug}`}
                 aria-label={`View ${projectLabel(project)} project details`}
-              >
-                <div className="project__cover">
-                  <div className="project__art">
-                    <ProjectArtwork slug={project.slug} />
-                  </div>
-                  <span className="project__index u-micro" aria-hidden="true">
-                    {project.index}
-                  </span>
-                </div>
-                <div className="project__row">
-                  <div>
-                    <CardTitle className="project__title">{project.title}</CardTitle>
-                    <span className="project__meta u-micro">
-                      {project.discipline} / {project.index}
-                    </span>
-                  </div>
-                  <span className="project__open" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17 17 7M8 7h9v9" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
+              />
             </article>
           ))}
         </div>
