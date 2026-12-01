@@ -1,6 +1,6 @@
 # UNFORM
 
-> **Signal / Form (SF-004C).** This experimental branch contains the owner-approved digital art experience. See the [Signal / Form milestone and preview guide](docs/SIGNAL-FORM.md). The rest of this README records the preserved V1 baseline.
+> **Signal / Form (SF-005).** This experimental branch contains the owner-approved digital art experience, now at release readiness. The production build is verified and not deployed. See the [Signal / Form milestone, release summary, and preview guide](docs/SIGNAL-FORM.md). The rest of this README records the preserved V1 baseline.
 
 UNFORM is a fictional independent digital and creative studio. The site is a premium, motion-first editorial experience built around one idea: **Form is temporary.**
 
@@ -12,7 +12,43 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 ---
 
-## Current Status
+## Signal / Form — Release Summary (SF-005)
+
+Signal / Form is the production entry point on this branch. It is a single-page digital art experience based on the owner-approved R1 reference (`references/UNFORM-Signal-Form-R1.html` in the original UNFORM worktree). The approved V1 studio site remains in the repository as a preserved baseline and is outside this production entry point.
+
+| Area | Release state |
+| --- | --- |
+| Creative direction | Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde. Ink `#111111`, paper `#F0EEE8`, and signal orange `#FF5100`; monumental display type, sharp edges, and procedural line artwork. |
+| Stack | React 19.3.1, Vite 8.4.0, TypeScript 5.9.3, GSAP 3.15.1 with ScrollTrigger, Lenis 1.3.29, Canvas 2D, CSS, and the Web Animations API. npm only. |
+| Experience | One page in six movements: Opening, Manifesto, IN MOTION, Experiments, Interlude, Epilogue, with a statement marquee between Opening and Manifesto. Desktop navigation, a keyboard-operable mobile modal menu, and hash anchors. |
+| Artwork | Six procedural Canvas 2D systems: the opening waveform, the four-chapter IN MOTION stage (Formation, Interference, Flux, Reformation), the Signal, Interference, and Flux studies, and the Interlude line composition. |
+| Motion architecture | One Lenis runtime on the GSAP ticker; one ScrollTrigger progress value scrubbed in both directions; scoped GSAP reveals; a 52 px/s Web Animations marquee; a single reduced-motion path. |
+| Performance | Refined in SF-004B, SF-004B-R1, and SF-004B-FINAL: overlapping chapter windows, batched Canvas strokes, cached interference sprites, adaptive `2_800_000`-pixel backing buffers, header-aware visibility, and secondary-canvas frame alternation. Measurements are recorded in [`docs/SIGNAL-FORM.md`](docs/SIGNAL-FORM.md#motion--performance-verification-sf-004b--sf-004b-r1). |
+| Accessibility | Skip link, one `h1`, labelled regions and navigation, visible focus rings, native modal menu with focus wrapping and Escape, keyboard-operable marquee, and a static reduced-motion presentation with all four chapter descriptions. Contrast: paper/ink 16.28:1 and orange/ink 5.78:1. |
+| Release QA | Production build verified in Chromium at 1440×900 and 390×844: all six sections, navigation, mobile menu, all four chapters in both directions, continuous artwork, marquee pause/resume, back-to-top, site and system reduced motion, no horizontal overflow, no broken resources, and no application console errors. Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0. |
+| Known limitations | Production host, canonical origin, and social preview image are not established, so no canonical URL, `og:url`, or `og:image` is declared. Comet shows a documented browser-specific stutter; physical mobile devices, Safari, and Firefox were not benchmarked. Arial Black is the primary display face on Windows with the self-hosted Archivo Black as fallback. No public deployment URL or version number is claimed. |
+
+### Local development and production build
+
+```powershell
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5187 --strictPort
+```
+
+```powershell
+npm run build
+npm run preview -- --host 127.0.0.1 --port 5188 --strictPort
+```
+
+Static validation: `npm run typecheck`, `npm run lint`, `npm run build`.
+
+---
+
+## Preserved V1 Baseline
+
+The following status, environment, stack, and verification records describe the V1 studio site retained in this repository.
+
+### Current Status
 
 **UNF-009, release readiness: a production release candidate is prepared, verified on the production build, and committed locally. It is not deployed.** Metadata, `robots.txt`, the favicon, deep links, SPA fallback behavior, static-asset access, and the gallery/marquee label-in-name fixes were verified in Chromium at 1440×900 and 390×844. Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0 with no failing audits on `/` and `/work`. The owner must still supply the production host, canonical domain, social preview image, and contact address; see [`docs/RELEASE-VERIFICATION.md`](docs/RELEASE-VERIFICATION.md).
 
@@ -22,7 +58,7 @@ Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
 
 Earlier checkpoints are complete: UNF-004A (typography direction, owner-approved), UNF-004B (production visual foundation), UNF-004V (final visual foundation verification, evidence in [`docs/VISUAL-VERIFICATION.md`](docs/VISUAL-VERIFICATION.md)), and UNF-005A/005B (static hero composition and choreography).
 
-The repository currently contains:
+The preserved V1 baseline contains:
 
 - A React, Vite, and TypeScript scaffold.
 - The production visual foundation: approved `@font-face` declarations, design tokens, layout primitives, and interaction primitives.
@@ -49,7 +85,7 @@ V1.1+ anchors the resolved hero and V4 anchors the initial and final IN MOTION g
 
 | Requirement | Verified value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM` |
+| Workspace | `D:\GitHub\UNFORM-signal` (V1 baseline originally in `D:\GitHub\UNFORM`) |
 | Operating system | Windows 11 Pro |
 | Shell | Windows PowerShell 5.1 |
 | Node.js | 26.13.1 |
@@ -80,6 +116,8 @@ Vite 8 requires Node.js `^20.19.0 || >=22.12.0`. Use npm. Do not introduce a sec
 
 TypeScript is pinned to 5.9.3 because the current `typescript-eslint` release supports TypeScript below 6.1. See `docs/ARCHITECTURE.md`.
 
+The Signal / Form entry uses Arial Black as the primary display face and the self-hosted Archivo Black as its fallback, and the system monospace stack for technical labels. The V1 font roles above remain part of the preserved baseline.
+
 ---
 
 ## Installation
@@ -104,17 +142,18 @@ This installs only the dependencies declared in `package.json` and uses the exis
 | `npm run build` | Type-check and create the production build |
 | `npm run preview` | Preview the production build locally |
 
-The development server defaults to `http://localhost:5173`.
+The development server defaults to `http://localhost:5173` and serves the Signal / Form page at `/`.
 
-- `http://localhost:5173/` — the production signature hero (UNF-005B) with the opening sequence, the scroll transformation, and the motion runtime active.
-- `http://localhost:5173/motion-dev.html` — the development-only motion harness.
+- `http://localhost:5173/` — the Signal / Form experience with the opening waveform, the six sections, and the motion runtime active.
+- `http://localhost:5173/motion-dev.html` — the development-only V1 motion harness.
 - `http://localhost:5173/motion-dev.html?reduced=1` — the harness opening in simulated reduced-motion mode.
 - `http://localhost:5173/typography-dev.html` — the UNF-004A typography specimen (development only).
 - `http://localhost:5173/foundation-dev.html` — the UNF-004B visual foundation specimen (development only).
+- `http://localhost:5173/unform-v4.1-dev.html` — the approved V4.1-R2 homepage prototype (development only).
 
 The diagnostics are development tooling. They are excluded from the production build and must not be treated as product pages.
 
-The production build serves the homepage at `/`, the work index at `/work`, the three project routes at `/work/:slug`, and the NOT FOUND route for anything else. The approved V4.1-R2 development prototype remains a reference; it is not part of the production build.
+The production build serves the single Signal / Form page at `/`; section navigation uses hash anchors. The V1 studio routes (`/work`, `/work/:slug`, and the V1 not-found page) remain in the preserved baseline source but are not part of this production entry point. The approved V4.1-R2 development prototype remains a reference; it is not part of the production build.
 
 ---
 
@@ -123,6 +162,7 @@ The production build serves the homepage at `/`, the work index at `/work`, the 
 | Document | Contents |
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Persistent agent instructions, constraints, workflow, validation, and reporting |
+| [`docs/SIGNAL-FORM.md`](docs/SIGNAL-FORM.md) | Signal / Form milestone status, approved reference, release summary, artwork and motion architecture, performance evidence, production adaptations |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Creative direction, locked color system, typography validation, grid, homepage sections, art direction, accessibility |
 | [`docs/MOTION.md`](docs/MOTION.md) | Motion philosophy, sequence specifications, GSAP and Lenis plans, reduced motion, lifecycle, performance |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Verified environment, stack, dependency boundaries, routes, content models, testing, risks |
@@ -198,6 +238,27 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+
+### SF-005 validation
+
+SF-005 runs those commands plus `git diff --check` once on the release candidate; all pass. The production build emits 389.30 kB JS (129.86 kB gzip) and 13.43 kB CSS (3.75 kB gzip). The production bundle serves only `/`, with `robots.txt`, `favicon.svg`, and the self-hosted font files.
+
+Focused Chromium QA on the production preview at 1440×900 and 390×844 confirmed:
+
+- all six sections, the statement marquee, and every procedural canvas render and animate;
+- the hero CTA and desktop navigation land each section at the 58 px desktop / 54 px mobile header offset, with the active navigation state updating;
+- the mobile menu opens as a native modal, wraps Tab in both directions, closes on Escape with focus returned, and closes on navigation;
+- all four IN MOTION chapters advance and restore in reverse scroll;
+- the marquee runs at 52 px/s, pauses from its keyboard control, and resumes;
+- the epilogue back-to-top control returns to the Opening;
+- site and system reduced-motion preferences both switch to the static presentation with all four chapter descriptions, and the site setting persists across reloads;
+- no horizontal overflow at five scroll positions per viewport, no failed requests or 4xx/5xx responses, and no application console errors or uncaught exceptions;
+- keyboard traversal exposes the skip link, brand, navigation, and hero CTA with visible focus rings;
+- document language, title, description, Open Graph and Twitter text, landmarks, single `h1`, and heading order are correct.
+
+Lighthouse on the production preview reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0 with no failing audits. These are lab results on one Windows machine; physical mobile, Safari, and Firefox were not tested in this checkpoint.
+
+### Preserved V1 validation
 
 UNF-003V re-ran those commands and executed the motion harness twice on one document plus once after a reload: 19 PASS, 0 FAIL, 2 NOT RUN (manual keyboard checks, performed separately with real key input). UNF-004B re-ran the harness after the visual foundation changes: 19 PASS, 0 FAIL again; UNF-004V and UNF-005A re-ran it with the same result. UNF-005B and UNF-005V re-ran it with the hero choreography in place: **19 PASS, 0 FAIL, 2 NOT RUN**, matching the recorded baseline.
 

@@ -8,6 +8,78 @@ The `experiment/signal-form` worktree implements the owner-approved R1 as a sing
 - **SF-004A through SF-004A-R2 approved.** Desktop lockups and artwork bleed were refined, redundant copy was removed, and the chapter and Interlude labels were placed at the bottom left.
 - **SF-004C local checkpoint.** The owner approved the current visual design for a local commit based on `d1b0019`.
 - **SF-004B, SF-004B-R1, and SF-004B-FINAL approved and frozen.** Motion continuity, scroll synchronization, Canvas 2D rendering, and headed presentation frame pacing were refined and owner-approved after interactive browser testing. Visual design, motion, and rendering performance are now frozen.
+- **SF-005 release readiness complete.** The production build was re-verified in Chromium at 1440×900 and 390×844, static validation passes, and Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0. The release candidate is not deployed.
+
+## Release summary
+
+### Creative direction
+
+Signal / Form follows the owner-approved R1: monumental black display type on an ink/paper field, sharp editorial rules, and a single signal-orange accent. The palette is ink `#111111`, paper `#F0EEE8`, and signal `#FF5100`. There are no decorative gradients, rounded cards, shadows, or stock imagery; all movement and imagery are generated for the page.
+
+### Technical stack
+
+React 19.3.1, Vite 8.4.0, TypeScript 5.9.3, GSAP 3.15.1 with ScrollTrigger, Lenis 1.3.29, Canvas 2D, custom CSS, and the Web Animations API. npm is the only package manager and the existing `package-lock.json` is preserved. There is no backend, analytics, database, or external service.
+
+### Six-section experience
+
+1. **Opening** — the UNFORM wordmark, statement, and hero waveform with an "Explore UNFORM" link.
+2. **Manifesto** — the masked "NOTHING STANDS STILL." statement and supporting copy.
+3. **IN MOTION** — the sticky four-chapter stage: Formation, Interference, Flux, Reformation.
+4. **Experiments** — the Signal, Interference, and Flux studies with live procedural artwork.
+5. **Interlude** — "LESS FORM. MORE FEELING." over a quieter line composition.
+6. **Epilogue** — "NOTHING IS FINAL.", the back-to-top control, the footer, and the motion setting.
+
+A statement marquee divides the Opening and the Manifesto. The header carries the brand, section navigation, a reading-progress rule, and a native modal menu below 700 px.
+
+### Procedural artwork
+
+Every image is drawn at runtime on Canvas 2D. The opening is an orange waveform; Signal is a continuous wave field; Interference overlaps two moving ellipse families; Flux bends layered closed curves; the IN MOTION stage morphs through its four chapters; and the Interlude carries a quieter line composition. Pointer input adds a subtle two-stage response on desktop and is ignored for touch.
+
+### Motion architecture
+
+One Lenis runtime is integrated with the GSAP ticker, and one ScrollTrigger scrubs the IN MOTION progress value directly in both directions. Entrances and section reveals are scoped GSAP timelines; the marquee runs at 52 px/s through the Web Animations API. Reduced motion replaces the scroll-linked stage with a static single-stage view showing all four chapter descriptions, keeps the artwork static, and presents the marquee statement as readable text.
+
+### Performance refinements
+
+SF-004B and SF-004B-R1 addressed chapter-boundary discontinuities, per-frame Canvas overhead, and headed presentation cost. The verified results include a 63.8% reduction in IN MOTION rAF time, a marquee velocity range of exactly 52.00–52.00 px/s, zero dropped frames in the headed full-page scroll, and a 35.6× lower raster-flush peak. The detailed before-and-after evidence is recorded below.
+
+### Accessibility
+
+The page provides a skip link, one `h1`, labelled regions and navigation, visible focus rings, a keyboard-operable marquee control, and a native modal menu with Tab wrapping, Escape dismissal, focus return, and close-on-navigation. All canvases are decorative and hidden from assistive technology; the marquee is read once. Contrast is 16.28:1 for paper on ink, 5.78:1 for orange on ink, and 5.78:1 for ink on orange. The reduced-motion path preserves all content and navigation.
+
+### Known limitations and release configuration
+
+- The production host, canonical origin, and social preview image are not established. No canonical URL, `og:url`, or `og:image` is declared, and `robots.txt` intentionally declares no sitemap.
+- The build uses root-absolute asset paths. Serve `dist/` from the domain root, or set an explicit Vite `base` before deploying under a subpath.
+- The owner verified smooth motion in Brave, Edge, and the agent browsers. Comet-specific stuttering is a documented browser compatibility observation and is accepted as non-blocking.
+- Physical mid-range mobile devices, Safari, and Firefox were not benchmarked in this checkpoint.
+- Arial Black is the primary display face on Windows; the self-hosted Archivo Black WOFF2 is the shipped fallback. The Signal / Form entry uses the system monospace stack for labels.
+- The V1 studio routes and components remain in the repository as preserved baseline source; they are outside the production entry point.
+
+### Local development and production build
+
+```powershell
+npm ci
+npm run typecheck
+npm run lint
+npm run build
+npm run dev -- --host 127.0.0.1 --port 5187 --strictPort
+```
+
+Preview the production build:
+
+```powershell
+npm run preview -- --host 127.0.0.1 --port 5188 --strictPort
+```
+
+The production build is a static bundle in `dist/`: `index.html`, one JS asset, one CSS asset, `favicon.svg`, `robots.txt`, and the self-hosted font files with their license texts. The SF-005 build is 389.30 kB JS (129.86 kB gzip) and 13.43 kB CSS (3.75 kB gzip).
+
+### Release readiness evidence (SF-005)
+
+- `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` pass.
+- Chromium QA at 1440×900 and 390×844: all six sections render; the hero CTA and desktop navigation land at the measured header offset; the mobile menu traps and restores focus; all four IN MOTION chapters advance and reverse correctly; the artwork and marquee animate continuously; the marquee pauses and resumes; back-to-top returns to the Opening; site and system reduced motion both work; no horizontal overflow at five scroll positions; no broken resources; no application console errors or uncaught exceptions.
+- Lighthouse on the production preview: Accessibility 1.0, Best Practices 1.0, SEO 1.0, no failing audits.
+- These are lab results on one Windows machine, not field or real-device measurements.
 
 ## Reference
 
