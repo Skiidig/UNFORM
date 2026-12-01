@@ -1,0 +1,164 @@
+/* R1 renders Arial Black in Windows. Reuse the V1 display asset where the face is absent. */
+@font-face {
+  font-family: 'UNFORM Display';
+  src: local('Arial Black'), local('Arial-Black'), url('/fonts/archivo-black-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+:root {
+  --ink: #111111;
+  --paper: #f0eee8;
+  --signal: #ff5100;
+  --pad: clamp(20px, 4vw, 72px);
+  --nav-height: 58px;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --head: Arial, Helvetica, sans-serif;
+  --display: 'UNFORM Display', Arial, Helvetica, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --rule-on-dark: rgb(240 238 232 / 23%);
+  --rule-on-light: rgb(17 17 17 / 33%);
+  color-scheme: dark;
+  scroll-padding-top: var(--nav-height);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--head);
+  overflow-x: clip;
+}
+
+a { color: inherit; text-decoration: none; }
+button { color: inherit; cursor: pointer; font: inherit; }
+button:disabled { cursor: default; }
+::selection { background: var(--signal); color: var(--ink); }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+:where(.light, .epilogue, .ticker, .skip) :where(a, button):focus-visible,
+.skip:focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 8px;
+  left: 12px;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip:focus { transform: none; }
+
+.meta {
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.section { position: relative; isolation: isolate; }
+.section:focus, main:focus { outline: none; }
+.orange { color: var(--signal); }
+
+.register,
+.bottomline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.register > :nth-child(2) { text-align: right; }
+
+.bottomline {
+  border-top: 1px solid var(--rule-on-dark);
+  padding-top: 12px;
+  gap: 15px;
+}
+
+.light { background: var(--paper); color: var(--ink); }
+
+.rule {
+  border-top: 1px solid currentColor;
+  opacity: .25;
+  margin-bottom: 12px;
+}
+
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 310px);
+  gap: 32px;
+  align-items: end;
+  margin-top: 36px;
+}
+
+.editorial p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: clamp(16px, 1.5vw, 24px);
+  line-height: 1.4;
+}
+
+.brand, .word, .hero h2, .ticker, .statement, .section-title, .stage h2, .art-info h3, .menu-links {
+  font-family: var(--display);
+}
+
+.stage h2 span:last-child { font-family: var(--head); }
+
+.section-title {
+  margin: 65px 0 28px -.035em;
+  font-size: clamp(55px, 11vw, 190px);
+  line-height: .83;
+  font-weight: 900;
+  letter-spacing: -.075em;
+}
+
+[data-reveal-visual] { display: block; }
+
+.circle {
+  height: clamp(54px, 6.5vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: clamp(30px, 4vw, 60px);
+  transition: transform .65s var(--ease);
+}
+
+.circle:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  :root { --nav-height: 54px; }
+  .meta { font-size: 10px; }
+  .register, .bottomline { font-size: 9px; }
+  .editorial { grid-template-columns: 1fr; gap: 16px; }
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}

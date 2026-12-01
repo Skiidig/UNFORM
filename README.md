@@ -1,5 +1,7 @@
 # UNFORM
 
+> **Signal / Form (SF-004C).** This experimental branch contains the owner-approved digital art experience. See the [Signal / Form milestone and preview guide](docs/SIGNAL-FORM.md). The rest of this README records the preserved V1 baseline.
+
 UNFORM is a fictional independent digital and creative studio. The site is a premium, motion-first editorial experience built around one idea: **Form is temporary.**
 
 Signature experience: **IN MOTION**.

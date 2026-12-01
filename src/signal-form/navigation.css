@@ -1,0 +1,136 @@
+.nav {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  padding-inline: var(--pad);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.nav-inner, .menu-top {
+  display: flex;
+  height: var(--nav-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--rule-on-dark);
+}
+
+.brand {
+  display: inline-block;
+  width: fit-content;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand span { color: var(--signal); }
+
+.desktop-nav { display: flex; align-items: center; gap: 24px; }
+
+.desktop-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  transition: color .35s var(--ease);
+}
+
+.desktop-nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease);
+}
+
+.desktop-nav a:focus-visible,
+.desktop-nav a[aria-current="location"],
+.menu-links a[aria-current="location"] { color: var(--signal); }
+
+.desktop-nav a:focus-visible::after,
+.desktop-nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .desktop-nav a:hover { color: var(--signal); }
+  .desktop-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+.reading-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[data-motion="reduced"] .reading-progress { display: none; }
+
+.menu-button, .motion-setting {
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.menu-button { display: none; }
+.motion-setting { white-space: nowrap; }
+.motion-setting span { text-decoration: underline; text-underline-offset: 3px; }
+.motion-setting:disabled span { text-decoration: none; }
+
+.menu-overlay { display: none; }
+
+@media (max-width: 700px) {
+  html:has(.menu-overlay[open]) { overflow: hidden; }
+  .desktop-nav { display: none; }
+  .menu-button { display: inline-flex; align-items: center; gap: 5px; }
+
+  .menu-overlay[open] {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--pad) max(12px, env(safe-area-inset-bottom));
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .menu-top { flex-shrink: 0; }
+
+  .menu-links {
+    display: grid;
+    gap: 8px;
+    padding-block: 26px;
+    font-size: clamp(36px, 12vw, 80px);
+    font-weight: 900;
+    letter-spacing: -.07em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .menu-links a { display: block; width: fit-content; padding-block: 6px; }
+
+  .menu-footer { border-top: 1px solid var(--rule-on-dark); }
+}
