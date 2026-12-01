@@ -26,7 +26,7 @@ Signal / Form follows the owner-approved R1: monumental black display type on an
 - **Historical V1:** `archive/v1` at `d1b0019`
 - **Experimental checkpoint:** `experiment/signal-form`
 - **Social preview:** `public/og-image.png`, 1200 × 630, generated from the approved hero artwork and typography
-- **Repository:** private
+- **Repository:** [github.com/Skiidig/UNFORM](https://github.com/Skiidig/UNFORM)
 
 ### Technical stack
 
@@ -92,7 +92,7 @@ The production build is a static bundle in `dist/`: `index.html`, one JS asset, 
 - `public/og-image.png` is a 1200 × 630 PNG generated from the production hero artwork and display typography.
 - `public/sitemap.xml` lists the canonical homepage only; hash sections are not separate URLs.
 - `public/robots.txt` allows crawling and declares the sitemap.
-- Vercel hosts the static `dist/` output at `https://unform-six.vercel.app/`; the production branch is `main` and the repository remains private. No custom domain or host-specific configuration file is used.
+- Vercel hosts the static `dist/` output at `https://unform-six.vercel.app/`; the production branch is `main`. No custom domain or host-specific configuration file is used.
 
 ### Release readiness evidence (SF-005)
 

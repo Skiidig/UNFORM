@@ -14,7 +14,7 @@ application on 2026-11-30 / 2026-12-01.
 
 | Item | Value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM`, branch `main`, HEAD `3bda743` before this checkpoint |
+| Workspace | UNFORM repository root, branch `main`, HEAD `3bda743` before this checkpoint |
 | Node.js / npm / Git | 26.13.1 / 11.20.0 / 2.56.0.windows.4 |
 | Browser | OpenCode desktop Chromium, DPR 1 |
 | Native window | 2576 x 1292 CSS px |

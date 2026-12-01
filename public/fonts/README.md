@@ -29,12 +29,10 @@ CDN dependency, no npm font packages.
 
 ## Loading policy
 
-- Declarations live in `src/styles/fonts.css`. Every face is gated by
-  `unicode-range`, so a file is fetched only when rendered text needs it.
-- Only `archivo-black-latin.woff2` (the primary display face) is preloaded from
-  `index.html`.
-- The italic faces have no consumer in the current routes and are never
-  requested until italic text ships (UNF-005/UNF-006).
+- V1 declarations live in `src/styles/fonts.css`; the Signal / Form entry declares its display fallback in `src/signal-form/foundation.css`. Every V1 face is gated by `unicode-range`, so a file is fetched only when rendered text needs it.
+- The Signal / Form entry uses Arial Black when the platform provides it and falls back to `archivo-black-latin.woff2`. It declares no font preload; the font file is fetched only when the local face is unavailable.
+- The V1 entry preloaded `archivo-black-latin.woff2` as its primary display face.
+- The italic faces have no consumer in the current routes and are never requested until italic text ships (UNF-005/UNF-006).
 
 Unselected development candidates (Space Grotesk, IBM Plex Mono 500) remain in
 `dev/typography/fonts/` and are excluded from production builds.

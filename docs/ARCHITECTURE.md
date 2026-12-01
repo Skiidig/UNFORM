@@ -29,7 +29,7 @@ Verified read-only on 2026-11-29 before any files were written. Re-verified read
 
 | Item | Verified value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM` |
+| Workspace | UNFORM repository root |
 | Operating system | Windows 11 Pro, version 10.0.26300 |
 | Shell | Windows PowerShell 5.1.26100.9818 |
 | Git | 2.56.0.windows.4 |

@@ -19,7 +19,7 @@ The acceptance brief for this checkpoint cites "185 passing browser checks" repo
 
 | Item | Value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM` |
+| Workspace | UNFORM repository root |
 | Operating system | Windows (win32 x64), developer machine |
 | Node.js | 26.13.1 |
 | npm | 11.20.0 |

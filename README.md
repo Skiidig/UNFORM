@@ -6,9 +6,11 @@
 UNFORM is a fictional independent digital art studio. Its current production experience, **Signal / Form**, is a single-page digital artwork built around movement as a medium.
 
 **Production:** [unform-six.vercel.app](https://unform-six.vercel.app/)<br />
-**Release:** v1.0.0 · **Creative direction:** Signal / Form · **Repository:** private
+**Release:** v1.0.0 · **Creative direction:** Signal / Form · **Source:** [github.com/Skiidig/UNFORM](https://github.com/Skiidig/UNFORM)
 
 [![UNFORM — Signal / Form](public/og-image.png)](https://unform-six.vercel.app/)
+
+[Release documentation](docs/SIGNAL-FORM.md) · [Historical V1 archive](https://github.com/Skiidig/UNFORM/tree/archive/v1)
 
 > **Fictional studio notice:** UNFORM is not a real studio. All projects, capabilities, and narratives are self-initiated concept work. No clients, awards, testimonials, business metrics, or commercial results are claimed. Any similarity to an existing studio is coincidental.
 
@@ -20,7 +22,7 @@ Signal / Form is the production entry point of this repository. It is a single-p
 
 | Area | Release state |
 | --- | --- |
-| Production | Vercel at [unform-six.vercel.app](https://unform-six.vercel.app/). Static Vite build from `dist/`; the repository remains private. |
+| Production | Vercel at [unform-six.vercel.app](https://unform-six.vercel.app/). Static Vite build from `dist/`. |
 | Release | v1.0.0. `main` carries the production experience; `experiment/signal-form` preserves the approved experimental checkpoint; `archive/v1` preserves the historical studio site. |
 | Creative direction | Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde. Ink `#111111`, paper `#F0EEE8`, and signal orange `#FF5100`; monumental display type, sharp edges, and procedural line artwork. |
 | Stack | React 19.3.1, Vite 8.4.0, TypeScript 5.9.3, GSAP 3.15.1 with ScrollTrigger, Lenis 1.3.29, Canvas 2D, CSS, and the Web Animations API. npm only. |
@@ -91,7 +93,7 @@ V1.1+ anchors the resolved hero and V4 anchors the initial and final IN MOTION g
 
 | Requirement | Verified value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM-signal` (V1 baseline originally in `D:\GitHub\UNFORM`) |
+| Workspace | Signal / Form worktree (V1 baseline preserved separately) |
 | Operating system | Windows 11 Pro |
 | Shell | Windows PowerShell 5.1 |
 | Node.js | 26.13.1 |

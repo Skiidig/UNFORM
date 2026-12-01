@@ -16,7 +16,7 @@ This record documents what was executed and measured during UNF-003V. It does no
 
 | Item | Verified value |
 | --- | --- |
-| Workspace | `D:\GitHub\UNFORM` |
+| Workspace | UNFORM repository root |
 | Operating system | Windows 11 Pro, 10.0.26300 |
 | Shell | Windows PowerShell 5.1.26100 |
 | Node.js | 26.13.1 |
