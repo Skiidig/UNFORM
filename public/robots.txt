@@ -1,6 +1,5 @@
 # UNFORM crawler policy.
-#
-# The production host and canonical origin are not established yet, so no
-# Sitemap line is declared. Add one only after the release domain is final.
 User-agent: *
 Allow: /
+
+Sitemap: https://unform-six.vercel.app/sitemap.xml

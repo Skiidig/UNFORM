@@ -1,32 +1,38 @@
 # UNFORM
 
-> **Signal / Form (SF-005).** This experimental branch contains the owner-approved digital art experience, now at release readiness. The production build is verified and not deployed. See the [Signal / Form milestone, release summary, and preview guide](docs/SIGNAL-FORM.md). The rest of this README records the preserved V1 baseline.
+**Form is temporary.**
+**Minimal in form. Infinite in motion.**
 
-UNFORM is a fictional independent digital and creative studio. The site is a premium, motion-first editorial experience built around one idea: **Form is temporary.**
+UNFORM is a fictional independent digital art studio. Its current production experience, **Signal / Form**, is a single-page digital artwork built around movement as a medium.
 
-Signature experience: **IN MOTION**.
+**Production:** [unform-six.vercel.app](https://unform-six.vercel.app/)<br />
+**Release:** v1.0.0 · **Creative direction:** Signal / Form · **Repository:** private
 
-Creative direction: Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde.
+[![UNFORM — Signal / Form](public/og-image.png)](https://unform-six.vercel.app/)
 
 > **Fictional studio notice:** UNFORM is not a real studio. All projects, capabilities, and narratives are self-initiated concept work. No clients, awards, testimonials, business metrics, or commercial results are claimed. Any similarity to an existing studio is coincidental.
 
 ---
 
-## Signal / Form — Release Summary (SF-005)
+## Signal / Form
 
-Signal / Form is the production entry point on this branch. It is a single-page digital art experience based on the owner-approved R1 reference (`references/UNFORM-Signal-Form-R1.html` in the original UNFORM worktree). The approved V1 studio site remains in the repository as a preserved baseline and is outside this production entry point.
+Signal / Form is the production entry point of this repository. It is a single-page digital art experience based on the owner-approved R1 reference, retained in the historical V1 workspace. The earlier UNFORM studio site is preserved on the `archive/v1` branch at `d1b0019` and is outside the production entry point.
 
 | Area | Release state |
 | --- | --- |
+| Production | Vercel at [unform-six.vercel.app](https://unform-six.vercel.app/). Static Vite build from `dist/`; the repository remains private. |
+| Release | v1.0.0. `main` carries the production experience; `experiment/signal-form` preserves the approved experimental checkpoint; `archive/v1` preserves the historical studio site. |
 | Creative direction | Kinetic Brutalism × Swiss Editorial × Digital Avant-Garde. Ink `#111111`, paper `#F0EEE8`, and signal orange `#FF5100`; monumental display type, sharp edges, and procedural line artwork. |
 | Stack | React 19.3.1, Vite 8.4.0, TypeScript 5.9.3, GSAP 3.15.1 with ScrollTrigger, Lenis 1.3.29, Canvas 2D, CSS, and the Web Animations API. npm only. |
 | Experience | One page in six movements: Opening, Manifesto, IN MOTION, Experiments, Interlude, Epilogue, with a statement marquee between Opening and Manifesto. Desktop navigation, a keyboard-operable mobile modal menu, and hash anchors. |
 | Artwork | Six procedural Canvas 2D systems: the opening waveform, the four-chapter IN MOTION stage (Formation, Interference, Flux, Reformation), the Signal, Interference, and Flux studies, and the Interlude line composition. |
 | Motion architecture | One Lenis runtime on the GSAP ticker; one ScrollTrigger progress value scrubbed in both directions; scoped GSAP reveals; a 52 px/s Web Animations marquee; a single reduced-motion path. |
 | Performance | Refined in SF-004B, SF-004B-R1, and SF-004B-FINAL: overlapping chapter windows, batched Canvas strokes, cached interference sprites, adaptive `2_800_000`-pixel backing buffers, header-aware visibility, and secondary-canvas frame alternation. Measurements are recorded in [`docs/SIGNAL-FORM.md`](docs/SIGNAL-FORM.md#motion--performance-verification-sf-004b--sf-004b-r1). |
+| Rendering trade-offs | Canvas backing resolution is capped at a `2_800_000`-pixel budget (`0.75×`–`1.6×` DPR), curve step counts were reduced within a sub-pixel sagitta threshold, and peripheral canvases alternate frames while integrating full elapsed time. |
 | Accessibility | Skip link, one `h1`, labelled regions and navigation, visible focus rings, native modal menu with focus wrapping and Escape, keyboard-operable marquee, and a static reduced-motion presentation with all four chapter descriptions. Contrast: paper/ink 16.28:1 and orange/ink 5.78:1. |
-| Release QA | Production build verified in Chromium at 1440×900 and 390×844: all six sections, navigation, mobile menu, all four chapters in both directions, continuous artwork, marquee pause/resume, back-to-top, site and system reduced motion, no horizontal overflow, no broken resources, and no application console errors. Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0. |
-| Known limitations | Production host, canonical origin, and social preview image are not established, so no canonical URL, `og:url`, or `og:image` is declared. Comet shows a documented browser-specific stutter; physical mobile devices, Safari, and Firefox were not benchmarked. Arial Black is the primary display face on Windows with the self-hosted Archivo Black as fallback. No public deployment URL or version number is claimed. |
+| Social preview | `public/og-image.png`, 1200 × 630, generated from the approved hero artwork and typography. Canonical URL, Open Graph, and `summary_large_image` Twitter metadata are set in `index.html`. |
+| Release QA | The production build was verified locally in Chromium at 1440×900 and 390×844: all six sections, navigation, mobile menu, all four chapters in both directions, continuous artwork, marquee pause/resume, back-to-top, site and system reduced motion, no horizontal overflow, no broken resources, and no application console errors. Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0. |
+| Known limitations | Hosted on a free Vercel subdomain; no custom domain is configured. Comet shows a documented browser-specific stutter; physical mobile devices, Safari, and Firefox were not benchmarked. Arial Black is the primary display face on Windows with the self-hosted Archivo Black as fallback. |
 
 ### Local development and production build
 
@@ -40,7 +46,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 5188 --strictPort
 ```
 
-Static validation: `npm run typecheck`, `npm run lint`, `npm run build`.
+Static validation: `npm run typecheck`, `npm run lint`, `npm run build`. The production build is the static contents of `dist/`; Vercel serves it from the repository root with no host-specific configuration file.
 
 ---
 
@@ -258,6 +264,10 @@ Focused Chromium QA on the production preview at 1440×900 and 390×844 confirme
 
 Lighthouse on the production preview reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0 with no failing audits. These are lab results on one Windows machine; physical mobile, Safari, and Firefox were not tested in this checkpoint.
 
+### SF-006-FINAL production identity
+
+The v1.0.0 production identity adds the canonical URL, updated description, Open Graph and `summary_large_image` Twitter metadata, a 1200 × 630 social preview at `public/og-image.png`, `public/sitemap.xml`, and the robots sitemap declaration. The static production build is served by Vercel at `https://unform-six.vercel.app/`. The social preview was generated from the production hero artwork and display typography at a fixed waveform phase; it was checked at exactly 1200 × 630 with sampled colors `#111111`, `#F0EEE8`, and `#FF5100`.
+
 ### Preserved V1 validation
 
 UNF-003V re-ran those commands and executed the motion harness twice on one document plus once after a reload: 19 PASS, 0 FAIL, 2 NOT RUN (manual keyboard checks, performed separately with real key input). UNF-004B re-ran the harness after the visual foundation changes: 19 PASS, 0 FAIL again; UNF-004V and UNF-005A re-ran it with the same result. UNF-005B and UNF-005V re-ran it with the hero choreography in place: **19 PASS, 0 FAIL, 2 NOT RUN**, matching the recorded baseline.
@@ -288,4 +298,4 @@ No license file is present, and project code and original artwork have not been 
 
 ## Contact
 
-UNFORM is fictional. There is no public contact address, deployment URL, or live inquiry channel.
+UNFORM is fictional. There is no public contact address or inquiry channel. The production experience is live at [unform-six.vercel.app](https://unform-six.vercel.app/).

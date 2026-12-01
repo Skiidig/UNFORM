@@ -9,12 +9,24 @@ The `experiment/signal-form` worktree implements the owner-approved R1 as a sing
 - **SF-004C local checkpoint.** The owner approved the current visual design for a local commit based on `d1b0019`.
 - **SF-004B, SF-004B-R1, and SF-004B-FINAL approved and frozen.** Motion continuity, scroll synchronization, Canvas 2D rendering, and headed presentation frame pacing were refined and owner-approved after interactive browser testing. Visual design, motion, and rendering performance are now frozen.
 - **SF-005 release readiness complete.** The production build was re-verified in Chromium at 1440×900 and 390×844, static validation passes, and Lighthouse reports Accessibility 1.0, Best Practices 1.0, and SEO 1.0. The release candidate is not deployed.
+- **SF-006-FINAL production release.** Signal / Form is live at `https://unform-six.vercel.app/` as v1.0.0. Canonical, Open Graph, and Twitter metadata, a 1200 × 630 social preview, `sitemap.xml`, and the robots sitemap line are included. V1 is preserved on `archive/v1`; the approved experimental checkpoint remains on `experiment/signal-form`.
 
 ## Release summary
 
 ### Creative direction
 
 Signal / Form follows the owner-approved R1: monumental black display type on an ink/paper field, sharp editorial rules, and a single signal-orange accent. The palette is ink `#111111`, paper `#F0EEE8`, and signal `#FF5100`. There are no decorative gradients, rounded cards, shadows, or stock imagery; all movement and imagery are generated for the page.
+
+### Production
+
+- **Production URL:** `https://unform-six.vercel.app/`
+- **Hosting:** Vercel, serving the static Vite build from `dist/`
+- **Release:** v1.0.0
+- **Production branch:** `main`
+- **Historical V1:** `archive/v1` at `d1b0019`
+- **Experimental checkpoint:** `experiment/signal-form`
+- **Social preview:** `public/og-image.png`, 1200 × 630, generated from the approved hero artwork and typography
+- **Repository:** private
 
 ### Technical stack
 
@@ -49,7 +61,7 @@ The page provides a skip link, one `h1`, labelled regions and navigation, visibl
 
 ### Known limitations and release configuration
 
-- The production host, canonical origin, and social preview image are not established. No canonical URL, `og:url`, or `og:image` is declared, and `robots.txt` intentionally declares no sitemap.
+- The site runs on a free Vercel subdomain (`unform-six.vercel.app`); no custom domain is configured.
 - The build uses root-absolute asset paths. Serve `dist/` from the domain root, or set an explicit Vite `base` before deploying under a subpath.
 - The owner verified smooth motion in Brave, Edge, and the agent browsers. Comet-specific stuttering is a documented browser compatibility observation and is accepted as non-blocking.
 - Physical mid-range mobile devices, Safari, and Firefox were not benchmarked in this checkpoint.
@@ -72,13 +84,22 @@ Preview the production build:
 npm run preview -- --host 127.0.0.1 --port 5188 --strictPort
 ```
 
-The production build is a static bundle in `dist/`: `index.html`, one JS asset, one CSS asset, `favicon.svg`, `robots.txt`, and the self-hosted font files with their license texts. The SF-005 build is 389.30 kB JS (129.86 kB gzip) and 13.43 kB CSS (3.75 kB gzip).
+The production build is a static bundle in `dist/`: `index.html`, one JS asset, one CSS asset, `favicon.svg`, `robots.txt`, `sitemap.xml`, `og-image.png`, and the self-hosted font files with their license texts. The SF-005 build is 389.30 kB JS (129.86 kB gzip) and 13.43 kB CSS (3.75 kB gzip).
+
+### Production identity and deployment
+
+- Canonical URL, meta description, Open Graph URL/title/description/image/dimensions/alt, and Twitter `summary_large_image` metadata are declared in `index.html`.
+- `public/og-image.png` is a 1200 × 630 PNG generated from the production hero artwork and display typography.
+- `public/sitemap.xml` lists the canonical homepage only; hash sections are not separate URLs.
+- `public/robots.txt` allows crawling and declares the sitemap.
+- Vercel hosts the static `dist/` output at `https://unform-six.vercel.app/`; the production branch is `main` and the repository remains private. No custom domain or host-specific configuration file is used.
 
 ### Release readiness evidence (SF-005)
 
 - `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` pass.
 - Chromium QA at 1440×900 and 390×844: all six sections render; the hero CTA and desktop navigation land at the measured header offset; the mobile menu traps and restores focus; all four IN MOTION chapters advance and reverse correctly; the artwork and marquee animate continuously; the marquee pauses and resumes; back-to-top returns to the Opening; site and system reduced motion both work; no horizontal overflow at five scroll positions; no broken resources; no application console errors or uncaught exceptions.
 - Lighthouse on the production preview: Accessibility 1.0, Best Practices 1.0, SEO 1.0, no failing audits.
+- Production metadata and assets: canonical URL, Open Graph and Twitter metadata, 1200 × 630 `og-image.png`, `sitemap.xml`, and the robots sitemap declaration are included in the production build.
 - These are lab results on one Windows machine, not field or real-device measurements.
 
 ## Reference
