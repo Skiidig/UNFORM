@@ -71,6 +71,7 @@
 }
 
 .ticker-track, .ticker-group { display: flex; width: max-content; }
+.ticker-track { will-change: transform; }
 
 .ticker-group {
   flex: none;
@@ -156,6 +157,7 @@
 .stage {
   position: sticky;
   isolation: isolate;
+  contain: layout style paint;
   top: var(--nav-height);
   height: calc(100svh - var(--nav-height));
   min-height: 440px;
@@ -205,13 +207,13 @@
   background: var(--rule-on-dark);
 }
 
-.chapter-progress span::after {
-  content: '';
+.chapter-bar-fill {
   position: absolute;
   inset: 0;
   background: var(--signal);
-  transform: scaleX(var(--fill, 0));
+  transform: scaleX(0);
   transform-origin: left;
+  will-change: transform;
 }
 
 .chapter-list { display: none; }
@@ -285,6 +287,7 @@
 .art-frame {
   position: relative;
   isolation: isolate;
+  contain: layout style paint;
   aspect-ratio: 1.85;
   background: var(--ink);
   color: var(--paper);
@@ -359,8 +362,8 @@
 .epilogue .circle { background: var(--ink); color: var(--paper); }
 .epilogue .circle:focus-visible { outline-color: var(--ink); }
 
-@media (hover: hover) {
-  .epilogue .circle:hover { transform: translateY(-3px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-motion="full"] .epilogue .circle:hover { transform: translateY(-3px); }
 }
 
 .epilogue .bottomline {

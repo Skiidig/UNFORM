@@ -145,10 +145,10 @@ export function startScrollRuntime(): () => void {
 
     instance.on('scroll', onLenisScroll)
 
-    tickerCallback = (time: number) => {
-      instance.raf(time * 1000)
+    tickerCallback = () => {
+      instance.raf(performance.now())
     }
-    gsap.ticker.add(tickerCallback)
+    gsap.ticker.add(tickerCallback, false, true)
     gsap.ticker.lagSmoothing(0)
 
     scheduleRefresh()

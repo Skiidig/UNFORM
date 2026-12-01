@@ -75,6 +75,7 @@
   background: var(--signal);
   transform: scaleX(0);
   transform-origin: left;
+  will-change: transform;
 }
 
 [data-motion="reduced"] .reading-progress { display: none; }

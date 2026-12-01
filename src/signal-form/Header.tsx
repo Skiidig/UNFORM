@@ -41,11 +41,18 @@ export function Header() {
     if (!header || !progress) return
     const sections = destinations.map(({ href }) => document.getElementById(href.slice(1)))
     let thresholds: number[] = []
+    let headerHeight = header.offsetHeight
+    let lastProgress = -1
     let current: Destination = '#opening'
 
     const update = (trigger: ScrollTrigger) => {
-      progress.style.transform = `scaleX(${trigger.progress})`
-      const y = window.scrollY + header.offsetHeight + 2
+      const nextProgress = trigger.progress
+      const atEdge = (nextProgress === 0 || nextProgress === 1) && nextProgress !== lastProgress
+      if (atEdge || Math.abs(nextProgress - lastProgress) > 0.0005) {
+        lastProgress = nextProgress
+        progress.style.transform = `scaleX(${nextProgress})`
+      }
+      const y = window.scrollY + headerHeight + 2
       const destination = destinations.findLast((_, index) => y >= (thresholds[index] ?? Infinity))
       const next = destination?.href ?? '#opening'
       if (next !== current) {
@@ -59,6 +66,7 @@ export function Header() {
         start: 0,
         end: 'max',
         onRefresh: (trigger) => {
+          headerHeight = header.offsetHeight
           thresholds = sections.map((section) => section ? section.getBoundingClientRect().top + window.scrollY : Infinity)
           update(trigger)
         },
@@ -75,6 +83,8 @@ export function Header() {
     const dismissOnDesktop = () => {
       if (!desktop.matches || !dialog?.open) return
       transition.current?.kill()
+      const panel = dialog.querySelector('.menu-links')
+      if (panel) gsap.set(panel, { clearProps: 'opacity,transform,clipPath' })
       dialog.close()
       header?.querySelector<HTMLElement>('.desktop-nav a[aria-current="location"]')?.focus({ preventScroll: true })
     }
@@ -82,6 +92,8 @@ export function Header() {
     return () => {
       desktop.removeEventListener('change', dismissOnDesktop)
       transition.current?.kill()
+      const panel = dialog?.querySelector('.menu-links')
+      if (panel) gsap.set(panel, { clearProps: 'opacity,transform,clipPath' })
       dialog?.close()
     }
   }, [])

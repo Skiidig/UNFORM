@@ -11,17 +11,32 @@ export function useEditorialMotion(mainRef: RefObject<HTMLElement | null>) {
     const hero = root.querySelector('.hero')
     const word = hero?.querySelector('.word')
     const canvas = hero?.querySelector('canvas')
+    const heroBottom = hero?.querySelector('.hero-bottom')
     if (hero && word && canvas && !openingStarted.current && window.scrollY < hero.clientHeight * 0.25) {
       const entrance = gsap.timeline({
         defaults: { ease: 'power3.out' },
         onComplete: () => { openingStarted.current = true },
       })
-      entrance.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 1.65, clearProps: 'opacity' }, 0)
-      entrance.fromTo(word,
-        { clipPath: 'inset(-10% -3% 100% -3%)', opacity: 0.5 },
-        { clipPath: openMask, opacity: 1, duration: 1.45, clearProps: 'clipPath,opacity' },
+      entrance.fromTo(
+        canvas,
+        { opacity: 0 },
+        { opacity: 1, duration: 1.4, ease: 'power2.out', clearProps: 'opacity' },
         0,
       )
+      entrance.fromTo(
+        word,
+        { clipPath: 'inset(-10% -3% 100% -3%)', y: 12, opacity: 0.4, willChange: 'clip-path, transform, opacity' },
+        { clipPath: openMask, y: 0, opacity: 1, duration: 1.25, clearProps: 'clipPath,opacity,transform,willChange' },
+        0,
+      )
+      if (heroBottom) {
+        entrance.fromTo(
+          heroBottom,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.9, clearProps: 'opacity,transform' },
+          0.18,
+        )
+      }
     }
 
     for (const owner of root.querySelectorAll<HTMLElement>('[data-reveal]')) {
@@ -37,12 +52,52 @@ export function useEditorialMotion(mainRef: RefObject<HTMLElement | null>) {
           onEnter: () => { seen.current.add(owner) },
         },
       })
-      timeline.fromTo(visualTargets,
-        { clipPath: 'inset(-10% 100% -24% -3%)' },
-        { clipPath: openMask, duration: 1.15, stagger: owner.matches('.statement') ? 0.09 : 0, ease: 'power3.out', clearProps: 'clipPath' },
-      )
+      if (owner.matches('.art-frame')) {
+        const artCanvas = owner.querySelector('canvas')
+        const label = owner.querySelector('.frame-label')
+        if (artCanvas) {
+          timeline.fromTo(
+            artCanvas,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.85, ease: 'power2.out', clearProps: 'opacity' },
+            0,
+          )
+        }
+        if (label) {
+          timeline.fromTo(
+            label,
+            { opacity: 0, y: 8 },
+            { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'opacity,transform' },
+            0.08,
+          )
+        }
+      } else {
+        timeline.fromTo(
+          visualTargets,
+          { clipPath: 'inset(-10% 100% -24% -3%)' },
+          {
+            clipPath: openMask,
+            duration: 1.05,
+            stagger: owner.matches('.statement') ? 0.08 : 0,
+            ease: 'power3.out',
+            onStart: () => { gsap.set(visualTargets, { willChange: 'clip-path' }) },
+            clearProps: 'clipPath,willChange',
+          },
+        )
+      }
       if (owner.matches('.statement')) {
-        timeline.fromTo(owner, { '--line': 0 }, { '--line': 1, duration: 1.15, ease: 'power3.out' }, 0.22)
+        timeline.fromTo(owner, { '--line': 0 }, { '--line': 1, duration: 1.05, ease: 'power3.out' }, 0.2)
+      }
+      if (owner.closest('.epilogue')) {
+        const backToTop = owner.closest('.epilogue')?.querySelector('.circle')
+        if (backToTop) {
+          timeline.fromTo(
+            backToTop,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', clearProps: 'opacity,transform' },
+            0.16,
+          )
+        }
       }
     }
   }, [])

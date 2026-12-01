@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap } from '../motion/gsap'
 import { useMotionPreference } from '../motion/useMotionPreference'
 
 const statement = 'Beyond convention ✳ Nothing stands still ✳ Form is temporary ✳'
@@ -31,37 +30,82 @@ export function Marquee() {
     const strip = stripRef.current
     const track = trackRef.current
     const group = track?.firstElementChild
-    if (!strip || !track || !group || reduced || paused) return
+    if (!strip || !track || !group || reduced) return
+
     let visible = false
-    let width = 0
+    let width = group.getBoundingClientRect().width
+    let anim: Animation | null = null
+
+    function readOffset(): number {
+      if (anim && width > 0) {
+        const duration = (width / speed) * 1000
+        const currentTime = typeof anim.currentTime === 'number' ? anim.currentTime : 0
+        const phase = ((currentTime % duration) + duration) % duration
+        offsetRef.current = (phase / duration) * width
+      }
+      return offsetRef.current
+    }
+
+    function syncPlayback() {
+      if (!anim) return
+      const shouldRun = !paused && visible && !document.hidden
+      if (shouldRun) {
+        if (anim.playState !== 'running') anim.play()
+      } else if (anim.playState === 'running') {
+        readOffset()
+        anim.pause()
+      }
+    }
+
+    function rebuild(nextWidth: number) {
+      if (nextWidth <= 0) return
+      readOffset()
+      width = nextWidth
+      offsetRef.current %= width
+      anim?.cancel()
+      anim = null
+
+      if (typeof track!.animate === 'function') {
+        const duration = (width / speed) * 1000
+        anim = track!.animate(
+          [
+            { transform: 'translate3d(0, 0, 0)' },
+            { transform: `translate3d(${-width}px, 0, 0)` },
+          ],
+          { duration, iterations: Infinity, easing: 'linear' },
+        )
+        anim.currentTime = (offsetRef.current / width) * duration
+        track!.style.transform = ''
+        if (paused || !visible || document.hidden) anim.pause()
+      } else {
+        track!.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`
+      }
+    }
+
+    if (width > 0) rebuild(width)
 
     const measure = new ResizeObserver(() => {
-      width = group.getBoundingClientRect().width
+      const nextWidth = group.getBoundingClientRect().width
+      if (nextWidth > 0 && Math.abs(nextWidth - width) > 0.5) {
+        rebuild(nextWidth)
+      }
     })
     measure.observe(group)
 
-    function tick(_time: number, deltaMs: number) {
-      if (!width) return
-      offsetRef.current = (offsetRef.current + Math.min(deltaMs, 50) * speed / 1000) % width
-      track!.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`
-    }
-
-    function sync() {
-      gsap.ticker.remove(tick)
-      if (visible && !document.hidden) gsap.ticker.add(tick)
-    }
-
     const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false
-      sync()
-    })
+      visible = Boolean(entry?.isIntersecting && entry.intersectionRect.height > 0)
+      syncPlayback()
+    }, { threshold: [0, 0.01] })
     intersection.observe(strip)
-    document.addEventListener('visibilitychange', sync)
+    document.addEventListener('visibilitychange', syncPlayback)
+
     return () => {
+      readOffset()
       measure.disconnect()
       intersection.disconnect()
-      document.removeEventListener('visibilitychange', sync)
-      gsap.ticker.remove(tick)
+      document.removeEventListener('visibilitychange', syncPlayback)
+      anim?.cancel()
+      track.style.transform = ''
     }
   }, [paused, reduced])
 
