@@ -123,7 +123,7 @@ export function Marquee() {
         <button
           type="button"
           className="ticker-control"
-          aria-label="Pause marquee"
+          aria-label={paused ? 'Resume marquee' : 'Pause marquee'}
           aria-pressed={paused}
           onClick={() => setPaused(!paused)}
         />

@@ -17,7 +17,9 @@
 }
 
 .brand {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   width: fit-content;
   font-size: 20px;
   font-weight: 900;

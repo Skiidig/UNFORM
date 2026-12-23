@@ -407,7 +407,7 @@
   .art-info p { max-width: none; margin: 0 0 8px; }
   .art-frame { aspect-ratio: 1.3; }
   .art-caption { grid-column: 1; margin: 0; }
-  .frame-label { top: 14px; left: 14px; font-size: 9px; }
+  .frame-label { top: 14px; left: 14px; font-size: 10px; }
   .interlude, .epilogue { min-height: 75svh; }
   .interlude .section-title { font-size: min(13vw, 12.5cqi); }
   .interlude { container-type: inline-size; }

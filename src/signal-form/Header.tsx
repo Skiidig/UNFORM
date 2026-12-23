@@ -79,7 +79,7 @@ export function Header() {
   useLayoutEffect(() => {
     const dialog = dialogRef.current
     const header = headerRef.current
-    const desktop = window.matchMedia('(width > 700px)')
+    const desktop = window.matchMedia('(min-width: 701px)')
     const dismissOnDesktop = () => {
       if (!desktop.matches || !dialog?.open) return
       transition.current?.kill()
