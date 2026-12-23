@@ -47,9 +47,9 @@ function lineOf(source, index) {
   return source.slice(0, index).split('\n').length
 }
 
-// Pure-black = any hex color (#000, #0000, #000000, #000000xx) or rgb()/rgba()
-// whose three RGB channels are all zero. `Arial Black` is a font name, not a color,
-// so the CSS keyword `black` is intentionally not matched here.
+// All-zero color = any hex color (3, 4, 6, or 8 digits) or rgb()/rgba()
+// whose three RGB channels are all zero. Font-family names are not scanned,
+// so the CSS color keyword is intentionally not matched here.
 function findPureBlack(source) {
   const hits = []
   const record = (match, index) => hits.push({ line: lineOf(source, index), match })
