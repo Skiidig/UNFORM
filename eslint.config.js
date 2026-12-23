@@ -46,6 +46,13 @@ export default tseslint.config(
     },
   },
   {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      globals: globals.node,
+    },
+  },
+  {
     linterOptions: {
       reportUnusedDisableDirectives: 'error',
     },
